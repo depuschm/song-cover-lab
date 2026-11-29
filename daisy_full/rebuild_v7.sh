@@ -13,7 +13,7 @@ while read p raw tj off; do
   $H $A ../fix_early_word.py v7/${p}_ps.wav $tj v7/$p.wav 2>/dev/null | grep -v -i warn | sed "s/^/$p: /" >> v7/report.txt
 done < v7/parts.txt
 V() { echo v7/$1.wav; }
-$H $A /home/claude/ueberzieher/assemble_vocal.py 265 v7/vocal_parts.wav $(V v1a):10.0:0.5 $(V v1b):30.0:0.5 \
+$H $A /home/claude/daisy_full/assemble_vocal.py 265 v7/vocal_parts.wav $(V v1a):10.0:0.5 $(V v1b):30.0:0.5 \
   $(V ca1):50.0:0.5 $(V cb1):69.583:0.5 $(V v2a):95.0:0.5 $(V v2b):115.0:0.5 $(V ca2):135.0:0.5 \
   $(V cb2):154.583:0.5 $(V v3a):180.0:0.5 $(V v3b):200.0:0.5 $(V ca3):220.0:0.5 $(V cb3):239.583:0.5 > /dev/null
 echo "== whole track: rests enforced at the seams" >> v7/report.txt
@@ -32,7 +32,7 @@ echo "== whole track: words after held notes" >> v7/report.txt
 $H $A ../find_early_words.py v7/vocal_track.wav song.json 0 2>/dev/null | grep -v -i warn >> v7/report.txt
 # reference: the raw takes actually used, placed exactly like the parts
 RAWS=$(awk '{printf "%s:%s:0.5 ", $2, $4 + 0.5}' v7/parts.txt)
-$H $A /home/claude/ueberzieher/assemble_vocal.py 265 v7/raw_track.wav $RAWS > /dev/null
+$H $A /home/claude/daisy_full/assemble_vocal.py 265 v7/raw_track.wav $RAWS > /dev/null
 echo "== whole track: breaks between words vs the raw takes" >> v7/report.txt
 $H $A ../check_word_gaps.py v7/raw_track.wav v7/vocal_track.wav 0 2>/dev/null | grep -v -i warn >> v7/report.txt
 echo done > v7/done

@@ -1,6 +1,6 @@
 """Check the lyrics and their pronunciations before anything is rendered.
 
-Reads a song builder (daisy_full/build_daisy.py or ueberzieher/build_song.py): its lyrics, its PRON
+Reads a song builder (daisy_full/build_daisy.py; Der Ueberzieher's builder is in the git history): its lyrics, its PRON
 overrides, PRON_OK (words whose dictionary pick was checked by hand) and its syllable splitter.
 
 Errors (exit code 1, fix before rendering):

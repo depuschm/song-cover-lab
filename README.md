@@ -4,16 +4,19 @@ Covers of public-domain songs with their real melody, taken from the printed sco
 singer (SoulX-Singer) and band (ACE-Step 1.5), timed and checked note by note, word by word. Plus the
 experiments that led there.
 
-**Current best versions**
+**Current best version**
 - **Daisy Bell v11** (Harry Dacre, 1892; the whole song, 3 verses + 3 choruses, 4:25):
   `daisy_full/build/daisy_full_song_v11_{vintage,clean}.mp3`
-- **Der Überzieher v1** (Otto Reutter; English lyrics) and **de v1** (Reutter's German words):
-  `ueberzieher/build/ueberzieher_v1_*.mp3`, `ueberzieher/build_de/ueberzieher_de_v1_*.mp3`
+
+**Earlier work** stays in the history: Der Überzieher (Otto Reutter; English and German versions,
+with its own builder and kit notes) is in every commit up to the tag `archive-2026-11-29`
+(`git checkout archive-2026-11-29 -- ueberzieher docs/ueberzieher-pipeline.md` brings it back), and
+the release `archive-2026-11-29` holds the earlier Daisy Bell versions v1–v10 and the experiment recordings.
 
 **The rules behind every step** (finding the melody, singer, band, timing, every check and its
 limits, dead ends): `docs/rules.md`, a copy of the live rules document
 (https://claude.ai/artifact/PXzBpXbcVLhgRArPp6qwL5); when a rule changes, both are updated.
-More background: `docs/ueberzieher-pipeline.md`, `docs/singing-video-docs.md`.
+More background: `docs/singing-video-docs.md`.
 
 ## Use it
 
@@ -32,7 +35,6 @@ happens in the repository.
 | Folder | What |
 |---|---|
 | `daisy_full/` | Daisy Bell: builder, singer and timing tools, all checks, the score, singer parts, the takes v11 uses, final vocal, band, mixes |
-| `ueberzieher/` | Der Überzieher (English and German), as in its kit |
 | `acestep_work/` | Band generation (`run_band.py`), guide synth, vocal/backing split, the mix (`mix_song.py`) |
 | `soulx_work/` | The crooner voice prompt (generated, ElevenLabs via GlobalGPT) and how it was made |
 | `patches/` | Two one-place fixes so ACE-Step and SoulX-Singer run on CPU |
@@ -46,6 +48,7 @@ happens in the repository.
 | `build_daisy.py` | Score + lyrics → `song.json`, the singer parts, the chords-only band guide; runs the lyrics check first |
 | `lint_lyrics.py` | Lyrics check: syllable splits English never makes ("lo-nging"), dictionary picks that are the wrong word ("led" for "lead") |
 | `seeded_soulx.sh`, `heavy.sh` | Render a singer part with a fixed seed; the lock that runs one heavy job at a time and re-runs one killed for memory |
+| `assemble_vocal.py` | Place the parts on the song timeline |
 | `line_target.py`, `place_line.py` | Re-render one line (always with its surrounding notes) and put it into its part |
 | `comp_takes.py` | Join two takes inside a rest |
 | `phrase_shift2.py`, `fix_early_word.py`, `enforce_rests.py` | Timing: whole phrases onto the beat, early words moved without cutting, every rest silent |
@@ -113,6 +116,6 @@ Key numbers: 144 bpm in 3/4, vocal −17 semitones (G → D), band −5; 212 bar
 
 ## Rights
 
-Daisy Bell (Dacre died 1926) and Der Überzieher (Reutter died 1931) are public domain, melody and
-words; the scores served only as the source of the notes. The voice is generated, not a real singer.
+Daisy Bell (Dacre died 1926) is public domain, melody and words; the score served only as the
+source of the notes. The voice is generated, not a real singer.
 This repository is private.

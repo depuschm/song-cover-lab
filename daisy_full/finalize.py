@@ -73,7 +73,7 @@ for part, (wav, tj, start) in CHOICE.items():
     specs.append(f"{out}:{start}:{lead}")
 print(f"ALL PARTS: {total_ok}/{total_n} measurable notes on the exact score pitch")
 
-subprocess.run([PY, "/home/claude/ueberzieher/assemble_vocal.py", "265", "final/vocal_track.wav"] + specs, check=True,
+subprocess.run([PY, "/home/claude/daisy_full/assemble_vocal.py", "265", "final/vocal_track.wav"] + specs, check=True,
                capture_output=True)
 subprocess.run([PY, "/home/claude/acestep_work/mix_song.py", "final/vocal_track.wav", "0", "band_full.wav", "0",
                 prefix], check=True, capture_output=True)
