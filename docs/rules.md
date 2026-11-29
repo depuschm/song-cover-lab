@@ -93,6 +93,19 @@ The principle: never stretch or re-time the inside of a phrase. Move whole phras
 - **A sound the singer drops in every take can be doubled in the singer's part.** Four takes of "road's" sang "rose"; written R-OW-D-D-Z the "d" came out clear. "or woe" sang "oh oh" in six takes; with AO-R-R and W-W-OW both the "r" and the "w" came back. Try new seeds first; double only the sound that keeps going missing.
 - **Correcting one note's pitch** (`fix_note_pitch.py`, Praat PSOLA on that note only, 30 ms ramps, crossfaded back) is the last resort: only when no take sings the line right otherwise (seven takes of "wheel or woe" each put "will" or "by" 0.7-1.1 semitones off), only for 0.3-1.5 semitones, and followed by every check.
 
+## The video
+
+The singer is lip-synced to the dry vocal, the band-only parts are generated video, and every cut is checked.
+
+- **Lip sync:** InfiniteTalk at 480p on the singing blocks (verse + chorus, about 80 s each), the dry vocal at a public link, the singer image invented (never a real person). Keep the prompt that lets him be expressive; a fault in one spot is fixed with a new seed, not a calmer instruction.
+- **A spot is patched, not the whole block:** the patch renders from the old clip's own frame just before the fault, so its start is seamless, and it joins back where both clips look most alike.
+- **No still pictures:** the intro, interludes and ending are generated video (MAGI-2, image-to-video between the exact frames they join), with the band playing behind the singer.
+- **He never talks while the band plays alone; acting natural is fine:** lips closed or still, a closed-mouth smile, blinking, swaying, a breath before he sings. The prompt says so, and `check_video.py` fails a band-only part when the lips open and close like words (2 cycles within 2.5 s) or stay apart through most of it while moving. The first intro, lips apart all 9.5 s, read as talking.
+- **No color jump at a cut:** a generated clip is graded its own way (the first intro jumped by Delta E 3.0 into the singing). Every generated clip gets the singing clips' colors (a per-channel LUT from the frames that meet at the cut), and `check_video.py` fails any cut over Delta E 2.5 or brightness 2.0.
+- **Same sharpness:** generated clips come at 1080p, the lip sync at 480p; the generated ones are brought down to the lip sync's detail so the cut doesn't jump in sharpness.
+- **Prices from the billing, not the list:** MAGI-2 charges by length (10 s at 1080p = 2,400 credits, though the list says 1,200).
+- **Every link, task and credit** goes into the song's `video/<pipeline>/sources.json`, and every downloaded clip into git (result links expire after 30 days).
+
 ## Checks before delivery
 
 Every check runs on the whole assembled track, not only on each part, since seams between parts hide faults that no part shows. A failed check means fixing the part or rendering a new take, never delivering with a note.
@@ -179,3 +192,5 @@ Tried, measured or heard, and worse than the current method. Do not repeat them.
 | `pipeline/checks/check_held_notes.py`, `check_words.py` | The held-note and word checks in the table above |
 | `songs/<song>/assemble_band.py`, `make_band.sh`; `pipeline/band/band_room.py`, `local_room.py` | Band from the reused block, room reverb, longer tails in intro, interludes and ending |
 | `pipeline/band/mix_song.py`, `pipeline/mix.sh` | Mix vocal and band (vocal −17 dB, band −22 dB), clean and vintage versions |
+| `pipeline/video/assemble_lipsync.py`, `check_video.py` | Lip-sync and generated clips on the song timeline, colors matched, mix underneath; the video checks (talking, color at cuts) |
+| `pipeline/lyrics/make_subtitles.py` | Timed lyrics as separate files: SRT captions and word-by-word ASS karaoke |

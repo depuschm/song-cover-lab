@@ -21,6 +21,7 @@ set the variables there (or in the environment) instead.
 | wav2vec2 phoneme model `facebook/wav2vec2-lv-60-espeak-cv-ft` | 1.2 GB | https://huggingface.co/facebook/wav2vec2-lv-60-espeak-cv-ft | automatically on first use, into `~/.cache/huggingface/hub/` |
 | homr's recognition models (ONNX) | 0.15 GB | https://github.com/liebharc/homr/releases (`onnx_checkpoints`) | `homr --init`, into homr's package folder in `$OMR_PY`'s venv |
 | Demucs `htdemucs` (only to make a new voice prompt) | 0.08 GB | https://dl.fbaipublicfiles.com/demucs/ (Demucs's own source) | automatically on first use |
+| MediaPipe face landmarker (video checks: is he talking?) | 3.7 MB | https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task | by hand: `curl` it to `/home/claude/models/` (`FACE_MODEL` in `env.sh`); `pip install mediapipe` into `$PY`'s venv |
 | CMU Pronouncing Dictionary | 3.5 MB | https://github.com/cmusphinx/cmudict, packaged as `cmudict` on PyPI | with `pip install cmudict` |
 | The voice prompt (ElevenLabs a cappella) | 0.5 MB | generated once through GlobalGPT | in this repository: `pipeline/singer/voice/` |
 

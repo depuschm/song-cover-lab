@@ -12,6 +12,8 @@ Scenes, each its own file (joined without re-encoding, then the sound added):
   part N     the lip-sync clip, scaled to 1920x1080, placed at its block's start in the song
   interlude  the last frame of clip N dissolving into the first frame of clip N+1, so nothing jumps
   ending     the last clip's last frame with a slow push-in, fading to black with the band's ring-out
+Then check_video.py runs on the result (no talking in band-only scenes, no color jump at any cut); the
+exit code is 0 only when it passes. Generated clips get the singing clips' colors (color_lut) first.
 A part whose clip is missing ends the video there (fading out), so one block can be watched before the
 others are paid for; --until cuts the sound and picture at that song time.
 """
@@ -19,6 +21,8 @@ import json
 import os
 import subprocess
 import sys
+
+import numpy as np
 
 song_dir, vdir, mix, out = sys.argv[1:5]
 until = next((float(a.split("=")[1]) for a in sys.argv[5:] if a.startswith("--until=")), None)
@@ -87,13 +91,45 @@ def dissolve(img_a, img_b, n, name):
 SOFT = f"scale=832:464:flags=bicubic,{FIT}"
 
 
-def instrumental(clip, n, name, fade_in=0.0, fade_out=0.0, keep="end"):
+def grab(clip, vf, which, name):
+    """One frame of a clip (first or last) through a filter chain, as an RGB array."""
+    import cv2
+    p = os.path.join(work, name)
+    args = ["-sseof", "-1", "-i", clip, "-vf", vf, "-update", "1", p] if which == "last" else \
+        ["-i", clip, "-vf", vf, "-frames:v", "1", p]
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", *args], check=True)
+    return cv2.cvtColor(cv2.imread(p), cv2.COLOR_BGR2RGB)
+
+
+def color_lut(sources, references, name):
+    """A 1D LUT (.cube) that gives the generated clip the singing clips' colors: per channel, the source
+    frames' histogram mapped onto the reference frames' histogram. Generated video models grade colors
+    their own way; without this the cut into the singing shows a color jump (Delta E 3.0 on the first intro)."""
+    src = np.concatenate([f.reshape(-1, 3) for f in sources])
+    ref = np.concatenate([f.reshape(-1, 3) for f in references])
+    lut = np.zeros((256, 3))
+    for c in range(3):
+        cs = np.cumsum(np.bincount(src[:, c], minlength=256)) / len(src)
+        cr = np.cumsum(np.bincount(ref[:, c], minlength=256)) / len(ref)
+        lut[:, c] = np.interp(cs, cr, np.arange(256)) / 255.0
+    p = os.path.join(work, name)
+    with open(p, "w") as f:
+        f.write(f'TITLE "{name}"\nLUT_1D_SIZE 256\n')
+        f.writelines(f"{r:.6f} {g:.6f} {b:.6f}\n" for r, g, b in lut)
+    return p
+
+
+def instrumental(clip, n, name, joins, fade_in=0.0, fade_out=0.0, keep="end"):
     """A generated instrumental clip fitted to n frames: keep its end (it ends on the next singing frame),
-    or its start (it begins on the last singing frame)."""
+    or its start (it begins on the last singing frame). joins = [(which frame of this clip, singing clip,
+    which frame of it)]: the frames that meet at the cuts, used to match the colors."""
     total = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", clip],
                                  capture_output=True, text=True).stdout)
     skip = max(0.0, total - n / FPS) if keep == "end" else 0.0
-    vf = f"{SOFT},fps={FPS},tpad=stop_mode=clone:stop_duration=2"
+    srcs = [grab(clip, SOFT, w, f"{name}_{w}_src.png") for w, _, _ in joins]
+    refs = [grab(c, FIT, w2, f"{name}_{w2}_ref.png") for _, c, w2 in joins]
+    lut = color_lut(srcs, refs, name.replace(".mp4", ".cube"))
+    vf = f"{SOFT},lut1d=file='{lut}',fps={FPS},tpad=stop_mode=clone:stop_duration=2"
     if fade_in:
         vf += f",fade=t=in:st=0:d={fade_in}"
     if fade_out:
@@ -105,7 +141,8 @@ scenes = []
 clips = [os.path.join(vdir, "clips", f"part{p['part']}.mp4") for p in parts]
 intro_clip = os.path.join(vdir, "clips", "intro.mp4")
 if os.path.exists(intro_clip):
-    scenes.append(instrumental(intro_clip, nframes(0, parts[0]["song_time"][0]), "s00_intro.mp4", fade_in=1.5))
+    scenes.append(instrumental(intro_clip, nframes(0, parts[0]["song_time"][0]), "s00_intro.mp4",
+                               [("last", clips[0], "first")], fade_in=1.5))
 else:
     first = frame(clips[0], "first", "first1.png")
     scenes.append(still(first, nframes(0, parts[0]["song_time"][0]), "s00_intro.mp4", 1.06, 1.0, fade_in=1.5))
@@ -126,6 +163,17 @@ for i, (p, clip) in enumerate(zip(parts, clips)):
     else:
         scenes.append(still(last, nframes(b, end_t), f"s{i + 1:02d}b_ending.mp4", 1.0, 1.05, fade_out=2.5))
 
+kinds = []
+t = 0.0
+for sc in scenes:
+    n = int(subprocess.run(["ffprobe", "-v", "error", "-count_frames", "-select_streams", "v:0", "-show_entries",
+                            "stream=nb_read_frames", "-of", "csv=p=0", sc], capture_output=True, text=True).stdout)
+    name = os.path.basename(sc)[:-4]
+    kinds.append({"name": name, "kind": "singing" if "_part" in name else "instrumental", "start": round(t, 3),
+                  "end": round(t + n / FPS, 3), "source": "generated clip" if name.endswith(("intro", "interlude", "ending"))
+                  and os.path.exists(os.path.join(vdir, "clips", name.split("_")[-1] + ".mp4")) else "picture"})
+    t += n / FPS
+json.dump(kinds, open(os.path.join(work, "scenes.json"), "w"), indent=1)
 lst = os.path.join(work, "scenes.txt")
 with open(lst, "w") as f:
     f.writelines(f"file '{os.path.abspath(s)}'\n" for s in scenes)
@@ -138,3 +186,8 @@ if r.returncode:
     sys.exit("ffmpeg failed adding the sound")
 os.replace(tmp, out)
 print(f"{len(scenes)} scenes, {end_t:.2f} s; written {out}")
+# the gate: no talking while the band plays alone, no color jump at any cut
+rc = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "check_video.py"), out,
+                     os.path.join(work, "scenes.json")]).returncode
+print("PASS: every video check passed" if rc == 0 else f"FAIL: {rc} video check(s) failed; see above")
+sys.exit(1 if rc else 0)
