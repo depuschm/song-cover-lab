@@ -45,9 +45,14 @@ def run(args, name):
 
 def frame(clip, which, name):
     """First or last frame of a clip, at 1920x1080."""
-    pos = ["-sseof", "-0.1"] if which == "last" else []
     p = os.path.join(work, name)
-    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", *pos, "-i", clip, "-vf", FIT, "-frames:v", "1", p], check=True)
+    if which == "last":   # decode the last second and keep overwriting: the picture left is the last frame
+        args = ["-sseof", "-1", "-i", clip, "-vf", FIT, "-update", "1", p]
+    else:
+        args = ["-i", clip, "-vf", FIT, "-frames:v", "1", p]
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", *args], check=True)
+    if not os.path.exists(p):
+        sys.exit(f"could not take the {which} frame of {clip}")
     return p
 
 
@@ -84,7 +89,8 @@ for i, (p, clip) in enumerate(zip(parts, clips)):
     last_part = i == len(parts) - 1
     b_cut = min(b, end_t)
     n = nframes(a, b_cut)
-    vf = FIT + (f",fade=t=out:st={n / FPS - 1.0}:d=1.0" if (until and b_cut < b) else "")
+    # the model's clip can be a few frames shorter than its audio: hold the last frame so the timeline stays exact
+    vf = FIT + ",tpad=stop_mode=clone:stop_duration=2" + (f",fade=t=out:st={n / FPS - 1.0}:d=1.0" if (until and b_cut < b) else "")
     scenes.append(run(["-i", clip, "-vf", vf, "-frames:v", str(n), "-an", *ENC], f"s{i + 1:02d}a_part{p['part']}.mp4"))
     if b_cut >= end_t:
         break

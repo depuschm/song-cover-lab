@@ -69,7 +69,12 @@
       "resolution": "480p",
       "credits": 8100,
       "submitted": "2026-11-29 20:41 CET",
-      "status": "queued"
+      "status": "succeeded",
+      "result_url": "https://static.futureshareai.com/open/video/20261129/197c5e04-86e8-4429-9e42-8230d7537aa7.mp4",
+      "result_url_valid_until": "about 2026-12-29",
+      "file": "clips/part1.mp4",
+      "video": "832x464, 25 fps, 80.04 s (audio 80.17 s)",
+      "took": "about 13 minutes"
     }
   ],
   "credits_spent": 8100
