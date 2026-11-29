@@ -15,21 +15,62 @@
     "prompt": "Realistic vintage photograph of an invented, non-famous 1920s vaudeville crooner in his early 30s, singing on a small speakeasy stage. Medium close-up from the chest up, face turned toward the camera and evenly lit, mouth slightly open as if mid-song, lips and teeth clearly visible. A vintage microphone stands off to the side and does not cover the face. Slicked-back hair, three-piece suit with a bow tie. Warm sepia tones, soft film grain, shallow depth of field, a ragtime piano and small band softly blurred in the background. Natural skin texture, no text, no watermark."
   },
   "audio_parts": [
-    {"part": 1, "file": "audio/vocal_part1.mp3", "song_time": [9.5, 89.72], "sings": "verse 1 + chorus 1",
-     "public_url": "https://raw.githubusercontent.com/depuschm/song-cover-lab/58cef6a8a90385ceae533356b35c521c58df988c/songs/daisy-bell/video/lipsync-crooner/audio/vocal_part1.mp3"},
-    {"part": 2, "file": "audio/vocal_part2.mp3", "song_time": [94.5, 174.72], "sings": "verse 2 + chorus 2",
-     "public_url": "https://raw.githubusercontent.com/depuschm/song-cover-lab/58cef6a8a90385ceae533356b35c521c58df988c/songs/daisy-bell/video/lipsync-crooner/audio/vocal_part2.mp3"},
-    {"part": 3, "file": "audio/vocal_part3.mp3", "song_time": [179.5, 259.72], "sings": "verse 3 + chorus 3",
-     "public_url": "https://raw.githubusercontent.com/depuschm/song-cover-lab/58cef6a8a90385ceae533356b35c521c58df988c/songs/daisy-bell/video/lipsync-crooner/audio/vocal_part3.mp3"}
+    {
+      "part": 1,
+      "file": "audio/vocal_part1.mp3",
+      "song_time": [
+        9.5,
+        89.72
+      ],
+      "sings": "verse 1 + chorus 1",
+      "public_url": "https://raw.githubusercontent.com/depuschm/song-cover-lab/58cef6a8a90385ceae533356b35c521c58df988c/songs/daisy-bell/video/lipsync-crooner/audio/vocal_part1.mp3"
+    },
+    {
+      "part": 2,
+      "file": "audio/vocal_part2.mp3",
+      "song_time": [
+        94.5,
+        174.72
+      ],
+      "sings": "verse 2 + chorus 2",
+      "public_url": "https://raw.githubusercontent.com/depuschm/song-cover-lab/58cef6a8a90385ceae533356b35c521c58df988c/songs/daisy-bell/video/lipsync-crooner/audio/vocal_part2.mp3"
+    },
+    {
+      "part": 3,
+      "file": "audio/vocal_part3.mp3",
+      "song_time": [
+        179.5,
+        259.72
+      ],
+      "sings": "verse 3 + chorus 3",
+      "public_url": "https://raw.githubusercontent.com/depuschm/song-cover-lab/58cef6a8a90385ceae533356b35c521c58df988c/songs/daisy-bell/video/lipsync-crooner/audio/vocal_part3.mp3"
+    }
   ],
   "audio_cut": "ffmpeg -ss <start> -t 80.17 -i vocal/vocal_track.wav -ac 1 -ar 44100 -b:a 192k audio/vocal_partN.mp3 (start 9.5, 94.5, 179.5)",
   "lip_sync": {
     "model": "infinitetalk",
     "resolution": "480p",
     "price": "100 credits per second of audio, rounded up: 81 s = 8,100 credits per part",
-    "request": {"model": "infinitetalk", "images": ["<image public_url>"], "audio": "<part public_url> (a URL string in the top-level audio field)", "resolution": "480p",
-                "prompt": "A 1920s crooner sings expressively to the audience on a small speakeasy stage, natural mouth shapes for every word, subtle head movements, natural blinking, gentle swaying to the waltz, the camera stays still."}
+    "request": {
+      "model": "infinitetalk",
+      "images": [
+        "<image public_url>"
+      ],
+      "audio": "<part public_url> (a URL string in the top-level audio field)",
+      "resolution": "480p",
+      "prompt": "A 1920s crooner sings expressively to the audience on a small speakeasy stage, natural mouth shapes for every word, subtle head movements, natural blinking, gentle swaying to the waltz, the camera stays still."
+    }
   },
-  "tasks": [],
-  "credits_spent": 0
+  "tasks": [
+    {
+      "part": 1,
+      "task_id": "1278243126288573440",
+      "model": "infinitetalk",
+      "resolution": "480p",
+      "credits": 8100,
+      "submitted": "2026-11-29 20:41 CET",
+      "status": "queued"
+    }
+  ],
+  "credits_spent": 8100
 }

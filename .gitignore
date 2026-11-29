@@ -7,6 +7,7 @@ __pycache__/
 songs/*/vocal/work/
 songs/*/band/work/
 songs/*/mix/work/
+songs/*/video/*/work/
 songs/*/build/band_block_guide.wav
 # trial renders: every new take goes into renders/ (never committed); a take the song uses is copied
 # into takes/ with the singer part it was sung from, and listed in takes/parts.txt

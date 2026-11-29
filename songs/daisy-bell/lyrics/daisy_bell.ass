@@ -1,0 +1,63 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Lyrics,DejaVu Serif,64,&H0040C8F0,&H00D8EEF5,&H00101010,&H80000000,0,0,0,0,100,100,0,0,1,3,2,2,80,80,70,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:09.75,0:00:14.70,Lyrics,,0,0,0,,{\k25}{\kf42}There {\kf42}is {\kf42}a {\kf83}flower {\kf125}within {\kf42}my {\kf83}heart,
+Dialogue: 0,0:00:14.75,0:00:19.70,Lyrics,,0,0,0,,{\k25}{\kf250}Daisy, {\kf208}Daisy!
+Dialogue: 0,0:00:19.75,0:00:24.70,Lyrics,,0,0,0,,{\k25}{\kf83}Planted {\kf42}one {\kf42}day {\kf42}by {\kf42}a {\kf125}glancing {\kf83}dart,
+Dialogue: 0,0:00:24.75,0:00:29.57,Lyrics,,0,0,0,,{\k25}{\kf83}Planted {\kf42}by {\kf125}Daisy {\kf167}Bell!
+Dialogue: 0,0:00:29.75,0:00:34.70,Lyrics,,0,0,0,,{\k25}{\kf83}Whether {\kf42}she {\kf42}loves {\kf42}me {\kf42}or {\kf83}loves {\kf42}me {\kf83}not,
+Dialogue: 0,0:00:34.75,0:00:39.57,Lyrics,,0,0,0,,{\k25}{\kf83}Sometimes {\kf42}it's {\kf83}hard {\kf42}to {\kf167}tell;
+Dialogue: 0,0:00:39.75,0:00:44.28,Lyrics,,0,0,0,,{\k25}{\kf42}Yet {\kf42}I {\kf42}am {\kf83}longing {\kf42}to {\kf83}share {\kf42}the {\kf83}lot
+Dialogue: 0,0:00:44.33,0:00:49.70,Lyrics,,0,0,0,,{\k25}{\kf42}Of {\kf125}beautiful {\kf125}Daisy {\kf250}Bell!
+Dialogue: 0,0:00:49.75,0:00:54.70,Lyrics,,0,0,0,,{\k25}{\kf250}Daisy, {\kf208}Daisy,
+Dialogue: 0,0:00:54.75,0:00:59.70,Lyrics,,0,0,0,,{\k25}{\kf42}Give {\kf42}me {\kf42}your {\kf125}answer, {\kf208}do!
+Dialogue: 0,0:00:59.75,0:01:04.70,Lyrics,,0,0,0,,{\k25}{\kf125}I'm {\kf125}half {\kf208}crazy,
+Dialogue: 0,0:01:04.75,0:01:09.28,Lyrics,,0,0,0,,{\k25}{\kf42}All {\kf42}for {\kf42}the {\kf83}love {\kf42}of {\kf167}you!
+Dialogue: 0,0:01:09.33,0:01:14.28,Lyrics,,0,0,0,,{\k25}{\kf42}It {\kf42}won't {\kf42}be {\kf42}a {\kf125}stylish {\kf208}marriage,
+Dialogue: 0,0:01:14.33,0:01:19.28,Lyrics,,0,0,0,,{\k25}{\kf42}I {\kf83}can't {\kf125}afford {\kf42}a {\kf167}carriage,
+Dialogue: 0,0:01:19.33,0:01:22.07,Lyrics,,0,0,0,,{\k25}{\kf42}But {\kf83}you'll {\kf42}look {\kf42}sweet
+Dialogue: 0,0:01:22.25,0:01:24.28,Lyrics,,0,0,0,,{\k25}{\kf83}On {\kf42}the {\kf42}seat
+Dialogue: 0,0:01:24.33,0:01:29.57,Lyrics,,0,0,0,,{\k25}{\kf21}Of {\kf21}a {\kf125}bicycle {\kf83}built {\kf42}for {\kf167}two!
+Dialogue: 0,0:01:34.75,0:01:39.70,Lyrics,,0,0,0,,{\k25}{\kf42}We {\kf42}will {\kf42}go {\kf83}"tandem" {\kf42}as {\kf83}man {\kf42}and {\kf83}wife,
+Dialogue: 0,0:01:39.75,0:01:44.70,Lyrics,,0,0,0,,{\k25}{\kf250}Daisy, {\kf208}Daisy!
+Dialogue: 0,0:01:44.75,0:01:49.70,Lyrics,,0,0,0,,{\k25}{\kf83}"Ped'ling" {\kf83}away {\kf42}down {\kf42}the {\kf83}road {\kf42}of {\kf83}life,
+Dialogue: 0,0:01:49.75,0:01:54.57,Lyrics,,0,0,0,,{\k25}{\kf42}I {\kf42}and {\kf42}my {\kf125}Daisy {\kf167}Bell!
+Dialogue: 0,0:01:54.75,0:01:59.70,Lyrics,,0,0,0,,{\k25}{\kf42}When {\kf42}the {\kf42}road's {\kf42}dark {\kf42}we {\kf42}can {\kf83}both {\kf125}despise
+Dialogue: 0,0:01:59.75,0:02:04.57,Lyrics,,0,0,0,,{\k25}{\kf83}P'licemen {\kf42}and {\kf83}"lamps" {\kf42}as {\kf167}well;
+Dialogue: 0,0:02:04.75,0:02:09.28,Lyrics,,0,0,0,,{\k25}{\kf42}There {\kf42}are {\kf42}"bright {\kf42}lights" {\kf42}in {\kf42}the {\kf125}dazzling {\kf83}eyes
+Dialogue: 0,0:02:09.33,0:02:14.70,Lyrics,,0,0,0,,{\k25}{\kf42}Of {\kf125}beautiful {\kf125}Daisy {\kf250}Bell!
+Dialogue: 0,0:02:14.75,0:02:19.70,Lyrics,,0,0,0,,{\k25}{\kf250}Daisy, {\kf208}Daisy,
+Dialogue: 0,0:02:19.75,0:02:24.70,Lyrics,,0,0,0,,{\k25}{\kf42}Give {\kf42}me {\kf42}your {\kf125}answer, {\kf208}do!
+Dialogue: 0,0:02:24.75,0:02:29.70,Lyrics,,0,0,0,,{\k25}{\kf125}I'm {\kf125}half {\kf208}crazy,
+Dialogue: 0,0:02:29.75,0:02:34.28,Lyrics,,0,0,0,,{\k25}{\kf42}All {\kf42}for {\kf42}the {\kf83}love {\kf42}of {\kf167}you!
+Dialogue: 0,0:02:34.33,0:02:39.28,Lyrics,,0,0,0,,{\k25}{\kf42}It {\kf42}won't {\kf42}be {\kf42}a {\kf125}stylish {\kf208}marriage,
+Dialogue: 0,0:02:39.33,0:02:44.28,Lyrics,,0,0,0,,{\k25}{\kf42}I {\kf83}can't {\kf125}afford {\kf42}a {\kf167}carriage,
+Dialogue: 0,0:02:44.33,0:02:47.07,Lyrics,,0,0,0,,{\k25}{\kf42}But {\kf83}you'll {\kf42}look {\kf42}sweet
+Dialogue: 0,0:02:47.25,0:02:49.28,Lyrics,,0,0,0,,{\k25}{\kf83}On {\kf42}the {\kf42}seat
+Dialogue: 0,0:02:49.33,0:02:54.57,Lyrics,,0,0,0,,{\k25}{\kf21}Of {\kf21}a {\kf125}bicycle {\kf83}built {\kf42}for {\kf167}two!
+Dialogue: 0,0:02:59.75,0:03:04.70,Lyrics,,0,0,0,,{\k25}{\kf42}I {\kf42}will {\kf42}stand {\kf42}by {\kf42}you {\kf42}in {\kf83}"wheel" {\kf42}or {\kf83}woe,
+Dialogue: 0,0:03:04.75,0:03:09.70,Lyrics,,0,0,0,,{\k25}{\kf250}Daisy, {\kf208}Daisy!
+Dialogue: 0,0:03:09.75,0:03:14.70,Lyrics,,0,0,0,,{\k25}{\kf42}You'll {\kf42}be {\kf42}the {\kf42}belle {\kf42}which {\kf42}I'll {\kf83}ring, {\kf42}you {\kf83}know!
+Dialogue: 0,0:03:14.75,0:03:19.57,Lyrics,,0,0,0,,{\k25}{\kf42}Sweet {\kf83}little {\kf125}Daisy {\kf167}Bell!
+Dialogue: 0,0:03:19.75,0:03:24.70,Lyrics,,0,0,0,,{\k25}{\kf42}You'll {\kf42}take {\kf42}the {\kf42}"lead" {\kf42}in {\kf42}each {\kf83}"trip" {\kf42}we {\kf83}take,
+Dialogue: 0,0:03:24.75,0:03:29.57,Lyrics,,0,0,0,,{\k25}{\kf42}Then, {\kf42}if {\kf42}I {\kf83}don't {\kf42}do {\kf167}well,
+Dialogue: 0,0:03:29.75,0:03:34.28,Lyrics,,0,0,0,,{\k25}{\kf42}I {\kf42}will {\kf83}permit {\kf42}you {\kf42}to {\kf83}use {\kf42}the {\kf83}brake,
+Dialogue: 0,0:03:34.33,0:03:39.70,Lyrics,,0,0,0,,{\k25}{\kf42}My {\kf125}beautiful {\kf125}Daisy {\kf250}Bell!
+Dialogue: 0,0:03:39.75,0:03:44.70,Lyrics,,0,0,0,,{\k25}{\kf250}Daisy, {\kf208}Daisy,
+Dialogue: 0,0:03:44.75,0:03:49.70,Lyrics,,0,0,0,,{\k25}{\kf42}Give {\kf42}me {\kf42}your {\kf125}answer, {\kf208}do!
+Dialogue: 0,0:03:49.75,0:03:54.70,Lyrics,,0,0,0,,{\k25}{\kf125}I'm {\kf125}half {\kf208}crazy,
+Dialogue: 0,0:03:54.75,0:03:59.28,Lyrics,,0,0,0,,{\k25}{\kf42}All {\kf42}for {\kf42}the {\kf83}love {\kf42}of {\kf167}you!
+Dialogue: 0,0:03:59.33,0:04:04.28,Lyrics,,0,0,0,,{\k25}{\kf42}It {\kf42}won't {\kf42}be {\kf42}a {\kf125}stylish {\kf208}marriage,
+Dialogue: 0,0:04:04.33,0:04:09.28,Lyrics,,0,0,0,,{\k25}{\kf42}I {\kf83}can't {\kf125}afford {\kf42}a {\kf167}carriage,
+Dialogue: 0,0:04:09.33,0:04:12.07,Lyrics,,0,0,0,,{\k25}{\kf42}But {\kf83}you'll {\kf42}look {\kf42}sweet
+Dialogue: 0,0:04:12.25,0:04:14.28,Lyrics,,0,0,0,,{\k25}{\kf83}On {\kf42}the {\kf42}seat
+Dialogue: 0,0:04:14.33,0:04:19.57,Lyrics,,0,0,0,,{\k25}{\kf21}Of {\kf21}a {\kf125}bicycle {\kf83}built {\kf42}for {\kf167}two!
