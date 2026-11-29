@@ -77,7 +77,7 @@
       "took": "about 13 minutes"
     },
     {
-      "part": "intro",
+      "part": "intro (first try, replaced)",
       "task_id": "1278271801805609984",
       "model": "magi-2",
       "resolution": "1080p",
@@ -93,14 +93,47 @@
       "status": "succeeded",
       "result_url": "https://static.futureshareai.com/open/video/20261129/a840ce1a-ed42-4d50-a9bb-e65ef4bc58f8.mp4",
       "result_url_valid_until": "about 2026-12-29",
+      "file": "not kept (replaced by the second intro)",
+      "video": "1928x1076, 25 fps, 10.0 s",
+      "used": "its last 9.5 s, scaled to the lip sync's sharpness (832x464, then 1920x1080)",
+      "rejected_because": "the singer seemed to talk (lips apart all the time and moving; check_video.py: TALKING), colors jumped at the cut (Delta E 3.0, fixed since by the color LUT), and the microphone head wobbled frame to frame (0:05-0:07)"
+    },
+    {
+      "part": "intro",
+      "task_id": "1278296188227263488",
+      "model": "magi-2",
+      "resolution": "1080p",
+      "duration_s": 10,
+      "credits": 2400,
+      "images": [
+        "inputs/part1_first.png (first frame)",
+        "inputs/part1_first.png (last frame)"
+      ],
+      "generate_audio": false,
+      "prompt": "The same shot from start to end, the camera stays still. A 1920s crooner stands at a vintage microphone on a small speakeasy stage while the band plays the instrumental intro. He is not singing and not talking: his lips stay closed, with a calm, warm closed-mouth smile. He acts naturally, listens to the music, blinks, breathes, sways gently to the slow waltz and nods softly on each bar. Only in the last half second does he part his lips to start singing. The microphone and its stand are completely still and rigid; they do not move, turn or change shape. Behind him the band plays: the pianist's hands move over the piano keys, the bass player plucks his upright bass. Warm sepia tones, soft film grain, vintage photograph look, natural motion, no text.",
+      "submitted": "2026-11-29 21:35 CET",
+      "status": "succeeded",
+      "result_url": "https://static.futureshareai.com/open/video/20261129/54d806b3-2167-4f17-9fa5-f906d9dddca0.mp4",
       "file": "clips/intro.mp4",
       "video": "1928x1076, 25 fps, 10.0 s",
-      "used": "its last 9.5 s, scaled to the lip sync's sharpness (832x464, then 1920x1080)"
+      "check": "FAIL: TALKING from 0:06.2 (the model drifts toward the open mouth of its end frame and moves the lips like words); colors pass (Delta E 0.7-0.8 at the cut); the microphone wobble remains in the raw clip and is removed by pasting the still microphone (still_props)"
     }
   ],
-  "credits_spent": 10500,
+  "credits_spent": 12900,
   "instrumental_clips": {
     "model": "magi-2",
     "note": "image-to-video between given first and last frames, so the instrumental parts join the singing clips without a jump; billed by length: 10 s at 1080p = 2,400 credits (the model list said 1,200 flat)"
-  }
+  },
+  "still_props": [
+    {
+      "name": "microphone head, ring and stand",
+      "box": [
+        0.655,
+        0.33,
+        0.805,
+        1.0
+      ],
+      "why": "generated video makes the rigid microphone wobble and its mesh shimmer (seen at 0:05-0:07 of the first intro); it is pasted still from the joining singing frame"
+    }
+  ]
 }

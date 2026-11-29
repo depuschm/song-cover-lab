@@ -130,6 +130,28 @@ def instrumental(clip, n, name, joins, fade_in=0.0, fade_out=0.0, keep="end"):
     refs = [grab(c, FIT, w2, f"{name}_{w2}_ref.png") for _, c, w2 in joins]
     lut = color_lut(srcs, refs, name.replace(".mp4", ".cube"))
     vf = f"{SOFT},lut1d=file='{lut}',fps={FPS},tpad=stop_mode=clone:stop_duration=2"
+    props = src.get("still_props", [])
+    if props:
+        # rigid props (the microphone) wobble and shimmer in generated video: paste the still prop from the
+        # singing frame this clip joins, through a soft-edged mask, so it cannot move at all
+        import cv2
+        ref_png = os.path.join(work, f"{name}_{joins[0][2]}_ref.png")
+        mask = np.zeros((H, W), np.float32)
+        for pr in props:
+            x0, y0, x1, y1 = pr["box"]
+            mask[int(y0 * H):int(y1 * H), int(x0 * W):int(x1 * W)] = 1.0
+        mask = cv2.GaussianBlur(mask, (0, 0), 6)
+        mask_png = os.path.join(work, f"{name}_mask.png")
+        cv2.imwrite(mask_png, (mask * 255).astype(np.uint8))
+        fade = ""
+        if fade_in:
+            fade += f",fade=t=in:st=0:d={fade_in}"
+        if fade_out:
+            fade += f",fade=t=out:st={n / FPS - fade_out}:d={fade_out}"
+        fc = (f"[0:v]{vf}[v];[1:v]format=rgba[r];[2:v]format=gray[a];[r][a]alphamerge[ra];"
+              f"[v][ra]overlay=shortest=1,format=yuv420p{fade}[out]")
+        return run(["-ss", f"{skip:.3f}", "-i", clip, "-loop", "1", "-i", ref_png, "-loop", "1", "-i", mask_png,
+                    "-filter_complex", fc, "-map", "[out]", "-frames:v", str(n), "-an", *ENC], name)
     if fade_in:
         vf += f",fade=t=in:st=0:d={fade_in}"
     if fade_out:
