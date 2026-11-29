@@ -6,7 +6,9 @@ Reads  <video_dir>/sources.json: "audio_parts" (where each sung block starts and
 Writes <out.mp4>: 1920x1080, 30 fps, H.264 + AAC; scene files go to <video_dir>/work/.
 
 Scenes, each its own file (joined without re-encoding, then the sound added):
-  intro      the first frame of clip 1, a slow pull-back ending exactly on that frame; fades in from black
+  intro      clips/intro.mp4 if it exists (generated between clip 1's first frame and itself: the band plays,
+             the singer waits), its end kept so it lands on clip 1's first frame; else that frame as a still
+             with a slow pull-back. Fades in from black
   part N     the lip-sync clip, scaled to 1920x1080, placed at its block's start in the song
   interlude  the last frame of clip N dissolving into the first frame of clip N+1, so nothing jumps
   ending     the last clip's last frame with a slow push-in, fading to black with the band's ring-out
@@ -80,10 +82,33 @@ def dissolve(img_a, img_b, n, name):
                 "-frames:v", str(n), *ENC], name)
 
 
+# generated instrumental clips (video model between given first and last frames) are rendered at a higher
+# resolution than the lip sync; bring them to the lip sync's sharpness so the cuts don't jump in detail
+SOFT = f"scale=832:464:flags=bicubic,{FIT}"
+
+
+def instrumental(clip, n, name, fade_in=0.0, fade_out=0.0, keep="end"):
+    """A generated instrumental clip fitted to n frames: keep its end (it ends on the next singing frame),
+    or its start (it begins on the last singing frame)."""
+    total = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", clip],
+                                 capture_output=True, text=True).stdout)
+    skip = max(0.0, total - n / FPS) if keep == "end" else 0.0
+    vf = f"{SOFT},fps={FPS},tpad=stop_mode=clone:stop_duration=2"
+    if fade_in:
+        vf += f",fade=t=in:st=0:d={fade_in}"
+    if fade_out:
+        vf += f",fade=t=out:st={n / FPS - fade_out}:d={fade_out}"
+    return run(["-ss", f"{skip:.3f}", "-i", clip, "-vf", vf, "-frames:v", str(n), "-an", *ENC], name)
+
+
 scenes = []
 clips = [os.path.join(vdir, "clips", f"part{p['part']}.mp4") for p in parts]
-first = frame(clips[0], "first", "first1.png")
-scenes.append(still(first, nframes(0, parts[0]["song_time"][0]), "s00_intro.mp4", 1.06, 1.0, fade_in=1.5))
+intro_clip = os.path.join(vdir, "clips", "intro.mp4")
+if os.path.exists(intro_clip):
+    scenes.append(instrumental(intro_clip, nframes(0, parts[0]["song_time"][0]), "s00_intro.mp4", fade_in=1.5))
+else:
+    first = frame(clips[0], "first", "first1.png")
+    scenes.append(still(first, nframes(0, parts[0]["song_time"][0]), "s00_intro.mp4", 1.06, 1.0, fade_in=1.5))
 for i, (p, clip) in enumerate(zip(parts, clips)):
     a, b = p["song_time"]
     last_part = i == len(parts) - 1

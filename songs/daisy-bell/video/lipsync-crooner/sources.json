@@ -75,7 +75,32 @@
       "file": "clips/part1.mp4",
       "video": "832x464, 25 fps, 80.04 s (audio 80.17 s)",
       "took": "about 13 minutes"
+    },
+    {
+      "part": "intro",
+      "task_id": "1278271801805609984",
+      "model": "magi-2",
+      "resolution": "1080p",
+      "duration_s": 10,
+      "credits": 2400,
+      "images": [
+        "inputs/part1_first.png (first frame)",
+        "inputs/part1_first.png (last frame)"
+      ],
+      "generate_audio": false,
+      "prompt": "The same shot from start to end, the camera stays still. A 1920s crooner stands at a vintage microphone on a small speakeasy stage, during the band's instrumental intro. He does not sing: his mouth stays closed, he smiles warmly, listens and sways gently to a slow waltz in 3/4, with a small nod on each bar. Behind him the band plays: the pianist's hands move over the piano keys, the bass player plucks his upright bass. At the very end he lifts his chin and opens his mouth to begin singing. Warm sepia tones, soft film grain, vintage photograph look, natural motion, no text.",
+      "submitted": "2026-11-29 21:10 CET",
+      "status": "succeeded",
+      "result_url": "https://static.futureshareai.com/open/video/20261129/a840ce1a-ed42-4d50-a9bb-e65ef4bc58f8.mp4",
+      "result_url_valid_until": "about 2026-12-29",
+      "file": "clips/intro.mp4",
+      "video": "1928x1076, 25 fps, 10.0 s",
+      "used": "its last 9.5 s, scaled to the lip sync's sharpness (832x464, then 1920x1080)"
     }
   ],
-  "credits_spent": 8100
+  "credits_spent": 10500,
+  "instrumental_clips": {
+    "model": "magi-2",
+    "note": "image-to-video between given first and last frames, so the instrumental parts join the singing clips without a jump; billed by length: 10 s at 1080p = 2,400 credits (the model list said 1,200 flat)"
+  }
 }
