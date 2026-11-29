@@ -1,9 +1,10 @@
 {
   "what": "Daisy Bell v12, lip-synced crooner video (no lyrics burnt in). Every input, link, setting, task and credit cost, so the video can be made again.",
   "song": {
-    "version": "v12",
-    "sound_in_video": "mix/daisy_bell_v12_clean.mp3 (clean mix, chosen by the user)",
-    "lip_sync_audio": "the dry vocal (vocal/vocal_track.wav), cut into the three sung blocks below; syncing to the voice alone is tighter than to the mix"
+    "version": "v13",
+    "sound_in_video": "mix/daisy_bell_v13_clean.mp3 (clean mix, chosen by the user)",
+    "lip_sync_audio": "the dry vocal (vocal/vocal_track.wav) from song time 0 (audio/vocal_full.mp3) for the one-shot; the three sung blocks (audio_parts) were used for the earlier part 1. Syncing to the voice alone is tighter than to the mix",
+    "lip_sync_note": "the one-shot was lip-synced to the v12 vocal; v13 differs only in two lines (\"man and wife\" 1:34-1:40, \"I'm half crazy\" 3:49-3:55, each sung again with its missing \"f\"), the same notes on the same beats"
   },
   "image": {
     "file": "singer.png",

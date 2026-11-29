@@ -2,7 +2,8 @@
 
 For each consonant of the hissing kind (S Z SH ZH CH JH, and the softer F TH) in song.json, the strongest
 frication in its place is measured: in 10 ms frames, only frames where the high band (above 3 kHz)
-carries most of the sound (within 8 dB of the whole band) count, since a sung vowel never does;
+carries most of the sound (within 8 dB of the whole band; for F and TH within 3 dB, since a breath or the
+next word's start is within 4-7 dB and passed for the missing "f" of "wife") count, as a sung vowel never does;
 the loudest such frame, relative to the singing level of its note, is the consonant's strength
 (none at all = missing). Its place: an ending consonant from 0.3 s before its note ends to 0.12 s
 after (so a consonant sung onto the next word, "marria" + "dge-I", still counts); a leading
@@ -42,6 +43,10 @@ full = 20 * np.log10(librosa.feature.rms(y=y, frame_length=win * 2, hop_length=h
 full1 = 20 * np.log10(librosa.feature.rms(y=y, frame_length=win, hop_length=hop)[0] + 1e-7)
 hf = 20 * np.log10(librosa.feature.rms(y=hp, frame_length=win, hop_length=hop)[0] + 1e-7)
 fric = np.where(hf - full1 > -8, hf, -120.0)     # frication-dominated frames only
+# the soft F and TH: only frames where the hiss carries nearly all of the sound (within 3 dB). A breath after
+# the word or the start of the next one is noise too, 4-7 dB under the whole, and passed for the missing "f"
+# of "wife" (v12, 1:38.75); a sung "f" is within 0.2-1.5 dB ("life", "half")
+fric_soft = np.where(hf - full1 > -3, hf, -120.0)
 t = np.arange(len(full)) * hop / sr + off
 
 STRONG = {"S", "Z", "SH", "ZH", "CH", "JH"}
@@ -78,9 +83,10 @@ for i, n in enumerate(notes):
         sel = (t >= a) & (t < b)
         if not sel.sum():
             continue
-        k = np.argmax(fric[sel])
+        fr = fric_soft if p in WEAK else fric
+        k = np.argmax(fr[sel])
         items.append({"t": n["t"], "syl": n["syl"], "ph": p, "pos": "start" if j < v else "end",
-                      "rel": max(float(fric[sel][k] - ref), -60.0), "at": float(t[sel][k])})
+                      "rel": max(float(fr[sel][k] - ref), -60.0), "at": float(t[sel][k])})
 
 limits = {}
 for kind, members, drop in (("strong", STRONG, 11.0), ("weak", WEAK, 10.0)):

@@ -1,4 +1,4 @@
-# The 12 sung parts of Daisy Bell v11: which take each part uses and the singer part (score data)
+# The 12 sung parts of Daisy Bell v13: which take each part uses and the singer part (score data)
 # it was sung from. pipeline/rebuild_vocal.sh reads this file; paths are relative to this folder.
 # Song offset = the part's start on the song timeline minus its 0.5 s lead-in.
 # How each take was made: ../README.md, section "The takes".

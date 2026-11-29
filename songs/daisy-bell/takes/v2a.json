@@ -1,15 +1,1 @@
-[
- {
-  "index": "v2a_0_20067",
-  "language": "English",
-  "time": [
-   0,
-   20067
-  ],
-  "duration": "0.500 0.417 0.417 0.417 0.417 0.417 0.417 0.833 0.417 0.833 0.417 1.250 1.250 1.250 0.833 0.417 0.417 0.417 0.417 0.417 0.417 0.417 0.833 0.417 0.833 0.417 0.417 0.417 0.417 0.417 0.417 0.417 1.667 0.400",
-  "text": "<SP> we will go tan dem as man and wife <SP> dai sy dai sy <SP> ped ling a way down the road of life <SP> i and my dai dai sy bell <SP>",
-  "phoneme": "<SP> en_W-IY1 en_W-IH1-L en_G-OW1 en_T-AE1-N en_D-AH0-M en_AE1-Z en_M-AE1-N en_AE1-N-D en_W-AY1-F <SP> en_D-EY1 en_Z-IY1 en_D-EY1 en_Z-IY1 <SP> en_P-EH1-D en_L-IH0-NG en_AH0 en_W-EY1 en_D-AW1-N en_DH-AH0 en_R-OW1-D en_AH1-V en_L-AY1-F <SP> en_AY1 en_AE1-N-D en_M-AY1 en_D-EY1 en_D-EY1 en_Z-IY0 en_B-EH1-L <SP>",
-  "note_pitch": "0 57 56 57 54 52 50 52 49 45 0 52 45 57 54 0 57 56 57 54 52 50 52 49 45 0 50 57 50 49 45 52 50 0",
-  "note_type": "1 2 2 2 2 2 2 2 2 2 1 2 2 2 2 1 2 2 2 2 2 2 2 2 2 1 2 2 2 2 3 2 2 1"
- }
-]
+[{"index": "v2a_0_20067", "language": "English", "time": [0, 20067], "duration": "0.500 0.417 0.417 0.417 0.417 0.417 0.417 0.833 0.417 0.833 0.417 1.250 1.250 1.250 0.833 0.417 0.417 0.417 0.417 0.417 0.417 0.417 0.833 0.417 0.833 0.417 0.417 0.417 0.417 0.417 0.417 0.417 1.667 0.400", "text": "<SP> we will go tan dem as man and wife <SP> dai sy dai sy <SP> ped ling a way down the road of life <SP> i and my dai dai sy bell <SP>", "phoneme": "<SP> en_W-IY1 en_W-IH1-L en_G-OW1 en_T-AE1-N en_D-AH0-M en_AE1-Z en_M-AE1-N en_AE1-N-D en_W-AY1-F-F <SP> en_D-EY1 en_Z-IY1 en_D-EY1 en_Z-IY1 <SP> en_P-EH1-D en_L-IH0-NG en_AH0 en_W-EY1 en_D-AW1-N en_DH-AH0 en_R-OW1-D en_AH1-V en_L-AY1-F <SP> en_AY1 en_AE1-N-D en_M-AY1 en_D-EY1 en_D-EY1 en_Z-IY0 en_B-EH1-L <SP>", "note_pitch": "0 57 56 57 54 52 50 52 49 45 0 52 45 57 54 0 57 56 57 54 52 50 52 49 45 0 50 57 50 49 45 52 50 0", "note_type": "1 2 2 2 2 2 2 2 2 2 1 2 2 2 2 1 2 2 2 2 2 2 2 2 2 1 2 2 2 2 3 2 2 1"}]

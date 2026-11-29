@@ -175,7 +175,7 @@ again, but not bit for bit (CPU arithmetic: correlation 0.9995), which is why th
 ## 8. Mix (`pipeline/mix.sh`)
 
 ```bash
-pipeline/mix.sh songs/<song> v12
+pipeline/mix.sh songs/<song> v13
 ```
 `band/mix_song.py` puts the vocal at −17 dB and the band at −22 dB and writes a clean version and a vintage
 one (narrow band like an acoustic gramophone, soft saturation, crackle and hiss); ffmpeg makes the MP3s.
