@@ -1,6 +1,8 @@
 # Python
 __pycache__/
 *.pyc
+# caches tools write into the folder they run from (ACE-Step: .cache/acestep)
+.cache/
 # work files the scripts recreate (intermediate audio, logs)
 songs/*/vocal/work/
 songs/*/band/work/

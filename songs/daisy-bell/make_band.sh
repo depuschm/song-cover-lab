@@ -16,7 +16,8 @@ S=$(cd "$(dirname "$0")" && pwd); W=$S/band/work
 mkdir -p $W
 if [ "$1" != "--from-block" ]; then
   rm -rf $W/acestep
-  BAND_BPM=144 BAND_KEY="D major" BAND_TS=3 $HEAVY $PY $PIPE/band/run_band.py $ACESTEP_REPO \
+  # ACESTEP_PROJECT_ROOT: ACE-Step keeps its run-time cache (.cache/acestep) in its own folder, not here
+  ACESTEP_PROJECT_ROOT=$ACESTEP_REPO BAND_BPM=144 BAND_KEY="D major" BAND_TS=3 $HEAVY $PY $PIPE/band/run_band.py $ACESTEP_REPO \
     $S/build/band_block_guide.wav $W/acestep 0.5 7 > $W/acestep.log 2>&1
   rc=$?; [ $rc -eq 0 ] && ls $W/acestep/*.wav > /dev/null 2>&1 \
     || { echo "band generation failed (exit $rc), see $W/acestep.log"; exit 1; }
