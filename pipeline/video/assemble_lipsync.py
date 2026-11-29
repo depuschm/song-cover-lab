@@ -131,27 +131,38 @@ def instrumental(clip, n, name, joins, fade_in=0.0, fade_out=0.0, keep="end"):
     lut = color_lut(srcs, refs, name.replace(".mp4", ".cube"))
     vf = f"{SOFT},lut1d=file='{lut}',fps={FPS},tpad=stop_mode=clone:stop_duration=2"
     props = src.get("still_props", [])
-    if props:
-        # rigid props (the microphone) wobble and shimmer in generated video: paste the still prop from the
-        # singing frame this clip joins, through a soft-edged mask, so it cannot move at all
+    blend = float(src.get("blend_into_singing_s", 0)) if keep == "end" else 0.0
+    if props or blend:
         import cv2
-        ref_png = os.path.join(work, f"{name}_{joins[0][2]}_ref.png")
-        mask = np.zeros((H, W), np.float32)
-        for pr in props:
-            x0, y0, x1, y1 = pr["box"]
-            mask[int(y0 * H):int(y1 * H), int(x0 * W):int(x1 * W)] = 1.0
-        mask = cv2.GaussianBlur(mask, (0, 0), 6)
-        mask_png = os.path.join(work, f"{name}_mask.png")
-        cv2.imwrite(mask_png, (mask * 255).astype(np.uint8))
+        ref_png = os.path.join(work, f"{name}_{joins[0][2]}_ref.png")   # the singing frame this clip joins
+        fc, last = f"[0:v]{vf}[v0]", "v0"
+        inputs = ["-ss", f"{skip:.3f}", "-i", clip, "-loop", "1", "-i", ref_png]
+        if props:
+            # rigid props (the microphone) wobble and shimmer in generated video: paste the still prop from
+            # the singing frame through a soft-edged mask, so it cannot move at all
+            mask = np.zeros((H, W), np.float32)
+            for pr in props:
+                x0, y0, x1, y1 = pr["box"]
+                mask[int(y0 * H):int(y1 * H), int(x0 * W):int(x1 * W)] = 1.0
+            mask = cv2.GaussianBlur(mask, (0, 0), 6)
+            mask_png = os.path.join(work, f"{name}_mask.png")
+            cv2.imwrite(mask_png, (mask * 255).astype(np.uint8))
+            inputs += ["-loop", "1", "-i", mask_png]
+            fc += f";[1:v]format=rgba[r];[2:v]format=gray[a];[r][a]alphamerge[ra];[{last}][ra]overlay=shortest=1[v1]"
+            last = "v1"
+        if blend:
+            # the clip ends on a closed-lips version of the singing frame; in its last moment it blends into
+            # the real singing frame (mouth parted to sing), like a breath before the first word
+            fc += (f";[1:v]format=rgba,fade=t=in:st={n / FPS - blend:.3f}:d={blend:.3f}:alpha=1[rb];"
+                   f"[{last}][rb]overlay=shortest=1[v2]")
+            last = "v2"
         fade = ""
         if fade_in:
             fade += f",fade=t=in:st=0:d={fade_in}"
         if fade_out:
             fade += f",fade=t=out:st={n / FPS - fade_out}:d={fade_out}"
-        fc = (f"[0:v]{vf}[v];[1:v]format=rgba[r];[2:v]format=gray[a];[r][a]alphamerge[ra];"
-              f"[v][ra]overlay=shortest=1,format=yuv420p{fade}[out]")
-        return run(["-ss", f"{skip:.3f}", "-i", clip, "-loop", "1", "-i", ref_png, "-loop", "1", "-i", mask_png,
-                    "-filter_complex", fc, "-map", "[out]", "-frames:v", str(n), "-an", *ENC], name)
+        fc += f";[{last}]format=yuv420p{fade}[out]"
+        return run([*inputs, "-filter_complex", fc, "-map", "[out]", "-frames:v", str(n), "-an", *ENC], name)
     if fade_in:
         vf += f",fade=t=in:st=0:d={fade_in}"
     if fade_out:
@@ -161,6 +172,19 @@ def instrumental(clip, n, name, joins, fade_in=0.0, fade_out=0.0, keep="end"):
 
 scenes = []
 clips = [os.path.join(vdir, "clips", f"part{p['part']}.mp4") for p in parts]
+# optional edit step: patches (a re-rendered spot put into its singing block, see patch_clip.py)
+for pt in src.get("patches", []):
+    pc = os.path.join(vdir, pt["clip"])
+    if not os.path.exists(pc):
+        print(f"patch {pt['clip']} not there yet: part {pt['part']} is used without it")
+        continue
+    k = next(i for i, p in enumerate(parts) if p["part"] == pt["part"])
+    patched = os.path.join(work, f"part{pt['part']}_patched.mp4")
+    r = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "patch_clip.py"),
+                        clips[k], pc, str(pt["start_frame"]), patched])
+    if r.returncode:
+        sys.exit(f"patching part {pt['part']} failed")
+    clips[k] = patched
 intro_clip = os.path.join(vdir, "clips", "intro.mp4")
 if os.path.exists(intro_clip):
     scenes.append(instrumental(intro_clip, nframes(0, parts[0]["song_time"][0]), "s00_intro.mp4",

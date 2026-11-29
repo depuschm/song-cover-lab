@@ -180,6 +180,34 @@ pipeline/mix.sh songs/<song> v12
 `band/mix_song.py` puts the vocal at −17 dB and the band at −22 dB and writes a clean version and a vintage
 one (narrow band like an acoustic gramophone, soft saturation, crackle and hiss); ffmpeg makes the MP3s.
 
+## 9. Video (its own pipeline: the lip-synced crooner)
+
+Reads only the song folder's finished files (`vocal/`, `mix/`, `build/song.json`) and writes
+`songs/<song>/video/lipsync-crooner/`; every input, link, task and credit is in its `sources.json`.
+
+1. **Singing blocks:** the dry vocal cut into verse + chorus blocks (80 s each), committed so they have public
+   links; InfiniteTalk (GlobalGPT, 480p, 100 credits/s) lip-syncs the invented crooner picture to each ->
+   `clips/part<N>.mp4`.
+2. **Band-only parts** (intro, interludes, ending): generated video (MAGI-2, 1080p, 2,400 credits per 10 s)
+   between the exact frames they join, the singer silent and natural, the band playing -> `clips/intro.mp4` ...
+3. **Assembly** (`pipeline/video/assemble_lipsync.py`): everything on the song timeline at 1920x1080/30 fps,
+   generated clips brought to the lip sync's sharpness and colors, the mix underneath.
+4. **Checks** (`pipeline/video/check_video.py`, run by the assembly): no talking while the band plays alone, no
+   color jump at any cut. The assembly exits with FAIL otherwise.
+5. **Lyrics** (`pipeline/lyrics/make_subtitles.py`): separate SRT and ASS files, so each platform gets its own
+   lyric style; nothing is burnt into the video here.
+
+**Optional edit steps**, switched on per song in `sources.json` (each one exists because a fault was seen):
+
+| Step | Switch | What it fixes |
+|---|---|---|
+| Patch a spot | `patches` + `pipeline/video/patch_clip.py` | One bad moment in a singing block (a head shake): re-rendered from the clip's own frame just before it, joined back where both look most alike. 100 credits/s instead of the whole block |
+| Still props | `still_props` (boxes) | Rigid props (the microphone) wobble and shimmer in generated video: pasted still from the singing frame with a soft edge |
+| Closed lips | `closed_lips` + `pipeline/video/mouth_from_edit.py` | A band-only clip aimed at an open-mouth frame looks like talking: it ends on that frame with closed lips instead (only the mouth taken from an image edit, about 200 credits) |
+| Blend into singing | `blend_into_singing_s` | With closed lips: the last 0.1 s blends into the real singing frame, like a breath before the first word |
+| Closed-lips singer picture | `singer_closed_lips.png` | Optional start picture for new singing blocks, so they start and end with closed lips |
+| Color match | always on | Generated clips are graded their own way; a per-channel LUT gives them the singing clips' colors |
+
 ## Adding a new song
 
 1. Check the rights (public domain, the user's own, or licensed) and find the printed score (step 1).
@@ -195,7 +223,7 @@ one (narrow band like an acoustic gramophone, soft saturation, crackle and hiss)
 
 - Research log (options compared: Suno, ACE-Step, Synthesizer V, SoulX-Singer, Mureka, Udio; why score mode):
   https://claude.ai/artifact/2PJzSDAT6Z148L8XPuGYYn
-- A singing music video with GlobalGPT (song → singer image → lip sync), not part of this pipeline yet:
+- The first singing-video test with GlobalGPT (song → singer image → lip sync), where step 9 started:
   https://claude.ai/artifact/9CUwDWBUxd8yW71BDVH4D1
 - Earlier work: Der Überzieher (Otto Reutter, English and German) and every dropped script are in the tag
   `archive-2026-11-29` (`git checkout archive-2026-11-29`); the release of the same name is for the earlier

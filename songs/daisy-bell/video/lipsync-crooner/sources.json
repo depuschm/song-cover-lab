@@ -99,7 +99,7 @@
       "rejected_because": "the singer seemed to talk (lips apart all the time and moving; check_video.py: TALKING), colors jumped at the cut (Delta E 3.0, fixed since by the color LUT), and the microphone head wobbled frame to frame (0:05-0:07)"
     },
     {
-      "part": "intro",
+      "part": "intro (second try, replaced)",
       "task_id": "1278296188227263488",
       "model": "magi-2",
       "resolution": "1080p",
@@ -114,12 +114,51 @@
       "submitted": "2026-11-29 21:35 CET",
       "status": "succeeded",
       "result_url": "https://static.futureshareai.com/open/video/20261129/54d806b3-2167-4f17-9fa5-f906d9dddca0.mp4",
-      "file": "clips/intro.mp4",
+      "file": "not kept (replaced by the third intro)",
       "video": "1928x1076, 25 fps, 10.0 s",
       "check": "FAIL: TALKING from 0:06.2 (the model drifts toward the open mouth of its end frame and moves the lips like words); colors pass (Delta E 0.7-0.8 at the cut); the microphone wobble remains in the raw clip and is removed by pasting the still microphone (still_props)"
+    },
+    {
+      "part": "closed lips on part 1's first frame",
+      "task_id": "1278311283024043008",
+      "model": "nano-banana-2.1",
+      "credits": 200,
+      "status": "succeeded",
+      "result_url": "https://static.futureshareai.com/open/image/20261129/343d288e-94dd-47e7-a866-0a6dbb7741e2.png",
+      "prompt": "Edit this photo: the man's lips are gently closed in a calm, relaxed closed-mouth smile, no teeth visible. Change nothing else: keep exactly the same face and identity, head position and angle, eyes, hair, suit, bow tie, the microphone, the pianist and bass player behind him, the room, the framing, the lighting, the warm sepia colors and the film grain."
+    },
+    {
+      "part": "closed lips on the singer picture",
+      "task_id": "1278311958072105984",
+      "model": "nano-banana-2.1",
+      "credits": 200,
+      "status": "succeeded",
+      "result_url": "https://static.futureshareai.com/open/image/20261129/a34702b2-0536-48c8-90f1-5d48236a614c.png",
+      "prompt": "Edit this photo: the man's lips are gently closed in a calm, relaxed closed-mouth smile, no teeth visible. Change nothing else: keep exactly the same face and identity, head position and angle, eyes, hair, suit, bow tie, the microphone, the pianist and bass player behind him, the room, the framing, the lighting, the warm sepia colors and the film grain."
+    },
+    {
+      "part": "intro",
+      "task_id": "1278313688273009664",
+      "model": "magi-2",
+      "resolution": "1080p",
+      "duration_s": 10,
+      "credits": 2400,
+      "images": [
+        "inputs/part1_first_mouth_closed.png (first frame)",
+        "inputs/part1_first_mouth_closed.png (last frame)"
+      ],
+      "generate_audio": false,
+      "prompt": "The same shot from start to end, the camera stays still. A 1920s crooner stands at a vintage microphone on a small speakeasy stage while the band plays the instrumental intro. He is not singing and not talking: his lips stay closed the whole time, with a calm, warm closed-mouth smile. He acts naturally, listens to the music, blinks, breathes, sways gently to the slow waltz and nods softly on each bar. The microphone and its stand are completely still and rigid. Behind him the band plays: the pianist's hands move over the piano keys, the bass player plucks his upright bass. Warm sepia tones, soft film grain, vintage photograph look, natural motion, no text.",
+      "submitted": "2026-11-29 21:52 CET",
+      "status": "succeeded",
+      "result_url": "https://static.futureshareai.com/open/video/20261129/43ab31cb-e643-4870-a8d3-2eb03fb78c39.mp4",
+      "result_url_valid_until": "about 2026-12-29",
+      "file": "clips/intro.mp4",
+      "video": "1928x1076, 25 fps, 10.0 s",
+      "check": "PASS: lips apart in 0% of the frames (1 open-close cycle in 9 s: a breath), color at the cut Delta E 0.8; microphone pasted still; the last 0.1 s blends into part 1's first frame"
     }
   ],
-  "credits_spent": 12900,
+  "credits_spent": 15700,
   "instrumental_clips": {
     "model": "magi-2",
     "note": "image-to-video between given first and last frames, so the instrumental parts join the singing clips without a jump; billed by length: 10 s at 1080p = 2,400 credits (the model list said 1,200 flat)"
@@ -134,6 +173,27 @@
         1.0
       ],
       "why": "generated video makes the rigid microphone wobble and its mesh shimmer (seen at 0:05-0:07 of the first intro); it is pasted still from the joining singing frame"
+    }
+  ],
+  "blend_into_singing_s": 0.1,
+  "closed_lips": {
+    "why": "a band-only clip that must end on the singing clip's first frame (mouth open, the singer image shows him mid-song) drifts toward the open mouth and looks like talking; it ends instead on a closed-lips version of that frame and blends into the open mouth in its last 0.1 s",
+    "frame": "inputs/part1_first_mouth_closed.png = inputs/part1_first.png with only the mouth taken from the Nano Banana edit inputs/part1_first_closed_lips.png (pipeline/video/mouth_from_edit.py)",
+    "singer_picture": "singer_closed_lips.png: the original singer picture with closed lips, an option for rendering parts 2 and 3 (their clips would then start and end with closed lips)"
+  },
+  "patches": [
+    {
+      "part": 1,
+      "clip": "clips/patch1.mp4",
+      "start_frame": 378,
+      "song_time": 24.62,
+      "why": "the head shakes several times at 0:25-0:27 ('Planted by Daisy Bell')",
+      "inputs": {
+        "picture": "inputs/part1_frame378.png",
+        "audio": "audio/vocal_patch1_24.62.mp3 (8.96 s)"
+      },
+      "request": "InfiniteTalk, 480p, the same prompt as the singing blocks, about 900 credits",
+      "status": "waiting: the connector could not pass the audio link (its audio field is typed true/false); to be run on the GlobalGPT website or in a fresh session"
     }
   ]
 }
