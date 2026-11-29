@@ -185,13 +185,17 @@ one (narrow band like an acoustic gramophone, soft saturation, crackle and hiss)
 Reads only the song folder's finished files (`vocal/`, `mix/`, `build/song.json`) and writes
 `songs/<song>/video/lipsync-crooner/`; every input, link, task and credit is in its `sources.json`.
 
-1. **Singing blocks:** the dry vocal cut into verse + chorus blocks (80 s each), committed so they have public
-   links; InfiniteTalk (GlobalGPT, 480p, 100 credits/s) lip-syncs the invented crooner picture to each ->
-   `clips/part<N>.mp4`.
-2. **Band-only parts** (intro, interludes, ending): generated video (MAGI-2, 1080p, 2,400 credits per 10 s)
-   between the exact frames they join, the singer silent and natural, the band playing -> `clips/intro.mp4` ...
-3. **Assembly** (`pipeline/video/assemble_lipsync.py`): everything on the song timeline at 1920x1080/30 fps,
-   generated clips brought to the lip sync's sharpness and colors, the mix underneath.
+1. **One shot (the way):** the whole dry vocal from song time 0 (`audio/vocal_full.mp3`, committed so it has a
+   public link) and the closed-lips singer picture; InfiniteTalk (GlobalGPT, 480p, 100 credits/s, up to 600 s)
+   lip-syncs the whole song in one render -> `clips/full.mp4` (`"one_shot"` in `sources.json`). One face, no joins;
+   while the band plays alone the vocal is silent and he listens with closed lips. Daisy Bell: 267 s, 26,700 credits.
+2. **Separate blocks (the older way, still supported):** verse + chorus blocks (80 s each) -> `clips/part<N>.mp4`,
+   band-only parts generated between them (MAGI-2, 1080p, 2,400 credits per 10 s) -> `clips/intro.mp4` ... Every
+   join between the two models morphs the face (`docs/rules.md`, dead ends): use it only with a real camera cut to
+   a different shot.
+3. **Assembly** (`pipeline/video/assemble_lipsync.py`): everything on the song timeline at 1920x1080/30 fps, the
+   mix underneath. With `clips/full.mp4` it is one scene (fading in and out); otherwise the blocks and band-only
+   scenes, generated clips brought to the lip sync's sharpness and colors.
 4. **Checks** (`pipeline/video/check_video.py`, run by the assembly): no talking while the band plays alone, lips
    closed until 0.2 s before the voice where the band leads into singing, no color jump and no picture jump at
    any cut. The assembly exits with FAIL otherwise.
@@ -202,7 +206,7 @@ Reads only the song folder's finished files (`vocal/`, `mix/`, `build/song.json`
 
 | Step | Switch | What it fixes |
 |---|---|---|
-| Patch a spot | `patches` + `pipeline/video/patch_clip.py` | One bad moment in a singing block (a head shake): re-rendered from the clip's own frame just before it, joined back where both look most alike. 100 credits/s instead of the whole block |
+| Patch a spot | `patches` (`"part": "full"` in a one-shot) + `pipeline/video/patch_clip.py` | One bad moment in a singing block (a head shake): re-rendered from the clip's own frame just before it, joined back where both look most alike. 100 credits/s instead of the whole block |
 | Still props | `still_props` (boxes) | Rigid props (the microphone) wobble and shimmer in generated video: pasted still from the singing frame with a soft edge |
 | Closed lips | `closed_lips` + `pipeline/video/mouth_from_edit.py` | A band-only clip aimed at an open-mouth frame looks like talking: it ends on that frame with closed lips instead (only the mouth taken from an image edit, about 200 credits) |
 | Closed lips in the lead-in | `closed_lips_lead_in` + `pipeline/video/close_mouth_lead_in.py` | A singing clip that starts with an open mouth before the voice: the same closed lips in its first frames (moved with the head), handed back to its own mouth over the 3 frames before the voice, so the band-only clip before it ends on exactly its first frame. Free |

@@ -3,7 +3,8 @@ no color jump and no picture jump at any cut.
 
 Usage: python check_video.py <video.mp4> <scenes.json> [--plot]
 Reads  the video and the scene list assemble_lipsync.py writes (work/scenes.json: name, kind, start, end;
-       kind = "instrumental" for the band-only scenes, "singing" for the lip-sync clips).
+       kind = "instrumental" for the band-only scenes, "singing" for the lip-sync clips; stretches with the
+       same "shot" are one continuous render, so there is no cut between them to check).
 Prints every failure in capitals, then a summary line; exit code = number of failures.
 
 1. No talking while the band plays alone; acting natural is fine. In every instrumental scene the lips'
@@ -55,7 +56,14 @@ def frame_at(t):
 
 fails = []
 # ---------------------------------------------------------------- 2. color at every cut
+def same_shot(a, b):
+    """Two stretches of one continuous render (a one-shot video) meet without a cut."""
+    return a.get("shot") is not None and a.get("shot") == b.get("shot")
+
+
 for a, b in zip(scenes, scenes[1:]):
+    if same_shot(a, b):
+        continue
     t = b["start"]
     fa, fb = frame_at(t - 1 / fps), frame_at(t)
     if fa is None or fb is None:
@@ -88,6 +96,8 @@ def block_change(a, b):
 
 
 for a, b in zip(scenes, scenes[1:]):
+    if same_shot(a, b):
+        continue
     n = int(round(b["start"] * fps))
     g = [grey(k) for k in range(n - 4, n + 4)]
     if any(x is None for x in g):
@@ -174,6 +184,6 @@ for i, sc in enumerate(scenes):
 
 for f in fails:
     print("  " + f)
-print(f"{video}: {len(scenes) - 1} cuts, {sum(s['kind'] == 'instrumental' for s in scenes)} band-only scenes and "
+print(f"{video}: {sum(not same_shot(a, b) for a, b in zip(scenes, scenes[1:]))} cuts, {sum(s['kind'] == 'instrumental' for s in scenes)} band-only scenes and "
       f"{sum('voice_start' in s for s in scenes)} voice starts checked, {len(fails)} failing")
 sys.exit(min(len(fails), 100))

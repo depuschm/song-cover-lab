@@ -5,6 +5,9 @@ Reads  <video_dir>/sources.json: "audio_parts" (where each sung block starts and
        the downloaded clips <video_dir>/clips/part<N>.mp4 (the lip sync of each block).
 Writes <out.mp4>: 1920x1080, 30 fps, H.264 + AAC; scene files go to <video_dir>/work/.
 
+One shot (sources.json "one_shot", the clip of the whole song there): one scene, fading in from black and out
+with the band's ring-out; the scene list names the band-only and sung stretches by song time for the checks.
+Otherwise the separate blocks (the older way; each join between two video models morphs the face):
 Scenes, each its own file (joined without re-encoding, then the sound added):
   intro      clips/intro.mp4 if it exists (generated between clip 1's first frame and itself: the band plays,
              the singer waits), its end kept so it lands on clip 1's first frame; else that frame as a still
@@ -36,7 +39,10 @@ ENC = ["-c:v", "libx264", "-crf", "18", "-preset", "veryfast", "-pix_fmt", "yuv4
 work = os.path.join(vdir, "work")
 os.makedirs(work, exist_ok=True)
 src = json.load(open(os.path.join(vdir, "sources.json")))
-parts = [p for p in src["audio_parts"] if os.path.exists(os.path.join(vdir, "clips", f"part{p['part']}.mp4"))]
+one_clip = os.path.join(vdir, src["one_shot"]["file"]) if "one_shot" in src else None
+ONE_SHOT = bool(one_clip and os.path.exists(one_clip))   # one lip-sync render of the whole song: no joins at all
+parts = src["audio_parts"] if ONE_SHOT else \
+    [p for p in src["audio_parts"] if os.path.exists(os.path.join(vdir, "clips", f"part{p['part']}.mp4"))]
 if not parts:
     sys.exit("no clips in " + os.path.join(vdir, "clips"))
 song_len = json.load(open(os.path.join(song_dir, "build", "song.json")))["total"] + 2.0   # + ring-out
@@ -175,23 +181,6 @@ def instrumental(clip, n, name, joins, fade_in=0.0, fade_out=0.0, keep="end"):
     return run(["-ss", f"{skip:.3f}", "-i", clip, "-vf", vf, "-frames:v", str(n), "-an", *ENC], name)
 
 
-scenes = []
-clips = [os.path.join(vdir, "clips", f"part{p['part']}.mp4") for p in parts]
-# optional edit step: patches (a re-rendered spot put into its singing block, see patch_clip.py)
-for pt in src.get("patches", []):
-    pc = os.path.join(vdir, pt["clip"])
-    if not os.path.exists(pc):
-        print(f"patch {pt['clip']} not there yet: part {pt['part']} is used without it")
-        continue
-    k = next(i for i, p in enumerate(parts) if p["part"] == pt["part"])
-    patched = os.path.join(work, f"part{pt['part']}_patched.mp4")
-    r = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "patch_clip.py"),
-                        clips[k], pc, str(pt["start_frame"]), patched])
-    if r.returncode:
-        sys.exit(f"patching part {pt['part']} failed")
-    clips[k] = patched
-
-
 _vocal = []
 
 
@@ -209,60 +198,125 @@ def voice_start(a, b):
     return a + int(np.argmax(rms > np.abs(y).max() * 10 ** (-40 / 20))) * 0.01
 
 
-# optional edit step: closed lips in a singing clip's silent lead-in (see close_mouth_lead_in.py), so the
-# band-only clip before it can end on the very same frame without an open mouth. By default the lips are
-# closed until 3 frames before the voice starts and the clip's own mouth is back on the voice
-for cl in src.get("closed_lips_lead_in", []):
-    k = next(i for i, p in enumerate(parts) if p["part"] == cl["part"])
-    a = parts[k]["song_time"][0]
-    clip_fps = float(Fraction(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
-                                              "stream=r_frame_rate", "-of", "csv=p=0", clips[k]],
-                                             capture_output=True, text=True).stdout.strip()))
-    fade_f = int(cl.get("fade_frames", 3))
-    hold_f = int(cl.get("hold_frames", int((voice_start(a, a + 5) - a) * clip_fps) - fade_f))
-    closed_out = os.path.join(work, f"part{cl['part']}_lead_in.mp4")
-    r = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "close_mouth_lead_in.py"),
-                        clips[k], os.path.join(vdir, cl["frame"]), str(hold_f), str(fade_f), closed_out])
-    if r.returncode or not os.path.exists(closed_out):
-        sys.exit(f"closing the lips in part {cl['part']}'s lead-in failed")
-    clips[k] = closed_out
-intro_clip = os.path.join(vdir, "clips", "intro.mp4")
-if os.path.exists(intro_clip):
-    scenes.append(instrumental(intro_clip, nframes(0, parts[0]["song_time"][0]), "s00_intro.mp4",
-                               [("last", clips[0], "first")], fade_in=1.5))
-else:
-    first = frame(clips[0], "first", "first1.png")
-    scenes.append(still(first, nframes(0, parts[0]["song_time"][0]), "s00_intro.mp4", 1.06, 1.0, fade_in=1.5))
-for i, (p, clip) in enumerate(zip(parts, clips)):
-    a, b = p["song_time"]
-    last_part = i == len(parts) - 1
-    b_cut = min(b, end_t)
-    n = nframes(a, b_cut)
-    # the model's clip can be a few frames shorter than its audio: hold the last frame so the timeline stays exact
-    vf = FIT + ",tpad=stop_mode=clone:stop_duration=2" + (f",fade=t=out:st={n / FPS - 1.0}:d=1.0" if (until and b_cut < b) else "")
-    scenes.append(run(["-i", clip, "-vf", vf, "-frames:v", str(n), "-an", *ENC], f"s{i + 1:02d}a_part{p['part']}.mp4"))
-    if b_cut >= end_t:
-        break
-    last = frame(clip, "last", f"last{p['part']}.png")
-    if not last_part:
-        nxt = frame(clips[i + 1], "first", f"first{parts[i + 1]['part']}.png")
-        scenes.append(dissolve(last, nxt, nframes(b, parts[i + 1]["song_time"][0]), f"s{i + 1:02d}b_interlude.mp4"))
-    else:
-        scenes.append(still(last, nframes(b, end_t), f"s{i + 1:02d}b_ending.mp4", 1.0, 1.05, fade_out=2.5))
 
-kinds = []
-t = 0.0
-for sc in scenes:
-    n = int(subprocess.run(["ffprobe", "-v", "error", "-count_frames", "-select_streams", "v:0", "-show_entries",
-                            "stream=nb_read_frames", "-of", "csv=p=0", sc], capture_output=True, text=True).stdout)
-    name = os.path.basename(sc)[:-4]
-    kinds.append({"name": name, "kind": "singing" if "_part" in name else "instrumental", "start": round(t, 3),
-                  "end": round(t + n / FPS, 3), "source": "generated clip" if name.endswith(("intro", "interlude", "ending"))
-                  and os.path.exists(os.path.join(vdir, "clips", name.split("_")[-1] + ".mp4")) else "picture"})
-    if "_part" in name:   # where the voice starts in this scene (the video checks keep the lips closed until then)
-        p = next(q for q in parts if q["part"] == int(name.split("_part")[1]))
-        kinds[-1]["voice_start"] = round(t + voice_start(*p["song_time"]) - p["song_time"][0], 3)
-    t += n / FPS
+def split_scenes():
+    """Separate clips per sung block, band-only scenes between them (generated clips or pictures);
+    every scene its own shot, cut together."""
+    scenes = []
+    clips = [os.path.join(vdir, "clips", f"part{p['part']}.mp4") for p in parts]
+    # optional edit step: patches (a re-rendered spot put into its singing block, see patch_clip.py)
+    for pt in src.get("patches", []):
+        pc = os.path.join(vdir, pt["clip"])
+        if not os.path.exists(pc):
+            print(f"patch {pt['clip']} not there yet: part {pt['part']} is used without it")
+            continue
+        k = next(i for i, p in enumerate(parts) if p["part"] == pt["part"])
+        patched = os.path.join(work, f"part{pt['part']}_patched.mp4")
+        r = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "patch_clip.py"),
+                            clips[k], pc, str(pt["start_frame"]), patched])
+        if r.returncode:
+            sys.exit(f"patching part {pt['part']} failed")
+        clips[k] = patched
+
+
+    # optional edit step: closed lips in a singing clip's silent lead-in (see close_mouth_lead_in.py), so the
+    # band-only clip before it can end on the very same frame without an open mouth. By default the lips are
+    # closed until 3 frames before the voice starts and the clip's own mouth is back on the voice
+    for cl in src.get("closed_lips_lead_in", []):
+        k = next(i for i, p in enumerate(parts) if p["part"] == cl["part"])
+        a = parts[k]["song_time"][0]
+        clip_fps = float(Fraction(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                                                  "stream=r_frame_rate", "-of", "csv=p=0", clips[k]],
+                                                 capture_output=True, text=True).stdout.strip()))
+        fade_f = int(cl.get("fade_frames", 3))
+        hold_f = int(cl.get("hold_frames", int((voice_start(a, a + 5) - a) * clip_fps) - fade_f))
+        closed_out = os.path.join(work, f"part{cl['part']}_lead_in.mp4")
+        r = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "close_mouth_lead_in.py"),
+                            clips[k], os.path.join(vdir, cl["frame"]), str(hold_f), str(fade_f), closed_out])
+        if r.returncode or not os.path.exists(closed_out):
+            sys.exit(f"closing the lips in part {cl['part']}'s lead-in failed")
+        clips[k] = closed_out
+    intro_clip = os.path.join(vdir, "clips", "intro.mp4")
+    if os.path.exists(intro_clip):
+        scenes.append(instrumental(intro_clip, nframes(0, parts[0]["song_time"][0]), "s00_intro.mp4",
+                                   [("last", clips[0], "first")], fade_in=1.5))
+    else:
+        first = frame(clips[0], "first", "first1.png")
+        scenes.append(still(first, nframes(0, parts[0]["song_time"][0]), "s00_intro.mp4", 1.06, 1.0, fade_in=1.5))
+    for i, (p, clip) in enumerate(zip(parts, clips)):
+        a, b = p["song_time"]
+        last_part = i == len(parts) - 1
+        b_cut = min(b, end_t)
+        n = nframes(a, b_cut)
+        # the model's clip can be a few frames shorter than its audio: hold the last frame so the timeline stays exact
+        vf = FIT + ",tpad=stop_mode=clone:stop_duration=2" + (f",fade=t=out:st={n / FPS - 1.0}:d=1.0" if (until and b_cut < b) else "")
+        scenes.append(run(["-i", clip, "-vf", vf, "-frames:v", str(n), "-an", *ENC], f"s{i + 1:02d}a_part{p['part']}.mp4"))
+        if b_cut >= end_t:
+            break
+        last = frame(clip, "last", f"last{p['part']}.png")
+        if not last_part:
+            nxt = frame(clips[i + 1], "first", f"first{parts[i + 1]['part']}.png")
+            scenes.append(dissolve(last, nxt, nframes(b, parts[i + 1]["song_time"][0]), f"s{i + 1:02d}b_interlude.mp4"))
+        else:
+            scenes.append(still(last, nframes(b, end_t), f"s{i + 1:02d}b_ending.mp4", 1.0, 1.05, fade_out=2.5))
+
+    kinds = []
+    t = 0.0
+    for sc in scenes:
+        n = int(subprocess.run(["ffprobe", "-v", "error", "-count_frames", "-select_streams", "v:0", "-show_entries",
+                                "stream=nb_read_frames", "-of", "csv=p=0", sc], capture_output=True, text=True).stdout)
+        name = os.path.basename(sc)[:-4]
+        kinds.append({"name": name, "kind": "singing" if "_part" in name else "instrumental", "start": round(t, 3),
+                      "end": round(t + n / FPS, 3), "source": "generated clip" if name.endswith(("intro", "interlude", "ending"))
+                      and os.path.exists(os.path.join(vdir, "clips", name.split("_")[-1] + ".mp4")) else "picture"})
+        if "_part" in name:   # where the voice starts in this scene (the video checks keep the lips closed until then)
+            p = next(q for q in parts if q["part"] == int(name.split("_part")[1]))
+            kinds[-1]["voice_start"] = round(t + voice_start(*p["song_time"]) - p["song_time"][0], 3)
+        t += n / FPS
+    return scenes, kinds
+
+
+def one_shot_scenes():
+    """One lip-sync render of the whole song (sources.json "one_shot"): one scene, fading in from black and
+    out with the band's ring-out. The scene list still names the band-only and sung stretches by song time,
+    all in one shot, so the checks judge the lips in each of them and skip the cut checks."""
+    clip = one_clip
+    for pt in src.get("patches", []):
+        if pt.get("part") != "full":
+            continue
+        pc = os.path.join(vdir, pt["clip"])
+        if not os.path.exists(pc):
+            print(f"patch {pt['clip']} not there yet: the video is made without it")
+            continue
+        patched = os.path.join(work, "full_patched.mp4")
+        r = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "patch_clip.py"),
+                            clip, pc, str(pt["start_frame"]), patched])
+        if r.returncode or not os.path.exists(patched):
+            sys.exit(f"patching {pt['clip']} into the whole-song clip failed")
+        clip = patched
+    n = nframes(0, end_t)
+    fade_out = 1.0 if until else 2.5
+    # the model's clip can be a few frames shorter than its audio: hold the last frame so the timeline stays exact
+    vf = (FIT + ",tpad=stop_mode=clone:stop_duration=3,fade=t=in:st=0:d=1.5"
+          f",fade=t=out:st={n / FPS - fade_out:.3f}:d={fade_out}")
+    scenes = [run(["-i", clip, "-vf", vf, "-frames:v", str(n), "-an", *ENC], "s00_full.mp4")]
+    kinds, t = [], 0.0
+    for i, p in enumerate(parts):
+        a, b = p["song_time"]
+        if a > t:
+            kinds.append({"name": "intro" if i == 0 else f"interlude{i}", "kind": "instrumental", "start": t, "end": a})
+        kinds.append({"name": f"part{p['part']}", "kind": "singing", "start": a, "end": b,
+                      "voice_start": round(voice_start(a, b), 3)})
+        t = b
+    kinds.append({"name": "ending", "kind": "instrumental", "start": t, "end": round(end_t, 3)})
+    kinds = [k for k in kinds if k["start"] < end_t]
+    kinds[-1]["end"] = round(min(kinds[-1]["end"], end_t), 3)
+    for k in kinds:
+        k.update(shot="full", source="lip sync, whole song")
+    return scenes, kinds
+
+
+scenes, kinds = one_shot_scenes() if ONE_SHOT else split_scenes()
 json.dump(kinds, open(os.path.join(work, "scenes.json"), "w"), indent=1)
 lst = os.path.join(work, "scenes.txt")
 with open(lst, "w") as f:

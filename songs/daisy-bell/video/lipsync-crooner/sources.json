@@ -156,9 +156,27 @@
       "file": "clips/intro.mp4",
       "video": "1928x1076, 25 fps, 10.0 s",
       "check": "PASS: lips apart in 0% of the frames (1 open-close cycle in 9 s: a breath), color at the cut Delta E 0.8; microphone pasted still; the last 0.1 s blends into part 1's first frame"
+    },
+    {
+      "part": "whole song (one shot)",
+      "task_id": "1278355544759352320",
+      "model": "infinitetalk",
+      "resolution": "480p",
+      "credits": 26700,
+      "submitted": "2026-11-29 22:33 CET",
+      "status": "processing",
+      "request": {
+        "images": [
+          "https://raw.githubusercontent.com/depuschm/song-cover-lab/aaf99fc03584d0f58e4d7acb5747752011dbe280/songs/daisy-bell/video/lipsync-crooner/singer_closed_lips.png"
+        ],
+        "audio": "https://raw.githubusercontent.com/depuschm/song-cover-lab/aaf99fc03584d0f58e4d7acb5747752011dbe280/songs/daisy-bell/video/lipsync-crooner/audio/vocal_full.mp3",
+        "resolution": "480p",
+        "prompt": "A 1920s crooner sings expressively to the audience on a small speakeasy stage, natural mouth shapes for every word, subtle head movements, natural blinking, gentle swaying to the waltz, the camera stays still. When the band plays without his voice, his lips stay closed: he listens, smiles and sways to the music."
+      },
+      "file": "clips/full.mp4"
     }
   ],
-  "credits_spent": 15700,
+  "credits_spent": 42400,
   "instrumental_clips": {
     "model": "magi-2",
     "note": "image-to-video between given first and last frames, so the instrumental parts join the singing clips without a jump; billed by length: 10 s at 1080p = 2,400 credits (the model list said 1,200 flat)"
@@ -205,5 +223,19 @@
       "request": "InfiniteTalk, 480p, the same prompt as the singing blocks, about 900 credits",
       "status": "waiting: the connector could not pass the audio link (its audio field is typed true/false); to be run on the GlobalGPT website or in a fresh session"
     }
-  ]
+  ],
+  "one_shot": {
+    "why": "the band-only clips (MAGI-2) draw the face differently from the lip sync: every join morphs the face (the user saw it at the intro, 29 Nov). One render of the whole song has one face and no joins",
+    "file": "clips/full.mp4",
+    "audio": {
+      "file": "audio/vocal_full.mp3",
+      "cut": "ffmpeg -t 266.9 -i vocal/vocal_track.wav -ac 1 -ar 44100 -b:a 192k audio/vocal_full.mp3 (song time 0-266.9 s)",
+      "public_url": "https://raw.githubusercontent.com/depuschm/song-cover-lab/aaf99fc03584d0f58e4d7acb5747752011dbe280/songs/daisy-bell/video/lipsync-crooner/audio/vocal_full.mp3"
+    },
+    "picture": {
+      "file": "singer_closed_lips.png",
+      "public_url": "https://raw.githubusercontent.com/depuschm/song-cover-lab/aaf99fc03584d0f58e4d7acb5747752011dbe280/songs/daisy-bell/video/lipsync-crooner/singer_closed_lips.png",
+      "why": "the video starts with 9.5 s of band alone: closed lips from the first frame"
+    }
+  }
 }
