@@ -22,7 +22,10 @@ Prints every failure in capitals, then a summary line; exit code = number of fai
    stay together (under 0.035, smoothed over 0.1 s) from the last 0.5 s of the band-only scene until 0.2 s
    before the voice starts (scenes.json "voice_start"; a singer parts his lips just before the first
    word). MOUTH OPEN EARLY otherwise: the lip-sync clip of part 1 opened with the mouth already open,
-   0.43 s before "There", and the join from the closed-lips intro looked like a snap.
+   0.43 s before "There", and the join from the closed-lips intro looked like a snap. Within one continuous
+   shot (a one-shot video) there is no such first frame: one breath in the 1.2 s before the voice is natural
+   (the one-shot parts his lips once, 0.6 s before "There"); MOUTH MOVES BEFORE THE VOICE when the lips
+   open and close more than once there.
 4. No picture jump at a cut: the last frame before a cut is the first frame after it, near enough. The two
    frames are compared in 16 x 9 blocks (grey, 480 x 270, mean absolute difference); PICTURE JUMP when the
    most changed block differs by more than 3 times the most changed block between neighbouring frames
@@ -40,7 +43,7 @@ from scipy.signal import find_peaks
 video, scenes_p = sys.argv[1], sys.argv[2]
 scenes = json.load(open(scenes_p))
 FACE_MODEL = os.environ.get("FACE_MODEL", "/home/claude/models/face_landmarker.task")
-MOUTH_LIMIT, PROM, WINDOW_S, LEAD_S, EARLY_S = 0.035, 0.015, 2.5, 0.5, 0.2
+MOUTH_LIMIT, PROM, WINDOW_S, LEAD_S, EARLY_S, BREATH_S = 0.035, 0.015, 2.5, 0.5, 0.2, 1.2
 JUMP_RATIO, JUMP_MIN = 3.0, 6.0
 DE_LIMIT, L_LIMIT = 2.5, 2.0
 
@@ -147,6 +150,18 @@ for i, sc in enumerate(scenes):
     if sc["kind"] != "singing" or i == 0 or scenes[i - 1]["kind"] != "instrumental" or "voice_start" not in sc:
         continue
     t0, t1 = sc["start"] - LEAD_S, sc["voice_start"] - EARLY_S
+    if same_shot(scenes[i - 1], sc):
+        # one continuous shot: no first frame of a new part, so one breath before the voice is natural;
+        # opening and closing more than once there reads as talking
+        t0 = sc["voice_start"] - BREATH_S
+        o, _ = lips(int(round(t0 * fps)), int(round(t1 * fps)))
+        pk, _ = find_peaks(o, prominence=PROM)
+        if len(pk) > 1:
+            fails.append(f"MOUTH MOVES BEFORE THE VOICE {int(t0 // 60)}:{t0 % 60:05.2f} into {sc['name']}: {len(pk)} "
+                         f"open-close cycles in the {BREATH_S - EARLY_S:.1f} s before the voice (one breath allowed)")
+        else:
+            print(f"  {sc['name']}: {len(pk)} breath before the voice (one shot, at most {o.max() if len(o) else 0:.3f})")
+        continue
     o, _ = lips(int(round(t0 * fps)), int(round(t1 * fps)))
     t = t0 + np.arange(len(o)) / fps
     early = t[o > MOUTH_LIMIT]

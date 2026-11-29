@@ -197,7 +197,7 @@ Reads only the song folder's finished files (`vocal/`, `mix/`, `build/song.json`
    mix underneath. With `clips/full.mp4` it is one scene (fading in and out); otherwise the blocks and band-only
    scenes, generated clips brought to the lip sync's sharpness and colors.
 4. **Checks** (`pipeline/video/check_video.py`, run by the assembly): no talking while the band plays alone, lips
-   closed until 0.2 s before the voice where the band leads into singing, no color jump and no picture jump at
+   closed until 0.2 s before the voice where a cut leads into singing (one breath allowed within one shot), no color jump and no picture jump at
    any cut. The assembly exits with FAIL otherwise.
 5. **Lyrics** (`pipeline/lyrics/make_subtitles.py`): separate SRT and ASS files, so each platform gets its own
    lyric style; nothing is burnt into the video here.

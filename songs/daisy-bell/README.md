@@ -76,6 +76,16 @@ Where it differs from `build/target_<part>.json`, it carries one of the fixes fr
 The takes these were made from are not kept (only what the song uses is committed); the same singer part with
 the same seed gives an identical take again (`pipeline/singer/seeded_soulx.sh`).
 
+## The video (lip-synced crooner)
+
+`video/lipsync-crooner/`: the v12 clean mix under one InfiniteTalk lip sync of the whole song (480p, 267 s,
+26,700 credits, 29 Nov), from the closed-lips singer picture (`singer_closed_lips.png`, an invented person) and
+the full dry vocal (`audio/vocal_full.mp3`). One face and no joins: he listens with closed lips while the band
+plays alone. Every link, task and credit is in `sources.json`; the clip is `clips/full.mp4`.
+
+Tried before and not used (in `sources.json` and git): part 1 as its own block (`clips/part1.mp4`) with MAGI-2
+intros (`clips/intro.mp4`). The intro's face is drawn by another model, and every join morphed it.
+
 ## Commands (from the repository root)
 
 ```bash
@@ -83,6 +93,7 @@ pipeline/mix.sh songs/daisy-bell v12                  # remix (seconds)
 pipeline/rebuild_vocal.sh songs/daisy-bell            # vocal + every check + verdict (about 10 minutes)
 songs/daisy-bell/make_band.sh --from-block            # band from the kept block (seconds)
 songs/daisy-bell/make_band.sh                         # band from scratch with ACE-Step (about 13 minutes)
+. pipeline/env.sh; $PY pipeline/video/assemble_lipsync.py songs/daisy-bell songs/daisy-bell/video/lipsync-crooner songs/daisy-bell/mix/daisy_bell_v12_clean.mp3 out.mp4   # the video + its checks (about 5 minutes)
 . pipeline/env.sh; cd songs/daisy-bell && $OMR_PY build_song.py score build 144 -17 -5   # build/ from the score
 ```
 New takes: see "Make a new take" in the main README.

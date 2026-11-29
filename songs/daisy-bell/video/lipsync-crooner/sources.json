@@ -164,7 +164,7 @@
       "resolution": "480p",
       "credits": 26700,
       "submitted": "2026-11-29 22:33 CET",
-      "status": "processing",
+      "status": "succeeded",
       "request": {
         "images": [
           "https://raw.githubusercontent.com/depuschm/song-cover-lab/aaf99fc03584d0f58e4d7acb5747752011dbe280/songs/daisy-bell/video/lipsync-crooner/singer_closed_lips.png"
@@ -173,7 +173,11 @@
         "resolution": "480p",
         "prompt": "A 1920s crooner sings expressively to the audience on a small speakeasy stage, natural mouth shapes for every word, subtle head movements, natural blinking, gentle swaying to the waltz, the camera stays still. When the band plays without his voice, his lips stay closed: he listens, smiles and sways to the music."
       },
-      "file": "clips/full.mp4"
+      "file": "clips/full.mp4",
+      "result_url": "https://static.futureshareai.com/open/video/20261129/81f7e11e-8aa8-4b8f-99a9-c72c9d8b738e.mp4",
+      "result_url_valid_until": "about 2026-12-29",
+      "video": "832x464, 25 fps, 266.72 s (audio 266.95 s)",
+      "took": "about 31 minutes"
     }
   ],
   "credits_spent": 42400,
