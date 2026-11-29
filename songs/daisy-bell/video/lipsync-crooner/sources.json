@@ -225,7 +225,7 @@
         "audio": "audio/vocal_patch1_24.62.mp3 (8.96 s)"
       },
       "request": "InfiniteTalk, 480p, the same prompt as the singing blocks, about 900 credits",
-      "status": "waiting: the connector could not pass the audio link (its audio field is typed true/false); to be run on the GlobalGPT website or in a fresh session"
+      "status": "not needed: the one-shot (clips/full.mp4) replaced part 1; its head shake is not in the new render's timeline"
     }
   ],
   "one_shot": {
