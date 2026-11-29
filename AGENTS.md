@@ -20,8 +20,9 @@ This repository makes song covers that keep the printed melody: score → singer
 
 ## Machine rules (an 8 GB CPU workspace)
 
-- **Swap must be on** before any render: `swapon --show`; if it is empty, `swapon /home/claude/swapfile`
-  (see `docs/setup.md`). After a workspace restart it is off.
+- **Swap must be on** for any render. The workspace can drop it (it happened twice on 29 Nov), so `heavy.sh`
+  turns the swap file on whenever it finds swap off, and warns if it can't. Check `swapon --show` when
+  something heavy behaves oddly.
 - **Every Python step goes through `pipeline/heavy.sh`** while anything heavy runs: it holds a lock so only one
   heavy job runs at a time, and re-runs a job the kernel killed for lack of memory (exit 137). The pipeline
   scripts already lock each of their steps, so **never wrap `rebuild_vocal.sh`, `check_line.sh`,

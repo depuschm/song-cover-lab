@@ -4,10 +4,11 @@ Harry Dacre's "Daisy Bell" (1892), the whole song: intro, three verses, each fol
 4-bar interlude between them and at the end. Sung by a generated crooner voice over a generated 1920s waltz
 band, with the melody exactly as printed in the original sheet music.
 
-**Current version: v11**: `mix/daisy_bell_v11_vintage.mp3` (old-record sound) and `mix/daisy_bell_v11_clean.mp3`.
-**Known fault in v11:** at 4:12.50 (chorus 3, "on the seat") the first 80 ms of "on" are cut. The word
-comes in 90 ms early and the timing step cannot fix it (its vowel is too short to splice). The rebuild's
-verdict reports it as `FAIL` (see `vocal/report.txt`). The fix is a new take of that line (part `cb3`).
+**Current version: v12**: `mix/daisy_bell_v12_vintage.mp3` (old-record sound) and `mix/daisy_bell_v12_clean.mp3`.
+Its rebuild ends in `PASS` (`vocal/report.txt`). v12 fixes the one fault v11 had: at 4:12.50 (chorus 3,
+"On the seat") "On" came in 90 ms early, too early to fix by splicing its short vowel, so the rest gate cut
+its first 80 ms. That line is now sung again and comes in on its beat. v11 is in the git history:
+`git show faec7b4:songs/daisy-bell/mix/daisy_bell_v11_vintage.mp3 > v11.mp3`.
 
 ## Source and rights
 
@@ -47,7 +48,7 @@ verdict reports it as `FAIL` (see `vocal/report.txt`). The fix is a new take of 
 
 ## The takes
 
-A take is one render of a singer part by SoulX-Singer. Each part of v11 uses the best take, sometimes joined
+A take is one render of a singer part by SoulX-Singer. Each part of v12 uses the best take, sometimes joined
 from two takes inside a rest (`comp_takes.py`) or with one line sung again (`line_target.py` + `place_line.py`).
 The singer part a take was sung from is kept next to it, because the timing steps read its phonemes.
 Where it differs from `build/target_<part>.json`, it carries one of the fixes from `docs/rules.md`:
@@ -64,7 +65,8 @@ Where it differs from `build/target_<part>.json`, it carries one of the fixes fr
 | v1a | seed 101 | "Daisy" stressed |
 | v1b | two takes joined in a rest | "long-ing" split as in `build/`; "sometimes" with the dictionary's stress (the builder now sets AH1/AY2) |
 | ca1 | the first render, made without a fixed seed | as built |
-| cb1, cb2, cb3 | each two takes joined in a rest | "-riage" stressed, "dge" carried onto "I" |
+| cb1, cb2 | each two takes joined in a rest | "-riage" stressed, "dge" carried onto "I" |
+| cb3 | two takes joined in a rest, then the line "On the seat" sung again (`lines/cb3_onseat.json`, seed 5404; seeds 5101, 5202, 5303 sang a weak or missing "n") | "-riage" stressed, "dge" carried onto "I" |
 | v2a | seed-101 take with the line "pedling away … I and" sung again (`takes/lines/v2a_pedling.json`, seed 3737) | "Daisy" stressed |
 | v2b | seed-707 take with the line "When the road's dark … P'licemen" sung again with a doubled "d" (`lines/v2b_roads_dd.json`, seed 4242) | "ps" of "lamps" carried onto "as" |
 | ca2, ca3 | seed 101 and seed 303 | "Daisy" stressed |
@@ -77,7 +79,7 @@ the same seed gives an identical take again (`pipeline/singer/seeded_soulx.sh`).
 ## Commands (from the repository root)
 
 ```bash
-pipeline/mix.sh songs/daisy-bell v11                  # remix (seconds)
+pipeline/mix.sh songs/daisy-bell v12                  # remix (seconds)
 pipeline/rebuild_vocal.sh songs/daisy-bell            # vocal + every check + verdict (about 10 minutes)
 songs/daisy-bell/make_band.sh --from-block            # band from the kept block (seconds)
 songs/daisy-bell/make_band.sh                         # band from scratch with ACE-Step (about 13 minutes)

@@ -5,9 +5,8 @@ sheet music, a generated singer sings them note for note, a generated band plays
 every note, word and rest is checked automatically before a version is delivered.
 
 **Current result:** Daisy Bell (Harry Dacre, 1892), the whole song, 4:25:
-[`songs/daisy-bell/mix/daisy_bell_v11_vintage.mp3`](songs/daisy-bell/mix/daisy_bell_v11_vintage.mp3)
-(and `_clean.mp3`). One known fault (4:12.50) is waiting for a new take; see the
-[song's page](songs/daisy-bell/README.md).
+[`songs/daisy-bell/mix/daisy_bell_v12_vintage.mp3`](songs/daisy-bell/mix/daisy_bell_v12_vintage.mp3)
+(and `_clean.mp3`); every check passes. More on the [song's page](songs/daisy-bell/README.md).
 
 ## How it works
 
@@ -57,7 +56,7 @@ patches/                  two small fixes so ACE-Step and SoulX-Singer run on th
 Run from the repository root, after [setup](docs/setup.md):
 
 ```bash
-pipeline/mix.sh songs/daisy-bell v11             # remix from the finished vocal and band (seconds)
+pipeline/mix.sh songs/daisy-bell v12             # remix from the finished vocal and band (seconds)
 pipeline/rebuild_vocal.sh songs/daisy-bell       # rebuild the vocal, run every check (about 10 minutes)
 less songs/daisy-bell/vocal/report.txt           # ... the verdict is at the end; only PASS is delivered
 ```

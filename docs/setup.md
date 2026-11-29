@@ -27,9 +27,11 @@ set the variables there (or in the environment) instead.
 The code of SoulX-Singer and ACE-Step comes from their GitHub repositories at fixed commits (below). Everything
 that downloads automatically needs network access to huggingface.co the first time.
 
-## Swap (every time the workspace restarts)
+## Swap
 
-The singer needs 5.7 GB; with swap off, a render or the band can be killed for lack of memory.
+The singer needs 5.7 GB; with swap off, a render or the band can be killed for lack of memory. The workspace
+can come back with swap off; `pipeline/heavy.sh` then turns the swap file (`SWAPFILE` in `env.sh`) on by itself
+before the next heavy job. To create it the first time:
 ```bash
 swapon --show || true                                    # nothing listed = swap is off
 swapon /home/claude/swapfile 2>/dev/null || {            # create it if it doesn't exist (6 GB of disk)

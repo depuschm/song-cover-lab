@@ -9,3 +9,4 @@ OMR_PY=${OMR_PY:-/home/claude/omr_venv/bin/python}         # score reading and s
 ACESTEP_REPO=${ACESTEP_REPO:-/home/claude/acestep_src/repo}
 SOULX_REPO=${SOULX_REPO:-/home/claude/soulx_src/repo}
 SOULX_PY=${SOULX_PY:-/home/claude/soulx_src/venv/bin/python}
+SWAPFILE=${SWAPFILE:-/home/claude/swapfile}                # 6 GB swap; heavy.sh turns it on when it is off

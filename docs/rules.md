@@ -127,7 +127,7 @@ At every spot that was edited, trace the voice level every 10 ms before and afte
 - **Background jobs** use absolute paths, `nohup` and one log per job. A program left running after a reply ends is stopped a few minutes later, so a render must finish within the turn, or be checked and re-run.
 - **Disk.** The volume is about 90% full. Delete the models and intermediate audio of dropped experiments; keep the scripts, the best takes and the delivered mixes.
 - **Python and models.** Every script reads the install paths from `pipeline/env.sh`: `$PY` (ACE-Step's venv; the system Python lacks `soundfile`) for checks, timing and band, `$OMR_PY` for the score reader and the song builders.
-- **Swap.** Turn the 6 GB swap file on after every workspace restart (`swapon /home/claude/swapfile`); without it a render can be killed.
+- **Swap.** The workspace can drop the 6 GB swap file; `heavy.sh` turns it back on before every heavy job and warns if it can't. Without swap a render can be killed.
 - **Downloads.** Retry a cut-off download with a time limit, and test an archive before unpacking it.
 - **Even a small Python step goes through ****heavy.sh**** while the singer renders.** A 300 MB model lookup run beside a render caused a memory kill (the guard re-ran it).
 

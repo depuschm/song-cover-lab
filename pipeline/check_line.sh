@@ -5,8 +5,9 @@
 #   from_s, to_s    the line's window in song time (seconds); syllables: comma-separated, e.g. "on,seat",
 #                   whose sounds and their strength (0-1) to list
 # The take first goes through the same timing steps as in the rebuild (phrase_shift2, fix_early_word), so
-# the checks judge what would end up in the song. Consonant limits come from the song's last rebuild
-# report (<song_dir>/vocal/report.txt), so a single take is held to the whole song's levels.
+# the checks judge what would end up in the song; pitch and stutters are measured on the take as sung.
+# Consonant limits come from the song's last rebuild report (<song_dir>/vocal/report.txt), so a single take
+# is held to the whole song's levels.
 # Prints the problems inside the window (none = the line passes), then what the transcriber hears there.
 # Compare the old take of the same line too: a fix take must leave the rest of its line as it was.
 . "$(dirname "$0")/env.sh"
@@ -40,8 +41,9 @@ echo "=== $2, song time $W0-$W1 s${LIM:+ (consonant limits from the last rebuild
 $HEAVY $PY $PIPE/timing/phrase_shift2.py $TAKE $TJ $W/ps.wav 2>/dev/null | q | grep -E "NOT FIXED|CUT" | win
 $HEAVY $PY $PIPE/timing/fix_early_word.py $W/ps.wav $TJ $W/p.wav 2>/dev/null | q | grep "NOT FIXED" | win
 P=$W/p.wav
-$HEAVY $PY $PIPE/checks/pitch_detail.py $P $TJ $OFF 2>/dev/null | q | win
-$HEAVY $PY $PIPE/checks/find_stutters.py $P $TJ $OFF 2>/dev/null | q | grep "stutter " | win
+# pitch and stutters on the take as sung (docs/rules.md: before any timing edit), the rest on the result
+$HEAVY $PY $PIPE/checks/pitch_detail.py $TAKE $TJ $OFF 2>/dev/null | q | win
+$HEAVY $PY $PIPE/checks/find_stutters.py $TAKE $TJ $OFF 2>/dev/null | q | grep "stutter " | win
 $HEAVY $PY $PIPE/checks/find_early_words.py $P $SONG $OFF 2>/dev/null | q | grep EARLY | win
 $HEAVY $PY $PIPE/checks/check_pauses.py $P $SONG $OFF $W0 $W1 2>/dev/null | q | grep -v "rests checked"
 $HEAVY $PY $PIPE/checks/check_consonants.py $P $SONG $OFF $W0 $W1 $LIM 2>/dev/null | q | grep MISSING
