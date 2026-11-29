@@ -6,9 +6,14 @@ every note, word and rest is checked automatically before a version is delivered
 
 **Current result:** Daisy Bell (Harry Dacre, 1892), the whole song, 4:25:
 [`songs/daisy-bell/mix/daisy_bell_v13_vintage.mp3`](songs/daisy-bell/mix/daisy_bell_v13_vintage.mp3)
-(and `_clean.mp3`); every check passes. More on the [song's page](songs/daisy-bell/README.md).
+(and `_clean.mp3`); every check passes. The lip-synced video is rebuilt from
+[`songs/daisy-bell/video/lipsync-crooner/`](songs/daisy-bell/video/lipsync-crooner/sources.json) (every link, task and credit). More on the [song's page](songs/daisy-bell/README.md).
 
 ## How it works
+
+![The music and video pipelines, with what can be swapped at each step](docs/pipeline.svg)
+
+Every step hands the next a plain file, so its model can be swapped; the checks judge the files, not the models. Which models fit each step, and starting from MIDI, a recording or only lyrics: [docs/pipeline.md, "Swapping models"](docs/pipeline.md#swapping-models-and-other-starting-points).
 
 | Step | What happens | Script | Model / tool |
 |---|---|---|---|
@@ -19,6 +24,8 @@ every note, word and rest is checked automatically before a version is delivered
 | 5. Vocal | Whole phrases onto the beat, every rest silent, no word cut; then every check and a PASS/FAIL verdict | `pipeline/rebuild_vocal.sh` | faster-whisper, wav2vec2 phoneme model, Praat |
 | 6. Band | The chords-only guide played as a 1920s waltz band, repeated for every verse, room reverb | `songs/<song>/make_band.sh` | ACE-Step 1.5 |
 | 7. Mix | Vocal over band, clean and vintage MP3 | `pipeline/mix.sh` | ffmpeg |
+| 8. Video | The singer picture lip-synced to the whole vocal in one take, the clean mix underneath; no talking while the band plays, no jumps | `pipeline/video/assemble_lipsync.py`, `check_video.py` | InfiniteTalk (GlobalGPT), MediaPipe face landmarks |
+| 9. Lyrics | Timed lyrics as SRT and karaoke ASS, added per platform | `pipeline/lyrics/make_subtitles.py` | – |
 
 **[`docs/pipeline.md`](docs/pipeline.md)** explains every step, which model does what (with versions and
 links) and how to add a song. **[`docs/rules.md`](docs/rules.md)** holds the rules behind each step: limits,

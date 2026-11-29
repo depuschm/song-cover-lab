@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" font-family="Helvetica, Arial, sans-serif">
+  <title>song-cover-lab: the pipelines and what can be swapped</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1L9 5L1 9Z" fill="#5F5E5A"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="1198" height="798" rx="16" fill="#FFFFFF" stroke="#D3D1C7"/>
+  <text x="40" y="34" font-size="20" font-weight="bold" fill="#2C2C2A">song-cover-lab: the pipelines and what can be swapped</text>
+
+  <!-- start points -->
+  <text x="40" y="58" font-size="13" font-weight="bold" fill="#854F0B">Start from</text>
+  <g font-size="12" fill="#633806">
+    <rect x="40" y="66" width="250" height="80" rx="8" fill="#FAEEDA" stroke="#854F0B"/>
+    <text x="54" y="88" font-size="15" font-weight="bold">Printed score</text>
+    <text x="54" y="108">now: Internet Archive scan,</text>
+    <text x="54" y="125">read by homr</text>
+    <rect x="330" y="66" width="250" height="80" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-dasharray="5 4"/>
+    <text x="344" y="88" font-size="15" font-weight="bold">MIDI or MusicXML</text>
+    <text x="344" y="108">a public-domain file, or a melody</text>
+    <text x="344" y="125">typed into MuseScore</text>
+    <rect x="620" y="66" width="250" height="80" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-dasharray="5 4"/>
+    <text x="634" y="88" font-size="15" font-weight="bold">A recording</text>
+    <text x="634" y="108">public-domain disc or your voice:</text>
+    <text x="634" y="125">Demucs + pitch tracking</text>
+    <rect x="910" y="66" width="250" height="80" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-dasharray="5 4"/>
+    <text x="924" y="88" font-size="15" font-weight="bold">Lyrics + style only</text>
+    <text x="924" y="108">own songs: a full-song model</text>
+    <text x="924" y="125">writes melody and band (no checks)</text>
+  </g>
+  <g stroke="#5F5E5A" stroke-width="1.3" fill="none">
+    <line x1="165" y1="146" x2="380" y2="183" marker-end="url(#a)"/>
+    <line x1="455" y1="146" x2="545" y2="183" marker-end="url(#a)"/>
+    <line x1="745" y1="146" x2="710" y2="183" marker-end="url(#a)"/>
+    <path d="M1160 106 L1184 106 L1184 361 L1163 361" stroke-dasharray="5 4" marker-end="url(#a)"/>
+  </g>
+
+  <!-- music -->
+  <text x="40" y="214" font-size="13" font-weight="bold" fill="#0F6E56">Music pipeline</text>
+  <text x="40" y="232" font-size="12" fill="#0F6E56">(each box: now / or)</text>
+  <g font-size="12" fill="#085041">
+    <rect x="330" y="186" width="430" height="90" rx="8" fill="#E1F5EE" stroke="#0F6E56"/>
+    <text x="344" y="208" font-size="15" font-weight="bold">Song build  →  build/song.json</text>
+    <text x="344" y="228">every note with its syllable, sounds and time:</text>
+    <text x="344" y="245">the file every later step and every check reads</text>
+    <text x="344" y="262">(lyrics, pronunciations, score fixes in build_song.py)</text>
+
+    <rect x="910" y="186" width="250" height="90" rx="8" fill="#E1F5EE" stroke="#0F6E56"/>
+    <text x="924" y="208" font-size="15" font-weight="bold">Band</text>
+    <text x="924" y="228">now: ACE-Step 1.5 plays a chord guide</text>
+    <text x="924" y="245">or: a MIDI band, ElevenLabs Music,</text>
+    <text x="924" y="262">Lyria 3, Mureka background music</text>
+
+    <rect x="40" y="316" width="240" height="90" rx="8" fill="#E1F5EE" stroke="#0F6E56"/>
+    <text x="54" y="338" font-size="15" font-weight="bold">The voice</text>
+    <text x="54" y="358">now: a generated a cappella</text>
+    <text x="54" y="375">or: another generated voice,</text>
+    <text x="54" y="392">or your own (never a real singer's)</text>
+
+    <rect x="330" y="316" width="240" height="90" rx="8" fill="#E1F5EE" stroke="#0F6E56"/>
+    <text x="344" y="338" font-size="15" font-weight="bold">Singer</text>
+    <text x="344" y="358">now: SoulX-Singer, score mode</text>
+    <text x="344" y="375">or: another singing synthesizer;</text>
+    <text x="344" y="392">a voice converter after it</text>
+
+    <rect x="620" y="316" width="240" height="90" rx="8" fill="#E1F5EE" stroke="#0F6E56"/>
+    <text x="634" y="338" font-size="15" font-weight="bold">Vocal and gate</text>
+    <text x="634" y="358">phrases on the beat, rests silent;</text>
+    <text x="634" y="375">every rest, sound, word, note</text>
+    <text x="634" y="392">checked: delivered only on PASS</text>
+
+    <rect x="910" y="316" width="250" height="90" rx="8" fill="#E1F5EE" stroke="#0F6E56"/>
+    <text x="924" y="338" font-size="15" font-weight="bold">Mix</text>
+    <text x="924" y="358">now: clean and vintage</text>
+    <text x="924" y="375">or: any other sound style</text>
+    <text x="924" y="392">(vocal -17 dB, band -22 dB)</text>
+  </g>
+  <g>
+    <rect x="796" y="322" width="56" height="20" rx="10" fill="#EAF3DE" stroke="#3B6D11"/>
+    <text x="824" y="336" font-size="11" font-weight="bold" fill="#27500A" text-anchor="middle">gate</text>
+  </g>
+  <g stroke="#5F5E5A" stroke-width="1.3" fill="none">
+    <line x1="450" y1="276" x2="450" y2="313" marker-end="url(#a)"/>
+    <line x1="760" y1="231" x2="907" y2="231" marker-end="url(#a)"/>
+    <line x1="1035" y1="276" x2="1035" y2="313" marker-end="url(#a)"/>
+    <line x1="280" y1="361" x2="327" y2="361" marker-end="url(#a)"/>
+    <line x1="570" y1="361" x2="617" y2="361" marker-end="url(#a)"/>
+    <line x1="860" y1="361" x2="907" y2="361" marker-end="url(#a)"/>
+    <path d="M680 406 L680 441 L450 441 L450 473" marker-end="url(#a)"/>
+    <path d="M1000 406 L1000 456 L800 456 L800 473" marker-end="url(#a)"/>
+  </g>
+  <text x="566" y="436" font-size="11" fill="#5F5E5A" text-anchor="middle">dry vocal</text>
+  <text x="900" y="451" font-size="11" fill="#5F5E5A" text-anchor="middle">clean mix</text>
+
+  <!-- video -->
+  <text x="40" y="460" font-size="13" font-weight="bold" fill="#534AB7">Video pipeline</text>
+  <g font-size="12" fill="#3C3489">
+    <rect x="40" y="476" width="240" height="90" rx="8" fill="#EEEDFE" stroke="#534AB7"/>
+    <text x="54" y="498" font-size="15" font-weight="bold">Singer picture</text>
+    <text x="54" y="518">now: Nano Banana, an invented</text>
+    <text x="54" y="535">person, lips closed</text>
+    <text x="54" y="552">or: any image model</text>
+
+    <rect x="330" y="476" width="240" height="90" rx="8" fill="#EEEDFE" stroke="#534AB7"/>
+    <text x="344" y="498" font-size="15" font-weight="bold">Lip sync, one shot</text>
+    <text x="344" y="518">now: InfiniteTalk 480p, whole song</text>
+    <text x="344" y="535">or: InfiniteTalk 720p, P-Video</text>
+    <text x="344" y="552">Avatar, Talking Photo</text>
+
+    <rect x="620" y="476" width="240" height="90" rx="8" fill="#EEEDFE" stroke="#534AB7"/>
+    <text x="634" y="498" font-size="15" font-weight="bold">Assembly and checks</text>
+    <text x="634" y="518">1920x1080, the mix underneath;</text>
+    <text x="634" y="535">no talking, no early mouth,</text>
+    <text x="634" y="552">no jump at a cut: PASS</text>
+
+    <rect x="910" y="476" width="250" height="90" rx="8" fill="#EEEDFE" stroke="#534AB7"/>
+    <text x="924" y="498" font-size="15" font-weight="bold">Video</text>
+    <text x="924" y="518">the master, without lyrics;</text>
+    <text x="924" y="535">band shots (Kling, Seedance, ...)</text>
+    <text x="924" y="552">only as real camera cuts</text>
+  </g>
+  <g>
+    <rect x="796" y="482" width="56" height="20" rx="10" fill="#EAF3DE" stroke="#3B6D11"/>
+    <text x="824" y="496" font-size="11" font-weight="bold" fill="#27500A" text-anchor="middle">gate</text>
+  </g>
+  <g font-size="12" fill="#444441">
+    <rect x="910" y="606" width="250" height="66" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-dasharray="5 4"/>
+    <text x="924" y="627" font-size="15" font-weight="bold">Lyrics files</text>
+    <text x="924" y="646">SRT + karaoke ASS from song.json,</text>
+    <text x="924" y="662">added per platform</text>
+  </g>
+  <g stroke="#5F5E5A" stroke-width="1.3" fill="none">
+    <line x1="280" y1="521" x2="327" y2="521" marker-end="url(#a)"/>
+    <line x1="570" y1="521" x2="617" y2="521" marker-end="url(#a)"/>
+    <line x1="860" y1="521" x2="907" y2="521" marker-end="url(#a)"/>
+    <line x1="1035" y1="606" x2="1035" y2="569" stroke-dasharray="5 4" marker-end="url(#a)"/>
+  </g>
+
+  <!-- legend -->
+  <line x1="40" y1="696" x2="1160" y2="696" stroke="#D3D1C7"/>
+  <g font-size="12" fill="#444441">
+    <text x="40" y="718">Solid box: the way it is done now. Dashed: another starting point or an optional step. "or": models that fit the same slot.</text>
+    <text x="40" y="738">A step can change model as long as it hands on the same file:  MusicXML / MIDI  →  song.json  →  takes/*.wav  →  vocal_track.wav + band  →  mix .mp3  →  video .mp4</text>
+    <text x="40" y="758">The checks judge those files, not the models, so a swapped model is held to the same gates. Details: docs/pipeline.md, "Swapping models".</text>
+  </g>
+  <g>
+    <rect x="40" y="768" width="56" height="20" rx="10" fill="#EAF3DE" stroke="#3B6D11"/>
+    <text x="68" y="782" font-size="11" font-weight="bold" fill="#27500A" text-anchor="middle">gate</text>
+    <text x="106" y="782" font-size="12" fill="#444441">must end in PASS before anything goes on: rebuild_vocal.sh for the music, check_video.py for the video</text>
+  </g>
+</svg>
