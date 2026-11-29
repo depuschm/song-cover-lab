@@ -1,0 +1,15 @@
+[
+ {
+  "index": "ca_0_20067",
+  "language": "English",
+  "time": [
+   0,
+   20067
+  ],
+  "duration": "0.500 1.250 1.250 1.250 0.833 0.417 0.417 0.417 0.417 0.833 0.417 2.083 0.417 1.250 1.250 1.250 0.833 0.417 0.417 0.417 0.417 0.833 0.417 1.667 0.400",
+  "text": "<SP> dai sy dai sy <SP> give me your an swer do <SP> im half cra zy <SP> all for the love of you <SP>",
+  "phoneme": "<SP> en_D-EY1 en_Z-IY1 en_D-EY1 en_Z-IY1 <SP> en_G-IH1-V en_M-IY1 en_Y-AO1-R en_AE1-N en_S-ER0 en_D-UW1 <SP> en_AY1-M en_HH-AE1-F en_K-R-EY1 en_Z-IY1 <SP> en_AO1-L en_F-AO1-R en_DH-AH0 en_L-AH1-V en_AH1-V en_Y-UW1 <SP>",
+  "note_pitch": "0 57 54 50 45 0 47 49 50 47 50 45 0 52 57 54 50 0 47 49 50 52 54 52 0",
+  "note_type": "1 2 2 2 2 1 2 2 2 2 2 2 1 2 2 2 2 1 2 2 2 2 2 2 1"
+ }
+]

@@ -1,6 +1,6 @@
 # Rules for Recreating Songs with Their Real Melody
 
-> Snapshot of the live rules document (29 Nov 2026, revision 17): https://claude.ai/artifact/PXzBpXbcVLhgRArPp6qwL5. When a rule changes, both are updated.
+> Copy of the live rules document (29 Nov 2026): https://claude.ai/artifact/PXzBpXbcVLhgRArPp6qwL5. When a rule changes, both are updated. Script paths are relative to the repository; scripts named only in "Dead ends" are in the tag `archive-2026-11-29`.
 
 2026-11-29 · Dietmar Puschmann
 
@@ -8,7 +8,7 @@
 
 The pipeline turns a song name into a finished cover: the real melody from the printed score, original or new lyrics, a generated singer and band, every part checked, then mixed. It was built on Daisy Bell (1892) and Otto Reutter's Der Überzieher.
 
-- **Songs:** only public-domain songs (melody and words), the user's own songs, or licensed ones. Reutter died in 1931 and Dacre in 1926, so both are free in Germany.
+- **Songs:** only public-domain songs (melody and words), the user's own songs, or licensed ones. Reutter died in 1931 and Dacre in 1922, so both are free in Germany.
 - **Lyrics:** words published before 1929 may be translated. For later songs, write new lyrics on the same idea instead of translating line by line.
 - **Voices:** generated, the user's own, or used with consent. Never imitate a real singer.
 - **Sources:** never download from YouTube (its terms forbid it, and the workspace can't reach it). Use the Internet Archive, the German National Library's open-access discs and printed scores.
@@ -19,7 +19,7 @@ The pipeline turns a song name into a finished cover: the real melody from the p
 Take the melody from a printed score whenever one exists; it beats any transcription of an old recording.
 
 1. **Search** the Internet Archive first (its search API finds sheet music and songbooks), then the German National Library catalogue. From the library, only digitized discs marked Open Access or Public Domain download; the others are reading-room only.
-2. **Prefer the original edition.** Daisy Bell: T. B. Harms 1893 (archive.org item `daisybell00harr`, PDF pages 3–5). Der Überzieher: the 1975 songbook *Alles wegen de Leut'*, printed pages 112–117.
+2. **Prefer the original edition.** Daisy Bell: T. B. Harms 1893 (https://archive.org/details/daisybell00harr, PDF pages 3–5). Der Überzieher: the 1975 songbook *Alles wegen de Leut'*, printed pages 112–117.
 3. **Read it with homr:** render the pages at 300 dpi, split two-page scans down the middle, run homr, then parse the MusicXML with music21.
 4. **Check every vocal bar against the scan by eye** before using it. Typical misreads: triplets with zero length, a quarter read as a half, missing ties, notes past the bar line, garbled accompaniment in slowing bars. Fix each one in the build script, with a comment.
 5. **Use the printed lyrics.** Where the familiar version differs (Daisy Bell prints "On the seat", people sing "upon the seat"), follow the print unless the user asks for the familiar one.
@@ -52,7 +52,7 @@ Sing in score mode with the exact pitches, about 20 s per render, and treat ever
 
 - **Settings:** score mode, `pitch_shift 0`, no auto-shift. Each target lists duration, text, phonemes, pitch and note type (1 rest, 2 new syllable, 3 continuation), with a 0.5 s silent lead-in and a 0.4 s tail.
 - **Segment size:** half a verse or half a chorus (16 bars, about 20 s), split at a rest. One render takes about 6 minutes on the CPU and 5.7 GB of memory.
-- **Voice:** the crooner prompt (`prompt.wav` + `prompt.json`), made from a Demucs-cleaned ElevenLabs a cappella with `build_prompt_meta.py`.
+- **Voice:** the crooner prompt (`pipeline/singer/voice/prompt.wav` + `prompt.json`), made from a Demucs-cleaned ElevenLabs a cappella with `build_prompt_meta.py`.
 - **Seeds:** the model starts from random noise. Always render through `seeded_soulx.sh`, with a different seed for every take; the same seed gives an identical take.
 - **Takes:** render each chorus separately rather than pasting one three times, so a flaw can't repeat. Re-render any part that fails a check and keep the cleanest take.
 - **Known weak spots:** the lowest note (A2) at the end of "Dai-sy", and the long tied "-riage" that breaks in almost every take. Repair such a break by stretching the vowel sung just before it, only on notes of 0.6 s or more whose syllable ends in a vowel or voiced sound.
@@ -65,7 +65,7 @@ Generate the band from a chords-only guide built from the score's accompaniment,
 - **Guide:** the score's left hand plus the right hand's chords (never the melody), rendered as plain piano, transposed to the song's key. Any melody line in the guide gets sung or hummed by ACE-Step ("aah", "buh"), even in instrumental mode.
 - **Settings:** task `cover-nofsq`, strength 0.5, seed 7, `instrumental=True`, bpm, key and time signature of the song, and a caption for the style (1920s waltz band, no vocals). At 0.35 the chords drift into wrong minor chords; at 0.7 it just copies the guide.
 - **Fill the stop bars:** where the score stops the band (a stab, then silence), keep the chord sounding softly on the remaining beats (`FILL_STOPS=1`). Otherwise the band drops to digital silence, which sounds like an edit.
-- **One block per strophe:** generate intro + verse + chorus + interlude + 4 verse bars once (80 bars, about 9 minutes), then build the whole song from it. Seams sit on a bar line inside the verse, where both sides play the same chords.
+- **One block per strophe:** generate intro + verse + chorus + interlude + 4 verse bars once (80 bars, about 13 minutes), then build the whole song from it. Keep the generated block: the same seed plays the same band again, but not bit for bit (correlation 0.9995). Seams sit on a bar line inside the verse, where both sides play the same chords.
 - **Room:** a 1.5 s room reverb on the band (wet 0.4) plus a longer 2.6 s tail on the intro, interludes and ending, so stabs ring out instead of stopping dead.
 
 ## Assembly and timing
@@ -99,10 +99,10 @@ Every check runs on the whole assembled track, not only on each part, since seam
 
 | Check | Passes when | Script |
 | --- | --- | --- |
-| Pitch | Every note within 0.6 semitone of the score, measured on the take before any timing edit (the edits move notes but never change pitch, and a window at score time misreads a short note that has moved) | `measure_timing.py`, `check_all.py` |
+| Pitch | Every note within 0.6 semitone of the score, measured on the take before any timing edit (the edits move notes but never change pitch, and a window at score time misreads a short note that has moved) | `measure_timing.py`, `pitch_detail.py` |
 | Stutters | No restart on the same pitch inside a held note (gap of 40 ms or more, 15 dB drop, same pitch within 0.5 st). Known false flags on early next-syllable glides ("it", "if", "won't", "I") are cleared by tracing the level every 10 ms | `find_stutters.py` |
 | Pauses | Every rest of 0.15 s or more is at least 70% quiet (25 dB under the singing level) between 80 ms after the rest starts and the next word's lead-in | `check_pauses.py` |
-| Word starts | No word start cut by a rest gate by more than 20 ms | `phrase_shift2.py`, `enforce_rests.py` |
+| Word starts | No word start cut by a rest gate by more than 20 ms, in any part and on the whole track | `phrase_shift2.py`, `enforce_rests.py` |
 | Breaks between words | Every silence of 40 ms or more in the raw take is still there, within 160 ms | `check_word_gaps.py` |
 | Words after held notes | None starts more than 120 ms before its lead-in | `find_early_words.py` |
 | Timing | Median vowel lag within 30 ms; 90% of notes within 150 ms | `timing_wide.py` |
@@ -110,13 +110,14 @@ Every check runs on the whole assembled track, not only on each part, since seam
 | Silences in the mix | No near-silent gap of 120 ms or more (24 dB under the median) | `scan_gaps.py` |
 | Band | Chords follow the guide | `check_band_vs_guide.py` |
 | Glitches | High-frequency glitch frames at most 5% above the raw takes, none at an edit; trace every new event, since the detector also counts a rest gate fading a quiet tail into digital silence | `glitch_check.py` |
-| Words | The transcript matches the lyrics | `check_all.py` |
 | Consonants | Every hissing consonant (s, z, sh, zh, ch, dge, and the softer f, th) can be heard: its loudest hiss-dominated frame is at most 11 dB (f, th: 10 dB) under the song's median for its kind. An ending consonant counts up to 0.12 s after its note, so one sung onto the next word still counts. Voiced v and th ("love", "the") and stops are not measured | check_consonants.py |
 | Every sound | A speech-sound recognizer (wav2vec2-lv-60-espeak-cv-ft) lines up every sound of the lyrics and reports any it cannot hear, and vowels it hears as another vowel. A flag fails the song only when a second, independent measure agrees: the hiss check for s, z, sh, ch, dge, f, th; the voice's own vowel resonances plus the glide test (an "I" rises 400-560 Hz, a plain vowel does not) for vowels; the upward jump of the second resonance for "y", its dip for "w", a level dip of 6 dB for v, th and the rest; for a word-final stop, the same word in the same line sung elsewhere. Normal singing is not flagged: opened held vowels, sung final l and r, unreleased final stops. Everything else is listed as a note | check_phonemes.py, verify_vowels.py, verify_consonants.py |
 | Held notes | Every note of 0.6 s or more that runs into the next word is sung through at least 70% of its length (and not 25 points under the song's median, about 95%). Caught "brake" (62%) and "trip" (52%), sung as clipped "brayk-hh" and "trip-" with hiss or silence filling the note | check_held_notes.py |
 | Words | Every lyric word is heard as that word: the transcriber (with word times) hears a different word AND the speech-sound recognizer misses one of its sounds = fail. Words that sound the same count as the same (brake/break). Caught "You'll" sung as "You", "built" as "bill" and "longing" as "lolling in"; the transcriber alone guesses from context, the recognizer alone skips a sung "l". A word heard differently or not at all is listened to again on its own (2 s around it) before it can fail, since a long transcription sometimes drops words | check_words.py |
 
 At every spot that was edited, trace the voice level every 10 ms before and after the edit and compare it with the raw take.
+
+**The verdict decides, not a reading of the report.** `pipeline/rebuild_vocal.sh` ends with `verdict.py`, which reads every line of the report: any step or check that failed, in any part or on the whole track, and any step that printed no summary (crashed or killed), makes it FAIL. Only PASS is delivered. v11 went out with "on" (4:12.50) cut by 80 ms: the fault was printed in its part's section, while the whole-track line said 0 cut. Pitch, stutters, timing, glitches and gaps in the mix are still checked by hand (`docs/pipeline.md`, step 6); a new check goes into the rebuild and into `verdict.py`.
 
 ## Machine and reliability rules
 
@@ -125,13 +126,14 @@ At every spot that was edited, trace the voice level every 10 ms before and afte
 - **A distinct seed for every take** (`seeded_soulx.sh`). The same seed gives an identical take.
 - **Background jobs** use absolute paths, `nohup` and one log per job. A program left running after a reply ends is stopped a few minutes later, so a render must finish within the turn, or be checked and re-run.
 - **Disk.** The volume is about 90% full. Delete the models and intermediate audio of dropped experiments; keep the scripts, the best takes and the delivered mixes.
-- **Python.** Use `/home/claude/acestep_src/venv/bin/python` (the system Python lacks `soundfile`); the score reader lives in `/home/claude/omr_venv`.
+- **Python and models.** Every script reads the install paths from `pipeline/env.sh`: `$PY` (ACE-Step's venv; the system Python lacks `soundfile`) for checks, timing and band, `$OMR_PY` for the score reader and the song builders.
+- **Swap.** Turn the 6 GB swap file on after every workspace restart (`swapon /home/claude/swapfile`); without it a render can be killed.
 - **Downloads.** Retry a cut-off download with a time limit, and test an archive before unpacking it.
 - **Even a small Python step goes through ****heavy.sh**** while the singer renders.** A 300 MB model lookup run beside a render caused a memory kill (the guard re-ran it).
 
 ## Dead ends
 
-Tried, measured or heard, and worse than the current method. Do not repeat them.
+Tried, measured or heard, and worse than the current method. Do not repeat them. The scripts named here are no longer in the tree; they are in the tag `archive-2026-11-29`.
 
 | Tried | What went wrong |
 | --- | --- |
@@ -155,25 +157,25 @@ Tried, measured or heard, and worse than the current method. Do not repeat them.
 
 | Script | What it does |
 | --- | --- |
-| `ueberzieher/get_score.sh` | Download a score, render its pages at 300 dpi, read them into MusicXML |
-| `ueberzieher/build_song.py`, `daisy_full/build_daisy.py` | Score to notes, lyrics, singer targets, segments and band guide |
-| `ueberzieher/lyrics_de.py` | German lyrics (v1 is the best) |
-| `daisy_full/seeded_soulx.sh`, `ueberzieher/run_soulx.sh` | Render a sung part with a fixed seed; real exit code |
-| `daisy_full/heavy.sh` | Lock so only one heavy job runs; re-runs a job killed for lack of memory |
-| `daisy_full/phrase_shift2.py` | Move whole phrases onto the beat, fix early entries after rests, enforce rests per part |
-| `daisy_full/fix_early_word.py` | Fix a word that comes in more than 120 ms early after a held note |
-| `ueberzieher/assemble_vocal.py` | Place the parts on the song timeline |
-| `daisy_full/enforce_rests.py` | Enforce every rest on the whole track, including the seams between parts |
-| `daisy_full/rebuild_v7.sh` | The whole vocal chain for all parts, with the whole-song checks |
-| `daisy_full/assemble_band.py`, `band_room.py`, `local_room.py` | Band from the reused block, room reverb, longer tails in intro, interludes and ending |
-| `acestep_work/mix_song.py` | Mix vocal and band (vocal −17 dB, band −22 dB), clean and vintage versions |
-| `daisy_full/check_pauses.py`, `check_word_gaps.py`, `find_early_words.py`, `find_stutters.py`, `timing_wide.py`, `measure_timing.py`, `scan_gaps.py`, `glitch_check.py`, `check_all.py`, `ueberzieher/check_band_vs_guide.py` | The checks in the table above |
-| `daisy_full/repair_stutter.py` | Stutter repair; only after a same-vowel check (see Assembly and timing) |
-| daisy_full/check_consonants.py | Flags hissing consonants that are missing or too weak; with --strong= and --weak= it judges a single take against the whole song's limits |
-| daisy_full/comp_takes.py | Joins two takes of a part inside a rest, refusing if either take is not silent there |
-| daisy_full/check_phonemes.py | Every sound of the lyrics, with the second opinions; --json saves the model's results, --from-json re-judges them without the 7-minute model pass |
-| daisy_full/verify_vowels.py, verify_consonants.py | The second opinions from the sound itself (Praat): vowel resonances and glide; y, w and level dips |
-| daisy_full/lint_lyrics.py | Checks the lyrics, syllable splits and dictionary picks of a song builder before rendering; exit code 1 on any error |
-| daisy_full/line_target.py, place_line.py | Singer part for one line with its context; put the rendered line into its part between the rests around it |
-| daisy_full/fix_note_pitch.py | Last-resort pitch correction of one sung note (0.3-1.5 semitones) |
-| daisy_full/check_held_notes.py, check_words.py | The held-note and word checks in the table above |
+| `songs/<song>/build_song.py` | Score and lyrics to every note (`build/song.json`), the singer parts and the band guide; runs the lyrics check first |
+| `pipeline/lint_lyrics.py` | Checks the lyrics, syllable splits and dictionary picks of a song builder before rendering; exit code 1 on any error |
+| `pipeline/singer/seeded_soulx.sh` | Sing a singer part with a fixed seed; real exit code; refuses a syllable starting with "ng" |
+| `pipeline/heavy.sh` | Lock so only one heavy job runs; re-runs a job killed for lack of memory |
+| `pipeline/singer/line_target.py`, `place_line.py` | Singer part for one line with its context; put the rendered line into its part between the rests around it |
+| `pipeline/singer/comp_takes.py` | Joins two takes of a part inside a rest, refusing if either take is not silent there |
+| `pipeline/singer/fix_note_pitch.py` | Last-resort pitch correction of one sung note (0.3-1.5 semitones) |
+| `pipeline/singer/assemble_vocal.py` | Place the parts on the song timeline |
+| `pipeline/timing/phrase_shift2.py` | Move whole phrases onto the beat, fix early entries after rests, enforce rests per part |
+| `pipeline/timing/fix_early_word.py` | Fix a word that comes in more than 120 ms early after a held note |
+| `pipeline/timing/enforce_rests.py` | Enforce every rest on the whole track, including the seams between parts |
+| `pipeline/timing/repair_stutter.py` | Stutter repair; only after a same-vowel check (see Assembly and timing) |
+| `pipeline/rebuild_vocal.sh` | The whole vocal chain for all parts of a song, every whole-song check, and the verdict |
+| `pipeline/check_line.sh` | Every check on one line of a new take, after the same timing steps |
+| `pipeline/checks/verdict.py` | PASS or FAIL from the whole rebuild report |
+| `pipeline/checks/check_pauses.py`, `check_word_gaps.py`, `find_early_words.py`, `find_stutters.py`, `timing_wide.py`, `measure_timing.py`, `pitch_detail.py`, `scan_gaps.py`, `glitch_check.py`, `check_band_vs_guide.py` | The checks in the table above |
+| `pipeline/checks/check_consonants.py` | Flags hissing consonants that are missing or too weak; with --strong= and --weak= it judges a single take against the whole song's limits |
+| `pipeline/checks/check_phonemes.py` | Every sound of the lyrics, with the second opinions; --json saves the model's results, --from-json re-judges them without the 7-minute model pass |
+| `pipeline/checks/verify_vowels.py`, `verify_consonants.py` | The second opinions from the sound itself (Praat): vowel resonances and glide; y, w and level dips |
+| `pipeline/checks/check_held_notes.py`, `check_words.py` | The held-note and word checks in the table above |
+| `songs/<song>/assemble_band.py`, `make_band.sh`; `pipeline/band/band_room.py`, `local_room.py` | Band from the reused block, room reverb, longer tails in intro, interludes and ending |
+| `pipeline/band/mix_song.py`, `pipeline/mix.sh` | Mix vocal and band (vocal −17 dB, band −22 dB), clean and vintage versions |

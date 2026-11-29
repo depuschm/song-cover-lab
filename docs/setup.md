@@ -1,0 +1,73 @@
+# Setup
+
+Once per fresh workspace. Everything runs on the CPU; the workspace this was built on has 8 GB of RAM.
+The install paths below are the defaults in [`pipeline/env.sh`](../pipeline/env.sh); install elsewhere and
+set the variables there (or in the environment) instead.
+
+| Variable in `env.sh` | Default | What |
+|---|---|---|
+| `PY` | `/home/claude/acestep_src/venv/bin/python` | Python for the checks, timing, band and mix (ACE-Step's venv) |
+| `OMR_PY` | `/home/claude/omr_venv/bin/python` | Python for homr and the song builders |
+| `ACESTEP_REPO` | `/home/claude/acestep_src/repo` | ACE-Step 1.5 checkout |
+| `SOULX_REPO`, `SOULX_PY` | `/home/claude/soulx_src/repo`, `.../soulx_src/venv/bin/python` | SoulX-Singer checkout and its venv |
+
+## Swap (every time the workspace restarts)
+
+The singer needs 5.7 GB; with swap off, a render or the band can be killed for lack of memory.
+```bash
+swapon --show || true                                    # nothing listed = swap is off
+swapon /home/claude/swapfile 2>/dev/null || {            # create it if it doesn't exist (6 GB of disk)
+  fallocate -l 6G /home/claude/swapfile && chmod 600 /home/claude/swapfile &&
+  mkswap /home/claude/swapfile && swapon /home/claude/swapfile; }
+```
+
+## The repository
+
+```bash
+git clone https://github.com/depuschm/song-cover-lab /home/claude/song-cover-lab    # private: needs access
+```
+The scripts find each other relative to the repository, so it can live anywhere.
+
+## ACE-Step 1.5 (band; its venv also runs every check)
+
+```bash
+git clone https://github.com/ace-step/ACE-Step-1.5 /home/claude/acestep_src/repo
+git -C /home/claude/acestep_src/repo checkout ca1e85f
+python3.12 -m venv /home/claude/acestep_src/venv     # then install the repo's requirements into it
+```
+Apply [`patches/acestep_cpu_bf16.md`](../patches/acestep_cpu_bf16.md) (CPU in bfloat16). The weights
+(`acestep-v15-turbo`, `vae`, `Qwen3-Embedding-0.6B`) download from https://huggingface.co/ACE-Step/Ace-Step1.5
+into `checkpoints/` on the first run.
+
+Into the same venv, for the checks: `faster-whisper` (downloads `small.en`), `transformers` (the phoneme model
+`facebook/wav2vec2-lv-60-espeak-cv-ft`, 1.26 GB, downloads on first use), `praat-parselmouth`, `librosa`,
+`soundfile`, `demucs`, `cmudict`. The checks read the CMU dictionary file from this venv
+(`lib/python3.12/site-packages/cmudict/data/cmudict.dict`).
+
+## SoulX-Singer (singer)
+
+```bash
+git clone https://github.com/Soul-AILab/SoulX-Singer /home/claude/soulx_src/repo
+git -C /home/claude/soulx_src/repo checkout 81aeb3a
+python3.12 -m venv /home/claude/soulx_src/venv       # then install the repo's requirements into it
+```
+Put `model.pt` from https://huggingface.co/Soul-AILab/SoulX-Singer into
+`pretrained_models/SoulX-Singer/`, and apply [`patches/soulx_load_wav.md`](../patches/soulx_load_wav.md).
+
+## Score reading (homr)
+
+```bash
+python3.12 -m venv /home/claude/omr_venv
+/home/claude/omr_venv/bin/pip install homr==0.7.1 onnxruntime music21 cmudict scipy numpy pillow
+/home/claude/omr_venv/bin/homr --init                # downloads homr's models
+```
+Also needed: `pdftoppm` (poppler-utils) and `ffmpeg` from the system.
+
+## Check that it works
+
+```bash
+cd /home/claude/song-cover-lab
+pipeline/mix.sh songs/daisy-bell test && rm songs/daisy-bell/mix/daisy_bell_test_*.mp3   # seconds
+pipeline/rebuild_vocal.sh songs/daisy-bell                                               # about 10 minutes
+```
+The rebuild must give a `vocal/vocal_track.wav` identical to the committed one (`git status` shows no change).

@@ -1,21 +1,11 @@
 # Python
 __pycache__/
 *.pyc
-# intermediate audio the build recreates
-daisy_full/build/v7/*_ps.wav
-daisy_full/build/v7/vocal_parts.wav
-daisy_full/build/v7/raw_track.wav
-daisy_full/build/v7/done
-daisy_full/build/v7/[a-z][0-9][a-z].wav
-daisy_full/build/v7/c[ab][0-9].wav
-daisy_full/build/v7/v[0-9][ab].wav
-daisy_full/build_fill/band_block_guide.wav
-daisy_full/build_fill/band_full.wav
-daisy_full/build_fill/band_room_1.*.wav
-*_clean.wav
-*_vintage.wav
-# takes: every render lands in build/r*/ or build/sx_*/; only the ones a build uses go into git,
-# added explicitly with `git add -f` (see README), so trial takes don't grow the repository
-daisy_full/build/r*/
-daisy_full/build/sx_*/
-daisy_full/build/old_line_takes/
+# work files the scripts recreate (intermediate audio, logs)
+songs/*/vocal/work/
+songs/*/band/work/
+songs/*/mix/work/
+songs/*/build/band_block_guide.wav
+# trial renders: every new take goes into renders/ (never committed); a take the song uses is copied
+# into takes/ with the singer part it was sung from, and listed in takes/parts.txt
+songs/*/renders/
