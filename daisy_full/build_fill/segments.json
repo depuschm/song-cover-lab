@@ -1,0 +1,66 @@
+{
+ "segments": [
+  {
+   "seg": "v1a",
+   "start": 10.0,
+   "lead": 0.5,
+   "seconds": 20.07,
+   "notes": 29
+  },
+  {
+   "seg": "v1b",
+   "start": 30.0,
+   "lead": 0.5,
+   "seconds": 20.9,
+   "notes": 31
+  },
+  {
+   "seg": "v2a",
+   "start": 95.0,
+   "lead": 0.5,
+   "seconds": 20.07,
+   "notes": 29
+  },
+  {
+   "seg": "v2b",
+   "start": 115.0,
+   "lead": 0.5,
+   "seconds": 20.9,
+   "notes": 31
+  },
+  {
+   "seg": "v3a",
+   "start": 180.0,
+   "lead": 0.5,
+   "seconds": 20.07,
+   "notes": 29
+  },
+  {
+   "seg": "v3b",
+   "start": 200.0,
+   "lead": 0.5,
+   "seconds": 20.9,
+   "notes": 31
+  },
+  {
+   "seg": "ca",
+   "start": 50.0,
+   "lead": 0.5,
+   "seconds": 20.07,
+   "notes": 20
+  },
+  {
+   "seg": "cb",
+   "start": 69.58333333333333,
+   "lead": 0.5,
+   "seconds": 20.48,
+   "notes": 32
+  }
+ ],
+ "chorus_t0": [
+  50.0,
+  135.0,
+  220.0
+ ],
+ "chorus1_t0": 50.0
+}

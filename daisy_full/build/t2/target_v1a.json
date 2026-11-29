@@ -1,0 +1,15 @@
+[
+ {
+  "index": "v1a_0_20067",
+  "language": "English",
+  "time": [
+   0,
+   20067
+  ],
+  "duration": "0.500 0.417 0.417 0.417 0.417 0.417 0.417 0.833 0.417 0.833 0.417 1.250 1.250 1.250 0.833 0.417 0.417 0.417 0.417 0.417 0.417 0.417 0.833 0.417 0.833 0.417 0.417 0.417 0.417 0.417 0.417 0.417 1.667 0.400",
+  "text": "<SP> there is a flow er with in my heart <SP> dai sy dai sy <SP> plant ed one day by a glanc ing dart <SP> plant ed by dai dai sy bell <SP>",
+  "phoneme": "<SP> en_DH-EH1-R en_IH1-Z en_AH0 en_F-L-AW1 en_ER0 en_W-IH0 en_DH-IH1-N en_M-AY1 en_HH-AA1-R-T <SP> en_D-EY1 en_Z-IY1 en_D-EY1 en_Z-IY1 <SP> en_P-L-AE1-N en_T-IH0-D en_W-AH1-N en_D-EY1 en_B-AY1 en_AH0 en_G-L-AE1-N en_S-IH0-NG en_D-AA1-R-T <SP> en_P-L-AE1-N en_T-IH0-D en_B-AY1 en_D-EY1 en_D-EY1 en_Z-IY0 en_B-EH1-L <SP>",
+  "note_pitch": "0 57 56 57 54 52 50 52 49 45 0 52 45 57 54 0 57 56 57 54 52 50 52 49 45 0 50 57 50 49 45 52 50 0",
+  "note_type": "1 2 2 2 2 2 2 2 2 2 1 2 2 2 2 1 2 2 2 2 2 2 2 2 2 1 2 2 2 2 3 2 2 1"
+ }
+]

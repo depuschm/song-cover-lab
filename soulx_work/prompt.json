@@ -1,0 +1,15 @@
+[
+ {
+  "index": "prompt_0_11710",
+  "language": "English",
+  "time": [
+   0,
+   11710
+  ],
+  "duration": "0.66 0.26 0.12 0.16 0.18 0.36 0.18 0.20 0.22 0.16 0.30 1.12 0.46 0.20 0.10 0.64 0.26 0.24 0.26 0.10 0.14 0.14 0.10 0.26 0.14 0.18 0.12 0.16 0.12 0.20 0.28 0.16 0.28 0.16 0.14 0.52 0.24 0.28 0.20 0.22 0.50 0.18 0.40 0.12 0.29",
+  "text": "there there is is a flower within within within my my heart <SP> daisy daisy <SP> daisy daisy planted planted planted planted planted planted one one day day by by a a glancing glancing dart dart <SP> planted by by daisy belle belle belle <SP>",
+  "phoneme": "en_DH-EH1-R en_DH-EH1-R en_IH1-Z en_IH1-Z en_AH0 en_F-L-AW1-ER0 en_W-IH0-DH-IH1-N en_W-IH0-DH-IH1-N en_W-IH0-DH-IH1-N en_M-AY1 en_M-AY1 en_HH-AA1-R-T <SP> en_D-EY1-Z-IY0 en_D-EY1-Z-IY0 <SP> en_D-EY1-Z-IY0 en_D-EY1-Z-IY0 en_P-L-AE1-N-T-IH0-D en_P-L-AE1-N-T-IH0-D en_P-L-AE1-N-T-IH0-D en_P-L-AE1-N-T-IH0-D en_P-L-AE1-N-T-IH0-D en_P-L-AE1-N-T-IH0-D en_W-AH1-N en_W-AH1-N en_D-EY1 en_D-EY1 en_B-AY1 en_B-AY1 en_AH0 en_AH0 en_G-L-AE1-N-S-IH0-NG en_G-L-AE1-N-S-IH0-NG en_D-AA1-R-T en_D-AA1-R-T <SP> en_P-L-AE1-N-T-IH0-D en_B-AY1 en_B-AY1 en_D-EY1-Z-IY0 en_B-EH1-L en_B-EH1-L en_B-EH1-L <SP>",
+  "note_pitch": "45 48 48 50 52 55 55 57 53 53 52 48 0 48 50 0 48 50 50 50 49 48 47 48 50 52 52 55 55 57 52 55 55 55 55 52 0 48 50 52 55 50 52 52 0",
+  "note_type": "2 3 2 3 2 2 2 3 3 2 3 2 1 2 3 1 2 3 2 3 3 3 3 3 2 3 2 3 2 3 2 3 2 3 2 3 1 2 2 3 2 2 3 3 1"
+ }
+]
