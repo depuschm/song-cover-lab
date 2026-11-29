@@ -85,8 +85,9 @@ the same seed gives an identical take again (`pipeline/singer/seeded_soulx.sh`).
 the full dry vocal (`audio/vocal_full.mp3`). One face and no joins: he listens with closed lips while the band
 plays alone. Every link, task and credit is in `sources.json`; the clip is `clips/full.mp4`.
 
-Tried before and not used (in `sources.json` and git): part 1 as its own block (`clips/part1.mp4`) with MAGI-2
-intros (`clips/intro.mp4`). The intro's face is drawn by another model, and every join morphed it.
+Tried before and not used: part 1 as its own block with MAGI-2 intros. The intro's face is drawn by another
+model, and every join morphed it. Part 1 stays (`clips/part1.mp4` with its audio and input frames); the intro clip and the audio for parts 2 and 3
+are in git at `cfa3207`, the tasks in `sources.json` (`earlier_tries`).
 
 ## Commands (from the repository root)
 

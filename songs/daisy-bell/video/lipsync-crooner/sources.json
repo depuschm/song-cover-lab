@@ -24,7 +24,8 @@
         89.72
       ],
       "sings": "verse 1 + chorus 1",
-      "public_url": "https://raw.githubusercontent.com/depuschm/song-cover-lab/58cef6a8a90385ceae533356b35c521c58df988c/songs/daisy-bell/video/lipsync-crooner/audio/vocal_part1.mp3"
+      "public_url": "https://raw.githubusercontent.com/depuschm/song-cover-lab/58cef6a8a90385ceae533356b35c521c58df988c/songs/daisy-bell/video/lipsync-crooner/audio/vocal_part1.mp3",
+      "note": "the file is in the tree; song_time is still used to name the sung stretches for the video checks"
     },
     {
       "part": 2,
@@ -34,7 +35,8 @@
         174.72
       ],
       "sings": "verse 2 + chorus 2",
-      "public_url": "https://raw.githubusercontent.com/depuschm/song-cover-lab/58cef6a8a90385ceae533356b35c521c58df988c/songs/daisy-bell/video/lipsync-crooner/audio/vocal_part2.mp3"
+      "public_url": "https://raw.githubusercontent.com/depuschm/song-cover-lab/58cef6a8a90385ceae533356b35c521c58df988c/songs/daisy-bell/video/lipsync-crooner/audio/vocal_part2.mp3",
+      "note": "the file is in git (see earlier_tries); song_time is still used to name the sung stretches for the video checks"
     },
     {
       "part": 3,
@@ -44,7 +46,8 @@
         259.72
       ],
       "sings": "verse 3 + chorus 3",
-      "public_url": "https://raw.githubusercontent.com/depuschm/song-cover-lab/58cef6a8a90385ceae533356b35c521c58df988c/songs/daisy-bell/video/lipsync-crooner/audio/vocal_part3.mp3"
+      "public_url": "https://raw.githubusercontent.com/depuschm/song-cover-lab/58cef6a8a90385ceae533356b35c521c58df988c/songs/daisy-bell/video/lipsync-crooner/audio/vocal_part3.mp3",
+      "note": "the file is in git (see earlier_tries); song_time is still used to name the sung stretches for the video checks"
     }
   ],
   "audio_cut": "ffmpeg -ss <start> -t 80.17 -i vocal/vocal_track.wav -ac 1 -ar 44100 -b:a 192k audio/vocal_partN.mp3 (start 9.5, 94.5, 179.5)",
@@ -182,53 +185,6 @@
     }
   ],
   "credits_spent": 42400,
-  "instrumental_clips": {
-    "model": "magi-2",
-    "note": "image-to-video between given first and last frames, so the instrumental parts join the singing clips without a jump; billed by length: 10 s at 1080p = 2,400 credits (the model list said 1,200 flat)"
-  },
-  "still_props": [
-    {
-      "name": "microphone head, ring and stand",
-      "box": [
-        0.655,
-        0.33,
-        0.805,
-        1.0
-      ],
-      "why": "generated video makes the rigid microphone wobble and its mesh shimmer (seen at 0:05-0:07 of the first intro); it is pasted still from the joining singing frame"
-    }
-  ],
-  "blend_into_singing_s": 0.1,
-  "blend_into_singing_why": "a generated clip lands only near its target frame: its last 0.1 s blends into the singing clip's first frame itself (fully by its last two frames), so the cut shows no change",
-  "closed_lips": {
-    "why": "a band-only clip that must end on the singing clip's first frame (mouth open, the singer image shows him mid-song) drifts toward the open mouth and looks like talking; so the intro ends on a closed-lips version of that frame, and the singing clip's silent lead-in gets the same closed lips (closed_lips_lead_in), so both meet on one frame",
-    "frame": "inputs/part1_first_mouth_closed.png = inputs/part1_first.png with only the mouth taken from the Nano Banana edit inputs/part1_first_closed_lips.png (pipeline/video/mouth_from_edit.py)",
-    "singer_picture": "singer_closed_lips.png: the original singer picture with closed lips, an option for rendering parts 2 and 3 (their clips would then start and end with closed lips)"
-  },
-  "closed_lips_lead_in": [
-    {
-      "part": 1,
-      "frame": "inputs/part1_first_mouth_closed.png",
-      "why": "the lip-sync clip opens with the mouth already open 0.43 s before 'There' (the singer picture is mid-song): the intro's closed lips snapped open at the cut. Lips kept closed in the clip's first frames, moved with the head, and handed back to the clip's own mouth over 3 frames before the voice (9.93 s)",
-      "how": "pipeline/video/close_mouth_lead_in.py; hold and fade frames from the voice start unless given (hold_frames, fade_frames): here 7 and 3 at 25 fps",
-      "credits": 0
-    }
-  ],
-  "patches": [
-    {
-      "part": 1,
-      "clip": "clips/patch1.mp4",
-      "start_frame": 378,
-      "song_time": 24.62,
-      "why": "the head shakes several times at 0:25-0:27 ('Planted by Daisy Bell')",
-      "inputs": {
-        "picture": "inputs/part1_frame378.png",
-        "audio": "audio/vocal_patch1_24.62.mp3 (8.96 s)"
-      },
-      "request": "InfiniteTalk, 480p, the same prompt as the singing blocks, about 900 credits",
-      "status": "not needed: the one-shot (clips/full.mp4) replaced part 1; its head shake is not in the new render's timeline"
-    }
-  ],
   "one_shot": {
     "why": "the band-only clips (MAGI-2) draw the face differently from the lip sync: every join morphs the face (the user saw it at the intro, 29 Nov). One render of the whole song has one face and no joins",
     "file": "clips/full.mp4",
@@ -242,5 +198,64 @@
       "public_url": "https://raw.githubusercontent.com/depuschm/song-cover-lab/aaf99fc03584d0f58e4d7acb5747752011dbe280/songs/daisy-bell/video/lipsync-crooner/singer_closed_lips.png",
       "why": "the video starts with 9.5 s of band alone: closed lips from the first frame"
     }
+  },
+  "earlier_tries": {
+    "what": "part 1 as its own lip-sync block, three MAGI-2 intros, closed-lips edits and a patch plan (29 Nov), replaced by the one-shot because every join between the two models morphed the face",
+    "files_in_git": "removed from the tree; get one back with: git show cfa3207:songs/daisy-bell/video/lipsync-crooner/<file> > <file>",
+    "files": [
+      "clips/intro.mp4",
+      "audio/vocal_part2.mp3",
+      "audio/vocal_part3.mp3"
+    ],
+    "settings": {
+      "instrumental_clips": {
+        "model": "magi-2",
+        "note": "image-to-video between given first and last frames, so the instrumental parts join the singing clips without a jump; billed by length: 10 s at 1080p = 2,400 credits (the model list said 1,200 flat)"
+      },
+      "still_props": [
+        {
+          "name": "microphone head, ring and stand",
+          "box": [
+            0.655,
+            0.33,
+            0.805,
+            1.0
+          ],
+          "why": "generated video makes the rigid microphone wobble and its mesh shimmer (seen at 0:05-0:07 of the first intro); it is pasted still from the joining singing frame"
+        }
+      ],
+      "blend_into_singing_s": 0.1,
+      "blend_into_singing_why": "a generated clip lands only near its target frame: its last 0.1 s blends into the singing clip's first frame itself (fully by its last two frames), so the cut shows no change",
+      "closed_lips": {
+        "why": "a band-only clip that must end on the singing clip's first frame (mouth open, the singer image shows him mid-song) drifts toward the open mouth and looks like talking; so the intro ends on a closed-lips version of that frame, and the singing clip's silent lead-in gets the same closed lips (closed_lips_lead_in), so both meet on one frame",
+        "frame": "inputs/part1_first_mouth_closed.png = inputs/part1_first.png with only the mouth taken from the Nano Banana edit inputs/part1_first_closed_lips.png (pipeline/video/mouth_from_edit.py)",
+        "singer_picture": "singer_closed_lips.png: the original singer picture with closed lips, an option for rendering parts 2 and 3 (their clips would then start and end with closed lips)"
+      },
+      "closed_lips_lead_in": [
+        {
+          "part": 1,
+          "frame": "inputs/part1_first_mouth_closed.png",
+          "why": "the lip-sync clip opens with the mouth already open 0.43 s before 'There' (the singer picture is mid-song): the intro's closed lips snapped open at the cut. Lips kept closed in the clip's first frames, moved with the head, and handed back to the clip's own mouth over 3 frames before the voice (9.93 s)",
+          "how": "pipeline/video/close_mouth_lead_in.py; hold and fade frames from the voice start unless given (hold_frames, fade_frames): here 7 and 3 at 25 fps",
+          "credits": 0
+        }
+      ],
+      "patches": [
+        {
+          "part": 1,
+          "clip": "clips/patch1.mp4",
+          "start_frame": 378,
+          "song_time": 24.62,
+          "why": "the head shakes several times at 0:25-0:27 ('Planted by Daisy Bell')",
+          "inputs": {
+            "picture": "inputs/part1_frame378.png",
+            "audio": "audio/vocal_patch1_24.62.mp3 (8.96 s)"
+          },
+          "request": "InfiniteTalk, 480p, the same prompt as the singing blocks, about 900 credits",
+          "status": "not needed: the one-shot (clips/full.mp4) replaced part 1; its head shake is not in the new render's timeline"
+        }
+      ]
+    },
+    "kept": "part 1 stays in the tree (the user's wish): clips/part1.mp4 with its audio (audio/vocal_part1.mp3), its input frames (inputs/) and the audio for its planned patch (audio/vocal_patch1_24.62.mp3)"
   }
 }
