@@ -11,6 +11,22 @@ set the variables there (or in the environment) instead.
 | `ACESTEP_REPO` | `/home/claude/acestep_src/repo` | ACE-Step 1.5 checkout |
 | `SOULX_REPO`, `SOULX_PY` | `/home/claude/soulx_src/repo`, `.../soulx_src/venv/bin/python` | SoulX-Singer checkout and its venv |
 
+## Where every model comes from
+
+| Model | Size | Source | How it gets there |
+|---|---|---|---|
+| SoulX-Singer (`model.pt`, `config.yaml`) | 2.8 GB | https://huggingface.co/Soul-AILab/SoulX-Singer | by hand, once: `cd $SOULX_REPO && $(dirname $SOULX_PY)/hf download Soul-AILab/SoulX-Singer --local-dir pretrained_models/SoulX-Singer` |
+| ACE-Step 1.5: `acestep-v15-turbo`, `vae`, `Qwen3-Embedding-0.6B` (and `acestep-5Hz-lm-1.7B`) | 4.5 + 0.3 + 1.2 (+ 3.5) GB | https://huggingface.co/ACE-Step/Ace-Step1.5 | automatically on the first band run, into `$ACESTEP_REPO/checkpoints/` |
+| faster-whisper `small.en` | 0.5 GB | https://huggingface.co/Systran/faster-whisper-small.en | automatically on first use, into `~/.cache/huggingface/hub/` |
+| wav2vec2 phoneme model `facebook/wav2vec2-lv-60-espeak-cv-ft` | 1.2 GB | https://huggingface.co/facebook/wav2vec2-lv-60-espeak-cv-ft | automatically on first use, into `~/.cache/huggingface/hub/` |
+| homr's recognition models (ONNX) | 0.15 GB | https://github.com/liebharc/homr/releases (`onnx_checkpoints`) | `homr --init`, into homr's package folder in `$OMR_PY`'s venv |
+| Demucs `htdemucs` (only to make a new voice prompt) | 0.08 GB | https://dl.fbaipublicfiles.com/demucs/ (Demucs's own source) | automatically on first use |
+| CMU Pronouncing Dictionary | 3.5 MB | https://github.com/cmusphinx/cmudict, packaged as `cmudict` on PyPI | with `pip install cmudict` |
+| The voice prompt (ElevenLabs a cappella) | 0.5 MB | generated once through GlobalGPT | in this repository: `pipeline/singer/voice/` |
+
+The code of SoulX-Singer and ACE-Step comes from their GitHub repositories at fixed commits (below). Everything
+that downloads automatically needs network access to huggingface.co the first time.
+
 ## Swap (every time the workspace restarts)
 
 The singer needs 5.7 GB; with swap off, a render or the band can be killed for lack of memory.
@@ -35,13 +51,11 @@ git clone https://github.com/ace-step/ACE-Step-1.5 /home/claude/acestep_src/repo
 git -C /home/claude/acestep_src/repo checkout ca1e85f
 python3.12 -m venv /home/claude/acestep_src/venv     # then install the repo's requirements into it
 ```
-Apply [`patches/acestep_cpu_bf16.md`](../patches/acestep_cpu_bf16.md) (CPU in bfloat16). The weights
-(`acestep-v15-turbo`, `vae`, `Qwen3-Embedding-0.6B`) download from https://huggingface.co/ACE-Step/Ace-Step1.5
-into `checkpoints/` on the first run.
+Apply [`patches/acestep_cpu_bf16.md`](../patches/acestep_cpu_bf16.md) (CPU in bfloat16). The weights download
+on the first run (table above).
 
-Into the same venv, for the checks: `faster-whisper` (downloads `small.en`), `transformers` (the phoneme model
-`facebook/wav2vec2-lv-60-espeak-cv-ft`, 1.26 GB, downloads on first use), `praat-parselmouth`, `librosa`,
-`soundfile`, `demucs`, `cmudict`. The checks read the CMU dictionary file from this venv
+Into the same venv, for the checks: `faster-whisper`, `transformers`, `praat-parselmouth`, `librosa`,
+`soundfile`, `demucs`, `cmudict` (their models download on first use, table above). The checks read the CMU dictionary file from this venv
 (`lib/python3.12/site-packages/cmudict/data/cmudict.dict`).
 
 ## SoulX-Singer (singer)
@@ -51,8 +65,8 @@ git clone https://github.com/Soul-AILab/SoulX-Singer /home/claude/soulx_src/repo
 git -C /home/claude/soulx_src/repo checkout 81aeb3a
 python3.12 -m venv /home/claude/soulx_src/venv       # then install the repo's requirements into it
 ```
-Put `model.pt` from https://huggingface.co/Soul-AILab/SoulX-Singer into
-`pretrained_models/SoulX-Singer/`, and apply [`patches/soulx_load_wav.md`](../patches/soulx_load_wav.md).
+Download the weights into `pretrained_models/SoulX-Singer/` (table above) and apply
+[`patches/soulx_load_wav.md`](../patches/soulx_load_wav.md).
 
 ## Score reading (homr)
 

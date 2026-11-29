@@ -23,7 +23,7 @@ every note, word and rest is checked automatically before a version is delivered
 
 **[`docs/pipeline.md`](docs/pipeline.md)** explains every step, which model does what (with versions and
 links) and how to add a song. **[`docs/rules.md`](docs/rules.md)** holds the rules behind each step: limits,
-fixes, and the dead ends not to repeat. **[`docs/setup.md`](docs/setup.md)** covers installing the models.
+fixes, and the dead ends not to repeat. **[`docs/setup.md`](docs/setup.md)** covers installing, and where every model downloads from.
 AI agents: start with **[`AGENTS.md`](AGENTS.md)**.
 
 ## Layout
