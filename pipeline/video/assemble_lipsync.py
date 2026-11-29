@@ -12,8 +12,12 @@ Scenes, each its own file (joined without re-encoding, then the sound added):
   part N     the lip-sync clip, scaled to 1920x1080, placed at its block's start in the song
   interlude  the last frame of clip N dissolving into the first frame of clip N+1, so nothing jumps
   ending     the last clip's last frame with a slow push-in, fading to black with the band's ring-out
-Then check_video.py runs on the result (no talking in band-only scenes, no color jump at any cut); the
-exit code is 0 only when it passes. Generated clips get the singing clips' colors (color_lut) first.
+Optional edit steps from sources.json, applied to the singing clips first: "patches" (patch_clip.py) and
+"closed_lips_lead_in" (close_mouth_lead_in.py: lips closed until the voice starts, so a band-only clip
+can end on the singing clip's very first frame).
+Then check_video.py runs on the result (no talking in band-only scenes, lips closed until the voice, no
+color jump and no picture jump at any cut); the exit code is 0 only when it passes. Generated clips get the
+singing clips' colors (color_lut) first, and blend into the joining frame in their last blend_into_singing_s.
 A part whose clip is missing ends the video there (fading out), so one block can be watched before the
 others are paid for; --until cuts the sound and picture at that song time.
 """
@@ -21,6 +25,7 @@ import json
 import os
 import subprocess
 import sys
+from fractions import Fraction
 
 import numpy as np
 
@@ -136,7 +141,7 @@ def instrumental(clip, n, name, joins, fade_in=0.0, fade_out=0.0, keep="end"):
         import cv2
         ref_png = os.path.join(work, f"{name}_{joins[0][2]}_ref.png")   # the singing frame this clip joins
         fc, last = f"[0:v]{vf}[v0]", "v0"
-        inputs = ["-ss", f"{skip:.3f}", "-i", clip, "-loop", "1", "-i", ref_png]
+        inputs = ["-ss", f"{skip:.3f}", "-i", clip, "-loop", "1", "-framerate", str(FPS), "-i", ref_png]
         if props:
             # rigid props (the microphone) wobble and shimmer in generated video: paste the still prop from
             # the singing frame through a soft-edged mask, so it cannot move at all
@@ -151,9 +156,9 @@ def instrumental(clip, n, name, joins, fade_in=0.0, fade_out=0.0, keep="end"):
             fc += f";[1:v]format=rgba[r];[2:v]format=gray[a];[r][a]alphamerge[ra];[{last}][ra]overlay=shortest=1[v1]"
             last = "v1"
         if blend:
-            # the clip ends on a closed-lips version of the singing frame; in its last moment it blends into
-            # the real singing frame (mouth parted to sing), like a breath before the first word
-            fc += (f";[1:v]format=rgba,fade=t=in:st={n / FPS - blend:.3f}:d={blend:.3f}:alpha=1[rb];"
+            # the generated clip lands only near its target frame: in its last moment it blends into the
+            # singing clip's first frame itself, fully by its last two frames, so the cut shows no change at all
+            fc += (f";[1:v]format=rgba,fade=t=in:st={n / FPS - blend - 2 / FPS:.3f}:d={blend:.3f}:alpha=1[rb];"
                    f"[{last}][rb]overlay=shortest=1[v2]")
             last = "v2"
         fade = ""
@@ -185,6 +190,42 @@ for pt in src.get("patches", []):
     if r.returncode:
         sys.exit(f"patching part {pt['part']} failed")
     clips[k] = patched
+
+
+_vocal = []
+
+
+def voice_start(a, b):
+    """Song time the voice starts in the block a-b: the first 10 ms over the vocal track's peak - 40 dB."""
+    if not _vocal:
+        import soundfile as sf
+        y, sr = sf.read(os.path.join(song_dir, "vocal", "vocal_track.wav"), always_2d=True)
+        _vocal.extend([y.mean(1), sr])
+    y, sr = _vocal
+    hop = int(sr * 0.01)
+    seg = y[int(a * sr):int(b * sr)]
+    m = len(seg) // hop
+    rms = np.sqrt((seg[:m * hop].reshape(m, hop) ** 2).mean(1))
+    return a + int(np.argmax(rms > np.abs(y).max() * 10 ** (-40 / 20))) * 0.01
+
+
+# optional edit step: closed lips in a singing clip's silent lead-in (see close_mouth_lead_in.py), so the
+# band-only clip before it can end on the very same frame without an open mouth. By default the lips are
+# closed until 3 frames before the voice starts and the clip's own mouth is back on the voice
+for cl in src.get("closed_lips_lead_in", []):
+    k = next(i for i, p in enumerate(parts) if p["part"] == cl["part"])
+    a = parts[k]["song_time"][0]
+    clip_fps = float(Fraction(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                                              "stream=r_frame_rate", "-of", "csv=p=0", clips[k]],
+                                             capture_output=True, text=True).stdout.strip()))
+    fade_f = int(cl.get("fade_frames", 3))
+    hold_f = int(cl.get("hold_frames", int((voice_start(a, a + 5) - a) * clip_fps) - fade_f))
+    closed_out = os.path.join(work, f"part{cl['part']}_lead_in.mp4")
+    r = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "close_mouth_lead_in.py"),
+                        clips[k], os.path.join(vdir, cl["frame"]), str(hold_f), str(fade_f), closed_out])
+    if r.returncode or not os.path.exists(closed_out):
+        sys.exit(f"closing the lips in part {cl['part']}'s lead-in failed")
+    clips[k] = closed_out
 intro_clip = os.path.join(vdir, "clips", "intro.mp4")
 if os.path.exists(intro_clip):
     scenes.append(instrumental(intro_clip, nframes(0, parts[0]["song_time"][0]), "s00_intro.mp4",
@@ -218,6 +259,9 @@ for sc in scenes:
     kinds.append({"name": name, "kind": "singing" if "_part" in name else "instrumental", "start": round(t, 3),
                   "end": round(t + n / FPS, 3), "source": "generated clip" if name.endswith(("intro", "interlude", "ending"))
                   and os.path.exists(os.path.join(vdir, "clips", name.split("_")[-1] + ".mp4")) else "picture"})
+    if "_part" in name:   # where the voice starts in this scene (the video checks keep the lips closed until then)
+        p = next(q for q in parts if q["part"] == int(name.split("_part")[1]))
+        kinds[-1]["voice_start"] = round(t + voice_start(*p["song_time"]) - p["song_time"][0], 3)
     t += n / FPS
 json.dump(kinds, open(os.path.join(work, "scenes.json"), "w"), indent=1)
 lst = os.path.join(work, "scenes.txt")

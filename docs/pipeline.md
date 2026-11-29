@@ -192,8 +192,9 @@ Reads only the song folder's finished files (`vocal/`, `mix/`, `build/song.json`
    between the exact frames they join, the singer silent and natural, the band playing -> `clips/intro.mp4` ...
 3. **Assembly** (`pipeline/video/assemble_lipsync.py`): everything on the song timeline at 1920x1080/30 fps,
    generated clips brought to the lip sync's sharpness and colors, the mix underneath.
-4. **Checks** (`pipeline/video/check_video.py`, run by the assembly): no talking while the band plays alone, no
-   color jump at any cut. The assembly exits with FAIL otherwise.
+4. **Checks** (`pipeline/video/check_video.py`, run by the assembly): no talking while the band plays alone, lips
+   closed until 0.2 s before the voice where the band leads into singing, no color jump and no picture jump at
+   any cut. The assembly exits with FAIL otherwise.
 5. **Lyrics** (`pipeline/lyrics/make_subtitles.py`): separate SRT and ASS files, so each platform gets its own
    lyric style; nothing is burnt into the video here.
 
@@ -204,7 +205,8 @@ Reads only the song folder's finished files (`vocal/`, `mix/`, `build/song.json`
 | Patch a spot | `patches` + `pipeline/video/patch_clip.py` | One bad moment in a singing block (a head shake): re-rendered from the clip's own frame just before it, joined back where both look most alike. 100 credits/s instead of the whole block |
 | Still props | `still_props` (boxes) | Rigid props (the microphone) wobble and shimmer in generated video: pasted still from the singing frame with a soft edge |
 | Closed lips | `closed_lips` + `pipeline/video/mouth_from_edit.py` | A band-only clip aimed at an open-mouth frame looks like talking: it ends on that frame with closed lips instead (only the mouth taken from an image edit, about 200 credits) |
-| Blend into singing | `blend_into_singing_s` | With closed lips: the last 0.1 s blends into the real singing frame, like a breath before the first word |
+| Closed lips in the lead-in | `closed_lips_lead_in` + `pipeline/video/close_mouth_lead_in.py` | A singing clip that starts with an open mouth before the voice: the same closed lips in its first frames (moved with the head), handed back to its own mouth over the 3 frames before the voice, so the band-only clip before it ends on exactly its first frame. Free |
+| Blend into singing | `blend_into_singing_s` | A generated clip lands only near its target frame: its last 0.1 s blends into the singing clip's first frame itself, fully by its last two frames |
 | Closed-lips singer picture | `singer_closed_lips.png` | Optional start picture for new singing blocks, so they start and end with closed lips |
 | Color match | always on | Generated clips are graded their own way; a per-channel LUT gives them the singing clips' colors |
 

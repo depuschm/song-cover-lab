@@ -176,11 +176,21 @@
     }
   ],
   "blend_into_singing_s": 0.1,
+  "blend_into_singing_why": "a generated clip lands only near its target frame: its last 0.1 s blends into the singing clip's first frame itself (fully by its last two frames), so the cut shows no change",
   "closed_lips": {
-    "why": "a band-only clip that must end on the singing clip's first frame (mouth open, the singer image shows him mid-song) drifts toward the open mouth and looks like talking; it ends instead on a closed-lips version of that frame and blends into the open mouth in its last 0.1 s",
+    "why": "a band-only clip that must end on the singing clip's first frame (mouth open, the singer image shows him mid-song) drifts toward the open mouth and looks like talking; so the intro ends on a closed-lips version of that frame, and the singing clip's silent lead-in gets the same closed lips (closed_lips_lead_in), so both meet on one frame",
     "frame": "inputs/part1_first_mouth_closed.png = inputs/part1_first.png with only the mouth taken from the Nano Banana edit inputs/part1_first_closed_lips.png (pipeline/video/mouth_from_edit.py)",
     "singer_picture": "singer_closed_lips.png: the original singer picture with closed lips, an option for rendering parts 2 and 3 (their clips would then start and end with closed lips)"
   },
+  "closed_lips_lead_in": [
+    {
+      "part": 1,
+      "frame": "inputs/part1_first_mouth_closed.png",
+      "why": "the lip-sync clip opens with the mouth already open 0.43 s before 'There' (the singer picture is mid-song): the intro's closed lips snapped open at the cut. Lips kept closed in the clip's first frames, moved with the head, and handed back to the clip's own mouth over 3 frames before the voice (9.93 s)",
+      "how": "pipeline/video/close_mouth_lead_in.py; hold and fade frames from the voice start unless given (hold_frames, fade_frames): here 7 and 3 at 25 fps",
+      "credits": 0
+    }
+  ],
   "patches": [
     {
       "part": 1,

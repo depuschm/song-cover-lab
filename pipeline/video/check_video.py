@@ -1,4 +1,5 @@
-"""Check an assembled song video: no mouth movement while the band plays alone, no color jump at any cut.
+"""Check an assembled song video: no talking while the band plays alone, lips closed until the voice starts,
+no color jump and no picture jump at any cut.
 
 Usage: python check_video.py <video.mp4> <scenes.json> [--plot]
 Reads  the video and the scene list assemble_lipsync.py writes (work/scenes.json: name, kind, start, end;
@@ -16,6 +17,15 @@ Prints every failure in capitals, then a summary line; exit code = number of fai
 2. No color jump at a cut. At every join the last frame before and the first frame after are compared in
    CIELAB: COLOR JUMP when the mean color differs by more than 2.5 (Delta E, about the smallest
    difference people notice side by side) or the brightness by more than 2.0.
+3. Lips closed until the voice. Where the band plays alone into a singing scene, the lips (as in 1) must
+   stay together (under 0.035, smoothed over 0.1 s) from the last 0.5 s of the band-only scene until 0.2 s
+   before the voice starts (scenes.json "voice_start"; a singer parts his lips just before the first
+   word). MOUTH OPEN EARLY otherwise: the lip-sync clip of part 1 opened with the mouth already open,
+   0.43 s before "There", and the join from the closed-lips intro looked like a snap.
+4. No picture jump at a cut: the last frame before a cut is the first frame after it, near enough. The two
+   frames are compared in 16 x 9 blocks (grey, 480 x 270, mean absolute difference); PICTURE JUMP when the
+   most changed block differs by more than 3 times the most changed block between neighbouring frames
+   next to the cut, and by more than 6 grey levels.
 """
 import json
 import os
@@ -29,7 +39,8 @@ from scipy.signal import find_peaks
 video, scenes_p = sys.argv[1], sys.argv[2]
 scenes = json.load(open(scenes_p))
 FACE_MODEL = os.environ.get("FACE_MODEL", "/home/claude/models/face_landmarker.task")
-MOUTH_LIMIT, PROM, WINDOW_S, LEAD_S = 0.035, 0.015, 2.5, 0.5
+MOUTH_LIMIT, PROM, WINDOW_S, LEAD_S, EARLY_S = 0.035, 0.015, 2.5, 0.5, 0.2
+JUMP_RATIO, JUMP_MIN = 3.0, 6.0
 DE_LIMIT, L_LIMIT = 2.5, 2.0
 
 cap = cv2.VideoCapture(video)
@@ -63,18 +74,43 @@ for a, b in zip(scenes, scenes[1:]):
     else:
         print(f"  cut {tag}: Delta E {de:.1f}, brightness {dl:.1f}")
 
-# ---------------------------------------------------------------- 1. mouth in band-only scenes
+
+# ---------------------------------------------------------------- 4. picture at every cut
+def grey(n):
+    cap.set(cv2.CAP_PROP_POS_FRAMES, n)
+    ok, f = cap.read()
+    return cv2.cvtColor(cv2.resize(f, (480, 270), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2GRAY).astype(np.float32) if ok else None
+
+
+def block_change(a, b):
+    """The mean absolute difference of the most changed of 16 x 9 blocks (30 x 30 pixels each)."""
+    return float(np.abs(a - b).reshape(9, 30, 16, 30).mean((1, 3)).max())
+
+
+for a, b in zip(scenes, scenes[1:]):
+    n = int(round(b["start"] * fps))
+    g = [grey(k) for k in range(n - 4, n + 4)]
+    if any(x is None for x in g):
+        continue
+    steps = [block_change(g[k], g[k + 1]) for k in range(7)]
+    cut, near = steps[3], max(steps[:3] + steps[4:])
+    tag = f"{int(b['start'] // 60)}:{b['start'] % 60:05.2f} {a['name']} -> {b['name']}"
+    if cut > JUMP_RATIO * near and cut > JUMP_MIN:
+        fails.append(f"PICTURE JUMP {tag}: the most changed part of the picture changes by {cut:.1f} at the cut, "
+                     f"at most {near:.1f} between neighbouring frames")
+    else:
+        print(f"  cut {tag}: picture change {cut:.1f} (neighbouring frames up to {near:.1f})")
+
 import mediapipe as mp  # noqa: E402
 from mediapipe.tasks.python import vision  # noqa: E402
 
 lm = vision.FaceLandmarker.create_from_options(vision.FaceLandmarkerOptions(
     base_options=mp.tasks.BaseOptions(model_asset_path=FACE_MODEL), running_mode=vision.RunningMode.IMAGE,
     num_faces=1))
-for i, sc in enumerate(scenes):
-    if sc["kind"] != "instrumental":
-        continue
-    sings_next = i + 1 < len(scenes) and scenes[i + 1]["kind"] == "singing"
-    n0, n1 = int(round(sc["start"] * fps)), int(round(sc["end"] * fps))
+
+
+def lips(n0, n1):
+    """The lips' opening on frames n0..n1-1, smoothed over 0.1 s; and the share of frames a face was found in."""
     cap.set(cv2.CAP_PROP_POS_FRAMES, n0)
     opening = []
     for n in range(n0, n1):
@@ -89,9 +125,34 @@ for i, sc in enumerate(scenes):
         face_h = abs(p[152].y - p[10].y)
         opening.append(abs(p[14].y - p[13].y) / face_h if face_h else np.nan)
     o = np.array(opening)
-    seen = np.isfinite(o).mean() if len(o) else 0
+    if not len(o) or np.isnan(o).all():
+        return o, 0.0
+    seen = float(np.isfinite(o).mean())
     o = np.where(np.isnan(o), np.nanmedian(o), o)
-    o = np.convolve(o, np.ones(3) / 3, mode="same")            # 0.1 s smoothing against landmark jitter
+    return np.convolve(o, np.ones(3) / 3, mode="same"), seen    # 0.1 s smoothing against landmark jitter
+
+
+# ---------------------------------------------------------------- 3. lips closed until the voice
+for i, sc in enumerate(scenes):
+    if sc["kind"] != "singing" or i == 0 or scenes[i - 1]["kind"] != "instrumental" or "voice_start" not in sc:
+        continue
+    t0, t1 = sc["start"] - LEAD_S, sc["voice_start"] - EARLY_S
+    o, _ = lips(int(round(t0 * fps)), int(round(t1 * fps)))
+    t = t0 + np.arange(len(o)) / fps
+    early = t[o > MOUTH_LIMIT]
+    if len(early):
+        fails.append(f"MOUTH OPEN EARLY {int(early[0] // 60)}:{early[0] % 60:05.2f} into {sc['name']}: the lips are apart "
+                     f"{sc['voice_start'] - early[0]:.2f} s before the voice starts (allowed {EARLY_S} s)")
+    else:
+        print(f"  {sc['name']}: lips closed from {LEAD_S} s before the cut until {EARLY_S} s before the voice "
+              f"(at most {o.max() if len(o) else 0:.3f})")
+
+# ---------------------------------------------------------------- 1. mouth in band-only scenes
+for i, sc in enumerate(scenes):
+    if sc["kind"] != "instrumental":
+        continue
+    sings_next = i + 1 < len(scenes) and scenes[i + 1]["kind"] == "singing"
+    o, seen = lips(int(round(sc["start"] * fps)), int(round(sc["end"] * fps)))
     allowed_from = (sc["end"] - LEAD_S) if sings_next else sc["end"]
     t = sc["start"] + np.arange(len(o)) / fps
     judged = o[t < allowed_from]
@@ -113,6 +174,6 @@ for i, sc in enumerate(scenes):
 
 for f in fails:
     print("  " + f)
-print(f"{video}: {len(scenes) - 1} cuts and {sum(s['kind'] == 'instrumental' for s in scenes)} band-only scenes "
-      f"checked, {len(fails)} failing")
+print(f"{video}: {len(scenes) - 1} cuts, {sum(s['kind'] == 'instrumental' for s in scenes)} band-only scenes and "
+      f"{sum('voice_start' in s for s in scenes)} voice starts checked, {len(fails)} failing")
 sys.exit(min(len(fails), 100))
