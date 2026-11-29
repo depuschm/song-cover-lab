@@ -81,8 +81,7 @@ v7/vocal_track.wav: 89 hissing consonants checked (strong median -9 dB, limit -2
   note 3:45.00 'give' (IH1): vowel 'ɪ' heard as EY (88% vs 2%; same syllable elsewhere 4%) by the model only; its resonances say IH
 v7/vocal_track.wav: 816 sounds checked, 0 flagged by two measures, 11 notes
 == whole track: every word heard as that word (transcriber + recognizer)
-  WORD 2:52.08 'for' heard as 'nothing'; the recognizer also misses 'ɹ' (0.03)
-v7/vocal_track.wav: 263 lyric words checked, 1 failing by two measures, 6 transcriber-only differences
+v7/vocal_track.wav: 263 lyric words checked, 0 failing by two measures, 2 transcriber-only differences
 == whole track: held notes held
 v7/vocal_track.wav: 78 held notes checked (median 95% sung), 0 clipped
 == whole track: words after held notes

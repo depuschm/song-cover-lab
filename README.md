@@ -11,8 +11,8 @@ experiments that led there.
   `ueberzieher/build/ueberzieher_v1_*.mp3`, `ueberzieher/build_de/ueberzieher_de_v1_*.mp3`
 
 **The rules behind every step** (finding the melody, singer, band, timing, every check and its
-limits, dead ends) live in the rules document:
-https://claude.ai/artifact/PXzBpXbcVLhgRArPp6qwL5 (its Export menu gives a Markdown or Word copy).
+limits, dead ends): `docs/rules.md`, a copy of the live rules document
+(https://claude.ai/artifact/PXzBpXbcVLhgRArPp6qwL5); when a rule changes, both are updated.
 More background: `docs/ueberzieher-pipeline.md`, `docs/singing-video-docs.md`.
 
 ## Use it
@@ -36,7 +36,7 @@ happens in the repository.
 | `acestep_work/` | Band generation (`run_band.py`), guide synth, vocal/backing split, the mix (`mix_song.py`) |
 | `soulx_work/` | The crooner voice prompt (generated, ElevenLabs via GlobalGPT) and how it was made |
 | `patches/` | Two one-place fixes so ACE-Step and SoulX-Singer run on CPU |
-| `docs/` | Pipeline notes |
+| `docs/` | The rules (`rules.md`) and pipeline notes |
 
 ### Daisy Bell (`daisy_full/`)
 

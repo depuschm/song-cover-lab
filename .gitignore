@@ -5,6 +5,7 @@ __pycache__/
 daisy_full/build/v7/*_ps.wav
 daisy_full/build/v7/vocal_parts.wav
 daisy_full/build/v7/raw_track.wav
+daisy_full/build/v7/done
 daisy_full/build/v7/[a-z][0-9][a-z].wav
 daisy_full/build/v7/c[ab][0-9].wav
 daisy_full/build/v7/v[0-9][ab].wav
