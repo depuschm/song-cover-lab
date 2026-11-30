@@ -45,6 +45,7 @@ Transpose so the melody's median note sits near the voice prompt's median, and k
 - **Tempo:** one tempo for the whole song keeps the band and voice locked. Daisy Bell 144 bpm (3/4), Der Überzieher 108 bpm.
 - **Intros:** use the score's own intro, chords only. A 4- or 8-bar intro that ends right before the entry works; 2 bars felt like an unexpected entry.
 - **Strophic songs:** intro, then verse and chorus three times, a 4-bar interlude between (the intro's last bars) and the same bars as the ending. Daisy Bell runs 212 bars, 4:25.
+- **Short syllables at a fast tempo:** SoulX drops short consonants when a syllable gets an eighth note at 118 bpm (0.25 s). Measured on Windows Down, an original dance-pop test (30 Nov 2026, female voice, not in git). The first takes failed 44 sounds and 6 words: word-final n, m and ng, an h after a consonant ("up high"), a final v running into the next word ("alive" heard as "a little"), and the r of "Road". The bridge, in quarter notes, passed in every take. Five rounds brought it to about 25, but never to PASS. Put consonant-heavy syllables on notes of at least about 0.4 s, or choose a slower tempo, and check the score's shortest syllables before rendering.
 
 ## The singer (SoulX-Singer)
 
@@ -57,6 +58,8 @@ Sing in score mode with the exact pitches, about 20 s per render, and treat ever
 - **Takes:** render each chorus separately rather than pasting one three times, so a flaw can't repeat. Re-render any part that fails a check and keep the cleanest take.
 - **Known weak spots:** the lowest note (A2) at the end of "Dai-sy", and the long tied "-riage" that breaks in almost every take. Repair such a break by stretching the vowel sung just before it, only on notes of 0.6 s or more whose syllable ends in a vowel or voiced sound.
 - **Never splice the first note** to fix an early entry; that splice left a 0.2 s break.
+- **What helped with dropped sounds at a fast tempo** (Windows Down): doubling the dropped sound in the singer part ("live" L-AY1-V-V, "-ing" IH0-NG-NG) brought "alive" and "Racing" through. Giving "-ing" and "home" a quarter note in the score fixed most of them. New seeds alone did not: the same spots failed in every take.
+- **A voice sample from a full-song model:** Mureka V9 asked for "a cappella" still added a band, and its unaccompanied opening was scat ("doo-doo"). The prompt came from the Demucs-separated first sung phrase (7.3 s). Its word times came from a transcription of the whole file, because a transcription of the short cut lost the last line.
 
 ## The band (ACE-Step)
 
@@ -176,6 +179,10 @@ Tried, measured or heard, and worse than the current method. Do not repeat them.
 | Simple LPC formant picking on the singing voice | Implausible values (an "oo" at 2000 Hz); use Praat's Burg tracker |
 | A closure-or-burst test for final stops | Looked in the wrong place when the model placed the missing sound early, and read the end of an "f" as a burst |
 | A band-only clip from another video model (MAGI-2) joined to the lip sync in the same framing, blended over 0.1 s | Each model draws the face its own way; the blend morphs one face into the other ("looks pretty bad"), a hard cut jumps. Render the whole song in one lip sync, or cut to a different shot |
+| Doubling the t of "to-" after "home" (Windows Down) | Heard as "until the night" |
+| Doubling the m of "home" before "to-night" | Heard as "homes in the night" |
+| A 60 ms gap or a 16th rest before "high" after "up" | The h stayed missing in all of about 12 chorus takes |
+| New seeds alone for sounds dropped at a fast tempo | The same spots failed in every take; change the singer part or the rhythm |
 
 ## Scripts
 
