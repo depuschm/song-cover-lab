@@ -11,7 +11,7 @@
       "song_build": "shared at the song level: build_song.py -> build/ (song.json, singer parts, band guide)"
     },
     "voice": {
-      "model": "an a cappella generated with ElevenLabs through GlobalGPT",
+      "model": "an a cappella generated with ElevenLabs Music v2 through GlobalGPT (task 1276379563718804480, 28 Nov 2026), its first 11.7 s",
       "file": "pipeline/singer/voice/prompt.wav (shared by every variant that does not name its own)"
     },
     "singer": {

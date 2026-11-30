@@ -36,7 +36,7 @@ flowchart TD
 | Parsing the MusicXML | **music21** | 10.5.2 | https://github.com/cuthbertLab/music21 |
 | Words → phonemes (ARPAbet) | **CMU Pronouncing Dictionary** (`cmudict` package) | 1.1.3 | https://github.com/prosegrinder/python-cmudict |
 | The singer | **SoulX-Singer**, score mode (`model.pt`) | commit `81aeb3a` | code https://github.com/Soul-AILab/SoulX-Singer, weights https://huggingface.co/Soul-AILab/SoulX-Singer |
-| The voice the singer imitates | An a cappella sung by **ElevenLabs** (generated once through GlobalGPT), 11.7 s | – | `pipeline/singer/voice/prompt.wav` |
+| The voice the singer imitates | An a cappella sung by **ElevenLabs Music v2** (GlobalGPT task 1276379563718804480, 28 Nov 2026, 208 credits), the first 11.7 s, cleaned | – | `pipeline/singer/voice/prompt.wav` |
 | Cleaning a recording / vocal stems | **Demucs** `htdemucs` | 4.1.0 | https://github.com/facebookresearch/demucs |
 | The band | **ACE-Step 1.5**, turbo (`acestep-v15-turbo` with its VAE and Qwen3-Embedding-0.6B text encoder) | commit `ca1e85f` | code https://github.com/ace-step/ACE-Step-1.5, weights https://huggingface.co/ACE-Step/Ace-Step1.5 |
 | Hearing the words (checks, voice-prompt timing) | **faster-whisper** `small.en` | 1.2.1 | https://github.com/SYSTRAN/faster-whisper, model https://huggingface.co/Systran/faster-whisper-small.en |
@@ -89,8 +89,9 @@ It writes to `build/`:
 
 ## 4. The voice (`pipeline/singer/voice/`)
 
-SoulX-Singer imitates a short sung example, the prompt. `prompt.wav` is a generated ElevenLabs a cappella
-(crooner, A2–A3), cleaned with Demucs (`sep_vocals.py`). `prompt.json` holds its words, phonemes and notes,
+SoulX-Singer imitates a short sung example, the prompt. `prompt.wav` is a generated ElevenLabs Music v2 a cappella
+(crooner, A2–A3; GlobalGPT task 1276379563718804480, 28 Nov 2026, https://static.futureshareai.com/open/audio/20261128/41683106-c943-4d10-b55e-91811aa5127f.mp3,
+its first 11.7 s), cleaned with Demucs (`sep_vocals.py`). `prompt.json` holds its words, phonemes and notes,
 made by `build_prompt_meta.py` (faster-whisper word times, pYIN pitch). Every song uses this voice unless
 another generated or consented voice is made the same way.
 
