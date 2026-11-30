@@ -201,20 +201,20 @@ Also seen, not ranked: EchoMimic, HunyuanVideo-Avatar, OmniAvatar, MultiTalk, da
 
 The order follows the [Artificial Analysis image-to-video arena](https://artificialanalysis.ai/video/leaderboard/image-to-video) (with audio), where MAGI-2 leads on 30 Nov 2026.
 
-| Rank | Model | Runs | Clip | Start and end frame | Cost | For this pipeline |
+| Rank | Model | Runs | Clip | First and last frame | Cost | For this pipeline |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | ★ MAGI-2 | GlobalGPT | 4–30 s, 1080p | Yes (end frame optional) | 2,400 credits per 10 s as billed (twice the list price) | Leads image-to-video with audio |
+| 1 | ★ MAGI-2 | GlobalGPT | 4–30 s, 1080p | Yes (last frame optional) | 2,400 credits per 10 s as billed (twice the list price) | Leads image-to-video with audio |
 | 2 | Kling 4.0 (Oct 2026) | GlobalGPT | 3–30 s, 720p or 1080p | Yes, plus key frames between (up to 10 pictures) | 1,800 credits listed | No audio input on GlobalGPT |
-| 3 | Seedance 2.5 (31 Jul 2026) | GlobalGPT | 4–30 s, audio-guided | Start only; returns its end frame to start the next clip | 1,300 credits listed | Can move to the music |
-| 4 | Wan 3.0 (24 Aug 2026) | GlobalGPT | 2–30 s, up to 1080p, reference audio | Start frame; no end frame listed | 1,000 credits listed | Led text-to-video in mid-November |
-| 5 | MiniMax H3 | GlobalGPT, or open weights on a GPU | 4–15 s, 768p or 2K | Start only | 1,300 credits listed | Leads the open-weight models for image-to-video |
+| 3 | Seedance 2.5 (31 Jul 2026) | GlobalGPT | 4–30 s, audio-guided | First only; returns its last frame to start the next clip | 1,300 credits listed | Can move to the music |
+| 4 | Wan 3.0 (24 Aug 2026) | GlobalGPT | 2–30 s, up to 1080p, reference audio | First frame; no last frame listed | 1,000 credits listed | Led text-to-video in mid-November |
+| 5 | MiniMax H3 | GlobalGPT, or open weights on a GPU | 4–15 s, 768p or 2K | First only | 1,300 credits listed | Leads the open-weight models for image-to-video |
 | 6 | Gemini Omni Flash 1.2 (5 Nov 2026) | GlobalGPT, Google | 3–15 s, up to 4K | Yes, for clips up to 10 s | 602 credits listed | Cheapest strong option |
 | 7 | LTX-2.5 (Lightricks, Jul 2026) | GPU; open, gated download | Video with sound | Not checked | Free | Newest open LTX |
 | 8 | LTX-2.3 | GPU; open | Video with sound | Not checked | Free | [Leads open text-to-video with audio](https://artificialanalysis.ai/video/leaderboard/text-to-video) |
 | 9 | HunyuanVideo 1.5 | GPU; open | – | Not checked | Free | ComfyUI-ready |
 | 10 | Wan 2.2 | GPU; open | – | Not checked | Free | Older open Wan |
 
-Also with start and end frame: Agnes Video 2.5 on GlobalGPT (4–12 s, 420 credits listed); Kling O1 and Wan 2.7 on GlobalGPT's website only, not through the API; and the open [Wan 2.1 FLF2V](https://huggingface.co/Wan-AI/Wan2.1-FLF2V-14B-720P) (720p, GPU). Prices are GlobalGPT's list of 30 Nov 2026.
+Also with first and last frame: Agnes Video 2.5 on GlobalGPT (4–12 s, 420 credits listed); Kling O1 and Wan 2.7 on GlobalGPT's website only, not through the API; and the open [Wan 2.1 FLF2V](https://huggingface.co/Wan-AI/Wan2.1-FLF2V-14B-720P) (720p, GPU). Prices are GlobalGPT's list of 30 Nov 2026.
 
 A band shot that ends on a chosen picture lets the cut back to the singer land on a matching frame, so the COLOR JUMP and PICTURE JUMP checks stay quiet. Bridging two shots of the singer's face this way risks the face drift of the morph dead end.
 
