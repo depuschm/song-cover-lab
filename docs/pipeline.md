@@ -257,6 +257,7 @@ format (`build/target_*.json`), so a different singer needs a small converter fr
 |---|---|---|
 | A MIDI or MusicXML file | A public-domain file, or a melody typed into MuseScore (your own songs); the song build reads it instead of homr's output | None: the rest of the pipeline is identical |
 | A recording | A public-domain disc (Internet Archive) or you singing or humming: Demucs separates the voice, pitch tracking turns it into notes | Less exact than a score: the notes need cleaning up before the song build |
+| A piano or Synthesia video | Best: the MIDI file the video was made from (Synthesia plays MIDI files). Otherwise the keys are read from the picture (video2midi, Video-To-Midi-Converter) or the sound (piano transcription); keep the melody hand, then bars and words in MuseScore. Details: [models.md](models.md#starting-from-a-piano-or-synthesia-video) | Never from YouTube; the video is usually its maker's own piano arrangement, so take only the public-domain melody |
 | Lyrics and a style only | Your own songs: a full-song model (Mureka song, ElevenLabs Music, Lyria 3) writes melody and band | The melody is the model's, not a printed one (new songs, not covers); without notes there is no `song.json`, so most checks can't run unless the result is transcribed back |
 | A mix of routes | A full-song model's band under a SoulX vocal, or a generated vocal through a voice converter | Each part is held to the checks that fit it |
 

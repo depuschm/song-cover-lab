@@ -55,7 +55,7 @@ The commercial desktop singers sound best, but they need a manual round trip. So
 | 7 | [Humaneness Singing Voice 0.1 Alpha](https://huggingface.co/laion/Humaneness-Singing-Voice-0.1-Alpha) (LAION, 18 Nov 2026) | GPU (4.1B) | EN, **DE**, NL, FR, ES | Score input experimental; often sings a different tune | Free, CC BY 4.0 | The only open singer with German; too loose for covers today |
 | 8 | [VOCALOID 6](https://en.wikipedia.org/wiki/Vocaloid_6) (VOCALOID 7 out 11 Nov 2026) | Desktop app | JA, EN, ZH | Yes | Paid | Mature; character voices rather than a natural crooner |
 | 9 | [DiffSinger](https://github.com/MoonInTheRiver/DiffSinger) in [OpenUtau](https://www.github.com/fishaudio/OpenUtau) | Desktop app (Win, macOS, Linux; also a mobile app) | Many, through community voicebanks | Yes | Free; each voicebank has its own licence | Quality depends on the voicebank; your own voice can be trained |
-| 10 | [Cantai](https://www.scoringnotes.com/news/cantai-now-sings-straight-from-dorico/) | Plugin in Dorico, Sibelius, MuseScore | EN, ES; [German in the works](https://forums.steinberg.net/t/cantai-expectations/965733/399) | Yes, straight from the notation | $149–$299 | Classical voices; early reviews mixed |
+| 10 | [Cantai](https://www.scoringnotes.com/news/cantai-now-sings-straight-from-dorico/) | Plugin in MuseScore Studio, Dorico, Sibelius | EN, ES; [German in the works](https://forums.steinberg.net/t/cantai-expectations/965733/399) | Yes, straight from the notation | $9.99 a month or $149 lifetime | Classical voices; early reviews mixed |
 
 Also seen on GitHub and Hugging Face, not ranked: [TCSinger 2](https://github.com/AaronZ345/TCSinger2) and StyleSinger (research code, no ready voices), [mame-singer](https://huggingface.co/kizuna-intelligence/mame-singer-oss) (weights non-commercial), TriStream-SVS-300M (an architecture release), and an [OmniVoice singing fine-tune](https://huggingface.co/ModelsLab/omnivoice-singing) (a speech model with a `[singing]` tag; it takes no notes). Full-song models (Suno, Mureka, ElevenLabs Music, Lyria) write their own melody, so they can't sing a printed one.
 
@@ -91,7 +91,7 @@ Only a model that takes the chords (a guide, MIDI or a chord plan) can be checke
 | Rank | Model | Runs | Follows the chords | Quality signal | Cost, licence | For this pipeline |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | ★ [ACE-Step 1.5](https://github.com/ACE-Music/ACE-Step-1.5), turbo | Workspace (CPU, about 13 min) | Yes, plays over the chords-only guide | 15k GitHub stars, very active | Free | Today's band; passes `check_band_vs_guide.py` |
-| 2 | MIDI band through virtual instruments ([FluidSynth](https://www.fluidsynth.org) or sfizz with a soundfont) | Workspace | Exactly, note for note | Only as good as the samples | Free | Exact chords every time, but sounds less alive. Easiest free experiment |
+| 2 | MIDI band through virtual instruments ([FluidSynth](https://www.fluidsynth.org) or sfizz with a soundfont, or MuseScore with Muse Sounds) | Workspace | Exactly, note for note | Only as good as the samples | Free | Exact chords every time, but sounds less alive. Easiest free experiment |
 | 3 | [YuE2-3B](https://github.com/multimodal-art-projection/YuE) (Sep 2026) | GPU, 24 GB | Yes, from a melody-and-chord ABC plan you can supply | On par with Suno v5/v6 on WildSongBench | Free, [CC BY-NC 4.0](https://huggingface.co/m-a-p/YuE2-3B) (non-commercial) | Plays our chord plan and can also sing: a whole cover in one model |
 | 4 | [MuLaCover](https://github.com/HeartMuLa/MuLaCover) (HeartMuLa) | GPU (Linux, NVIDIA), or online at heartmula.com | Yes, from melody and chord MIDI | No blind-test rating yet | Free, CC BY-NC 4.0 | Cover from our MIDI, restyled by a text prompt |
 | 5 | Suno v6 | Cloud | No, style prompt only | [Instrumental #1, 1148](https://artificialanalysis.ai/music/leaderboard/instrumental) (Nov) | Subscription | Best sound; the harmony is Suno's own |
@@ -115,12 +115,36 @@ Our sources are old engraved editions (Daisy Bell is from 1892), so a reader tha
 | 2 | [copisteria](https://github.com/kobimusic/copisteria) (KobiMusic) | Workspace (small: 4–30M parameters) | Scans to MusicXML; built for real 1800s and 1900s editions | Apache-2.0 | A second reader for old prints; compare with homr's MusicXML |
 | 3 | [rokot-omr-2b](https://huggingface.co/rokotmidi/rokot-omr-2b) v2 (Jul 2026) | GPU advised (a 2B vision model) | Lead sheets with chords and multi-verse lyrics, piano scores | CC BY-NC 4.0 | #1 on the IMSLP piano-score leaderboard; per its card, under half the error of GPT-5 and Gemini 2.5 Pro. Reads the lyrics too |
 | 4 | [Audiveris](https://github.com/Audiveris/audiveris) | Desktop or workspace (Java) | Clean engravings to MusicXML | AGPL-3.0 | The mature classic (3k stars) |
-| 5 | MuseScore, by hand | Desktop app | Anything | Free | Exact but slow; the fallback |
+| 5 | [MuseScore Studio](https://musescore.org) 4.7, by hand or with its new "Convert file to score" | Desktop app (Win, macOS, Linux) | Anything by hand; PDF, image or audio through a MuseScore.com upload (4.7.6 and later) | Free, GPL | Exact by hand. The converter uploads the file to a free MuseScore.com account; untested here |
 | 6 | [SheetSage2](https://huggingface.co/m-a-p/SheetSage2) (from the YuE2 team) | GPU, or workspace through [audio.cpp](https://huggingface.co/audio-cpp/SheetSage2-GGUF) | A recording to melody and chords | Open | For starting from a recording instead of a score |
 | 7 | [ROSVOT](https://github.com/RickyL-2000/ROSVOT) | Workspace (also in audio.cpp) | A sung recording to notes | MIT | For starting from your own singing |
 | 8 | [Clarity-OMR](https://huggingface.co/clquwu/Clarity-OMR) | Open weights | Stave by stave | CC BY-SA 4.0 | Weak on irregular layouts, by its own benchmark |
 | 9 | [oemer](https://github.com/meteo-team/oemer) | Workspace | Scans to MusicXML | Open | Older; little activity |
 | 10 | General vision models (GPT-5, Gemini 2.5 Pro) | Cloud | Page pictures to notation | Paid | More than twice rokot's error on piano scores |
+
+### Starting from a piano or Synthesia video
+
+A Synthesia video is drawn from a MIDI file: each key lights up exactly while its note plays. So, in order of preference:
+
+1. **Use the MIDI behind it.** Synthesia plays MIDI files, so if you made the video, the MIDI already exists.
+2. **Read the keys from the picture:** [video2midi](https://github.com/svsdval/video2midi) (open source, GPL-3.0, still maintained), or [Video-To-Midi-Converter v2](https://github.com/venividiviciuss/Video-To-Midi-Converter), which filters by colour, so you can keep only the hand that plays the melody. [NoteTranscriber](https://github.com/CSGai/NoteTranscriber) records the keyboard live while the video plays on screen. All three need a screen; in this workspace a small script that reads one row of pixels above the keys would do the same (not written yet).
+3. **A real piano filmed from above:** [V2N](https://github.com/yonghyunk1m/V2N) (ISMIR 2026) transcribes from the video alone.
+4. **From the sound instead:** ByteDance Piano Transcription ([pianotrans](https://github.com/azuwis/pianotrans)) or [dettato](https://github.com/kobimusic/dettato) (Apache-2.0, any instruments).
+
+Then keep the melody (the melody hand's colour, or the top line), set bars and tempo, type the words in MuseScore and export MusicXML: from there it is the "MIDI or MusicXML file" starting point. The left hand gives the chords for the band guide.
+
+Limits: never download from YouTube, where most such videos are; only public-domain, own or licensed songs; and a video's piano arrangement is usually its maker's own work even when the tune is old, so take the public-domain melody, not the arrangement.
+
+## MuseScore: where it fits
+
+[MuseScore Studio](https://musescore.org) (free, open source; 4.7.7 of 12 Nov 2026, the last 4.x) is not a model, but it touches four steps:
+
+| Step | What MuseScore does | Status here |
+| --- | --- | --- |
+| Score reading | The editor every starting point passes through: fix misreadings, set bars and tempo, type the words, export MusicXML. Since 4.7.6 (26 Oct 2026) it also converts a PDF, image or audio file into a score through a free MuseScore.com account; audio is a beta for solo arrangements | By hand today; the converter is untested here and uploads the file |
+| Singer | Cantai sings straight from the notation inside MuseScore ($9.99 a month or $149 lifetime) | Manual round trip; classical voices |
+| Band | Muse Sounds, its realistic instrument library (on Linux through Muse Sounds Manager, x86_64 only), could play a MIDI band far better than a plain soundfont | Not installed; rendering from the command line untested |
+| Checking | Plays the score back, so a misread note is heard before anything is sung; its command line (`mscore -o`) converts between MIDI, MusicXML, PDF and audio | Not installed |
 
 ## Checks and helpers
 
