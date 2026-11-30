@@ -85,7 +85,7 @@ run the same pipeline; add a line to the experiment log on the song's page. A de
 
 ## History
 
-Earlier work is kept in git: the tag **`archive-2026-11-29`** holds Der Überzieher (Otto Reutter; English and
+The delivered Daisy Bell v13 is the tag and release **`daisy-bell-v13`**. Earlier work is kept in git: the tag **`archive-2026-11-29`** holds Der Überzieher (Otto Reutter; English and
 German versions, with its builder) and every script dropped since (`git checkout archive-2026-11-29` to look
 at it). The release of the same name describes the earlier mixes (Daisy Bell v1–v10, experiment recordings),
 which belong there as a zip, not in the git history.

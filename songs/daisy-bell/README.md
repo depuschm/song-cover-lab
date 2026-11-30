@@ -60,7 +60,8 @@ In each variant, `variants/<name>/`:
 
 ## Variants and experiments
 
-A variant is one generation of the song. A delivered variant is frozen: it is never edited again (the scripts
+A variant is one generation of the song. A delivered variant is frozen (v13: the tag and release
+`daisy-bell-v13`): it is never edited again (the scripts
 refuse to write into it unless it is rebuilt on purpose, `REBUILD_FROZEN=1`), and every new idea gets a new
 folder. A new variant copies the recipe of the one it is based on, names what it changes, and runs the same
 pipeline and the same gates; the steps it does not change it reuses by a relative link to the other variant's

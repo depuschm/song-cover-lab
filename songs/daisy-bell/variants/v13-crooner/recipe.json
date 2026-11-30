@@ -1,7 +1,7 @@
 {
   "variant": "v13-crooner",
   "status": "delivered 30 Nov 2026, frozen: never edited again; a new idea gets a new variant folder",
-  "frozen_at": "commit eacd813 (tag daisy-bell-v13 in the workspace; GitHub refused the tag through this connection)",
+  "frozen_at": "tag daisy-bell-v13 on GitHub, commit f2d11c6 (v13 in its variant folder; the files are the same as in eacd813, where v13 was delivered)",
   "based_on": null,
   "changed": "the first variant: everything below",
   "steps": {
@@ -30,7 +30,10 @@
     "mix": {
       "script": "pipeline/mix.sh <variant_dir> v13",
       "levels": "vocal -17 dB, band -22 dB; clean and vintage",
-      "files": ["mix/daisy_bell_v13_clean.mp3", "mix/daisy_bell_v13_vintage.mp3"]
+      "files": [
+        "mix/daisy_bell_v13_clean.mp3",
+        "mix/daisy_bell_v13_vintage.mp3"
+      ]
     },
     "video": {
       "pipeline": "lipsync-crooner",
