@@ -135,6 +135,17 @@ Then keep the melody (the melody hand's colour, or the top line), set bars and t
 
 Limits: never download from YouTube, where most such videos are; only public-domain, own or licensed songs; and a video's piano arrangement is usually its maker's own work even when the tune is old, so take the public-domain melody, not the arrangement.
 
+### Starting from a MuseScore score
+
+A score someone already typed in skips score reading altogether, and it usually carries the words.
+
+- **Your own**, written or fixed in MuseScore.
+- **From MuseScore.com:** a free account downloads scores marked Public Domain or Original; everything else needs a paid subscription. OpenScore's volunteer transcriptions of public-domain works are CC0.
+
+Export MusicXML in MuseScore (File, Export) into the song's `score/`; its `build_song.py` reads one file instead of OMR pages. With MuseScore installed, `mscore -o score/song.musicxml song.mscz` does the same from the command line (untested here).
+
+Limits: a transcription is someone's typing and can be wrong, so the lyrics check, a comparison with a printed edition where one exists, and a playback listen still come first. Use only scores marked Public Domain or CC0; a CC BY score needs credit, a CC BY-NC one can't be used commercially, and one marked copyrighted not at all.
+
 ## MuseScore: where it fits
 
 [MuseScore Studio](https://musescore.org) (free, open source; 4.7.7 of 12 Nov 2026, the last 4.x) is not a model, but it touches four steps:
