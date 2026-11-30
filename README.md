@@ -5,9 +5,9 @@ sheet music, a generated singer sings them note for note, a generated band plays
 every note, word and rest is checked automatically before a version is delivered.
 
 **Current result:** Daisy Bell (Harry Dacre, 1892), the whole song, 4:25:
-[`songs/daisy-bell/mix/daisy_bell_v13_vintage.mp3`](songs/daisy-bell/mix/daisy_bell_v13_vintage.mp3)
+[`daisy_bell_v13_vintage.mp3`](songs/daisy-bell/variants/v13-crooner/mix/daisy_bell_v13_vintage.mp3)
 (and `_clean.mp3`); every check passes. The lip-synced video is rebuilt from
-[`songs/daisy-bell/video/lipsync-crooner/`](songs/daisy-bell/video/lipsync-crooner/sources.json) (every link, task and credit). More on the [song's page](songs/daisy-bell/README.md).
+[`variants/v13-crooner/video/lipsync-crooner/`](songs/daisy-bell/variants/v13-crooner/video/lipsync-crooner/sources.json) (every link, task and credit). More on the [song's page](songs/daisy-bell/README.md).
 
 ## How it works
 
@@ -50,10 +50,10 @@ songs/daisy-bell/         one song: everything that is specific to it
   build_song.py           lyrics, pronunciations, score fixes; writes build/
   score/                  the scanned edition (PDF) and its MusicXML
   build/                  song.json (every note), singer parts, band guide: made by build_song.py
-  takes/                  the takes the song uses, the singer part each was sung from, parts.txt
-  vocal/                  vocal_track.wav and report.txt (made by rebuild_vocal.sh)
-  band/                   the generated band block and the finished band (made by make_band.sh)
-  mix/                    the delivered MP3s
+  lyrics.txt, lyrics/     the words as displayed, the timed lyrics (SRT, karaoke ASS)
+  make_band.sh            this song's band (ACE-Step block → whole song → room), into a variant
+  variants/<name>/        one generation of the song: recipe.json (each step's model), takes/, vocal/,
+                          band/, mix/, video/; v13-crooner is the delivered one (frozen)
 docs/                     pipeline.md, rules.md, setup.md
 patches/                  two small fixes so ACE-Step and SoulX-Singer run on the CPU
 ```
@@ -63,20 +63,25 @@ patches/                  two small fixes so ACE-Step and SoulX-Singer run on th
 Run from the repository root, after [setup](docs/setup.md):
 
 ```bash
-pipeline/mix.sh songs/daisy-bell v13             # remix from the finished vocal and band (seconds)
-pipeline/rebuild_vocal.sh songs/daisy-bell       # rebuild the vocal, run every check (about 10 minutes)
-less songs/daisy-bell/vocal/report.txt           # ... the verdict is at the end; only PASS is delivered
+V=songs/daisy-bell/variants/<name>               # every command works on one variant
+pipeline/rebuild_vocal.sh $V                     # rebuild the vocal, run every check (about 10 minutes)
+less $V/vocal/report.txt                         # ... the verdict is at the end; only PASS is delivered
+pipeline/mix.sh $V <version>                     # vocal + band -> MP3s (seconds)
 ```
 
 **Make a new take** (a part or one line that fails a check):
 ```bash
-. pipeline/env.sh; S=songs/daisy-bell
-$HEAVY $PIPE/singer/seeded_soulx.sh $S/takes/cb3.json $S/renders/r23_cb3_5151 5151    # a new seed per take
-pipeline/check_line.sh $S $S/renders/r23_cb3_5151/generated.wav $S/takes/cb3.json 239.083 251.5 255.5 on,seat
+. pipeline/env.sh; V=songs/daisy-bell/variants/<name>
+$HEAVY $PIPE/singer/seeded_soulx.sh $V/takes/cb3.json $V/renders/r23_cb3_5151 5151    # a new seed per take
+pipeline/check_line.sh $V $V/renders/r23_cb3_5151/generated.wav $V/takes/cb3.json 239.083 251.5 255.5 on,seat
 ```
 Keep the best take for each line (join takes in a rest with `pipeline/singer/comp_takes.py`), copy it to
-`takes/cb3.wav` (and its singer part to `takes/cb3.json` if that changed), run `rebuild_vocal.sh`, and mix
-when the verdict is PASS. `renders/` is never committed; `takes/` is.
+the variant's `takes/cb3.wav` (and its singer part to `takes/cb3.json` if that changed), run `rebuild_vocal.sh`,
+and mix when the verdict is PASS. `renders/` is never committed; `takes/` is.
+
+**Try something new** (another model in one step): make a new variant folder next to `v13-crooner`, copy its
+`recipe.json`, set `based_on` and what changes, link the steps it keeps (`ln -s ../v13-crooner/band band`), and
+run the same pipeline; add a line to the experiment log on the song's page. A delivered variant is never edited.
 
 ## History
 

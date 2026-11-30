@@ -1,17 +1,17 @@
 #!/bin/bash
 # Every check on one line of a part take: judge a new take line by line before it goes into takes/.
-# Usage: pipeline/check_line.sh <song_dir> <part_take.wav> <singer_part.json> <song_offset_s> <from_s> <to_s> [syllables]
+# Usage: pipeline/check_line.sh <variant_dir> <part_take.wav> <singer_part.json> <song_offset_s> <from_s> <to_s> [syllables]
 #   part_take.wav   a whole part: a fresh render, or a re-rendered line put into its part with place_line.py
 #   from_s, to_s    the line's window in song time (seconds); syllables: comma-separated, e.g. "on,seat",
 #                   whose sounds and their strength (0-1) to list
 # The take first goes through the same timing steps as in the rebuild (phrase_shift2, fix_early_word), so
 # the checks judge what would end up in the song; pitch and stutters are measured on the take as sung.
-# Consonant limits come from the song's last rebuild report (<song_dir>/vocal/report.txt), so a single take
+# Consonant limits come from the variant's last rebuild report (<variant_dir>/vocal/report.txt), so a single take
 # is held to the whole song's levels.
 # Prints the problems inside the window (none = the line passes), then what the transcriber hears there.
 # Compare the old take of the same line too: a fix take must leave the rest of its line as it was.
 . "$(dirname "$0")/env.sh"
-S=$(cd "$1" && pwd) || exit 2
+variant_dirs "$1" || exit 2
 TAKE=$(realpath "$2"); TJ=$(realpath "$3"); OFF=$4; W0=$5; W1=$6; KEYS=$7
 [ -n "$W1" ] || { sed -n 2,6p "$0"; exit 2; }
 SONG=$S/build/song.json
@@ -35,7 +35,7 @@ for line in sys.stdin:
     if a - 0.6 <= t < b:
         print(line.rstrip())' $W0 $W1 $OFF $1
 }
-LIM=$(grep -o "limit -[0-9]* dB, weak median -[0-9]* dB, limit -[0-9]* dB" $S/vocal/report.txt 2>/dev/null \
+LIM=$(grep -o "limit -[0-9]* dB, weak median -[0-9]* dB, limit -[0-9]* dB" $V/vocal/report.txt 2>/dev/null \
       | awk '{gsub("dB,",""); print "--strong=" $2 " --weak=" $7}')
 echo "=== $2, song time $W0-$W1 s${LIM:+ (consonant limits from the last rebuild: $LIM)}"
 $HEAVY $PY $PIPE/timing/phrase_shift2.py $TAKE $TJ $W/ps.wav 2>/dev/null | q | grep -E "NOT FIXED|CUT" | win

@@ -1,71 +1,71 @@
-v1a: 4 phrases moved as a whole (+25, -100, -20, -74 ms); written /home/claude/song-cover-lab/songs/daisy-bell/vocal/work/v1a_ps.wav
+v1a: 4 phrases moved as a whole (+25, -100, -20, -74 ms); written /home/claude/song-cover-lab/songs/daisy-bell/variants/v13-crooner/vocal/work/v1a_ps.wav
 v1a:    early entry fixed: 'D-EY1' at 5.50 s starts 61 ms later (61 ms taken from its held vowel, match 0.99)
 v1a:    entries: 1 fixed, 0 not fixable, 0 word starts cut by a rest
-v1a:    early words after held notes: 0 fixed; written /home/claude/song-cover-lab/songs/daisy-bell/vocal/work/v1a.wav
-v1b: 3 phrases moved as a whole (-20, -17, -34 ms); written /home/claude/song-cover-lab/songs/daisy-bell/vocal/work/v1b_ps.wav
+v1a:    early words after held notes: 0 fixed; written /home/claude/song-cover-lab/songs/daisy-bell/variants/v13-crooner/vocal/work/v1a.wav
+v1b: 3 phrases moved as a whole (-20, -17, -34 ms); written /home/claude/song-cover-lab/songs/daisy-bell/variants/v13-crooner/vocal/work/v1b_ps.wav
 v1b:    early entry fixed: 'S-AH0-M' at 5.50 s starts 23 ms later (23 ms taken from its held vowel, match 1.00)
 v1b:    early entry fixed: 'Y-EH1-T' at 10.50 s starts 27 ms later (27 ms taken from its held vowel, match 0.97)
 v1b:    entries: 2 fixed, 0 not fixable, 0 word starts cut by a rest
-v1b:    early words after held notes: 0 fixed; written /home/claude/song-cover-lab/songs/daisy-bell/vocal/work/v1b.wav
-ca1: 4 phrases moved as a whole (-90, -31, -99, -23 ms); written /home/claude/song-cover-lab/songs/daisy-bell/vocal/work/ca1_ps.wav
+v1b:    early words after held notes: 0 fixed; written /home/claude/song-cover-lab/songs/daisy-bell/variants/v13-crooner/vocal/work/v1b.wav
+ca1: 4 phrases moved as a whole (-90, -31, -99, -23 ms); written /home/claude/song-cover-lab/songs/daisy-bell/variants/v13-crooner/vocal/work/ca1_ps.wav
 ca1:    early entry fixed: 'D-EY1' at 0.50 s starts 164 ms later (164 ms taken from its held vowel, match 0.99)
 ca1:    early entry fixed: 'AY1-M' at 10.50 s starts 176 ms later (176 ms taken from its held vowel, match 0.97)
 ca1:    early entry fixed: 'AO1-L' at 15.50 s starts 32 ms later (32 ms taken from its held vowel, match 0.98)
 ca1:    entries: 3 fixed, 0 not fixable, 0 word starts cut by a rest
-ca1:    early words after held notes: 0 fixed; written /home/claude/song-cover-lab/songs/daisy-bell/vocal/work/ca1.wav
-cb1: 4 phrases moved as a whole (-19, -25, -80, -74 ms); written /home/claude/song-cover-lab/songs/daisy-bell/vocal/work/cb1_ps.wav
+ca1:    early words after held notes: 0 fixed; written /home/claude/song-cover-lab/songs/daisy-bell/variants/v13-crooner/vocal/work/ca1.wav
+cb1: 4 phrases moved as a whole (-19, -25, -80, -74 ms); written /home/claude/song-cover-lab/songs/daisy-bell/variants/v13-crooner/vocal/work/cb1_ps.wav
 cb1:    early entry fixed: 'AA1-N' at 13.42 s starts 102 ms later (102 ms taken from its held vowel, match 0.95)
 cb1:    early entry fixed: 'AH1-V' at 15.50 s starts 59 ms later (59 ms taken from its held vowel, match 0.98)
 cb1:    entries: 2 fixed, 0 not fixable, 0 word starts cut by a rest
-cb1:    early words after held notes: 0 fixed; written /home/claude/song-cover-lab/songs/daisy-bell/vocal/work/cb1.wav
-v2a: 4 phrases moved as a whole (+25, -100, -11, -65 ms); written /home/claude/song-cover-lab/songs/daisy-bell/vocal/work/v2a_ps.wav
+cb1:    early words after held notes: 0 fixed; written /home/claude/song-cover-lab/songs/daisy-bell/variants/v13-crooner/vocal/work/cb1.wav
+v2a: 4 phrases moved as a whole (+25, -100, -11, -65 ms); written /home/claude/song-cover-lab/songs/daisy-bell/variants/v13-crooner/vocal/work/v2a_ps.wav
 v2a:    early entry fixed: 'D-EY1' at 5.50 s starts 61 ms later (61 ms taken from its held vowel, match 0.99)
 v2a:    early entry fixed: 'AY1' at 15.50 s starts 81 ms later (81 ms taken from its held vowel, match 0.89)
 v2a:    entries: 2 fixed, 0 not fixable, 0 word starts cut by a rest
-v2a:    early words after held notes: 0 fixed; written /home/claude/song-cover-lab/songs/daisy-bell/vocal/work/v2a.wav
-v2b: 3 phrases moved as a whole (-5, +3, -17 ms); written /home/claude/song-cover-lab/songs/daisy-bell/vocal/work/v2b_ps.wav
+v2a:    early words after held notes: 0 fixed; written /home/claude/song-cover-lab/songs/daisy-bell/variants/v13-crooner/vocal/work/v2a.wav
+v2b: 3 phrases moved as a whole (-5, +3, -17 ms); written /home/claude/song-cover-lab/songs/daisy-bell/variants/v13-crooner/vocal/work/v2b_ps.wav
 v2b:    entries: 0 fixed, 0 not fixable, 0 word starts cut by a rest
-v2b:    early words after held notes: 0 fixed; written /home/claude/song-cover-lab/songs/daisy-bell/vocal/work/v2b.wav
-ca2: 4 phrases moved as a whole (-100, -41, -64, -5 ms); written /home/claude/song-cover-lab/songs/daisy-bell/vocal/work/ca2_ps.wav
+v2b:    early words after held notes: 0 fixed; written /home/claude/song-cover-lab/songs/daisy-bell/variants/v13-crooner/vocal/work/v2b.wav
+ca2: 4 phrases moved as a whole (-100, -41, -64, -5 ms); written /home/claude/song-cover-lab/songs/daisy-bell/variants/v13-crooner/vocal/work/ca2_ps.wav
 ca2:    early entry fixed: 'D-EY1' at 0.50 s starts 191 ms later (191 ms taken from its held vowel, match 0.99)
 ca2:    early entry fixed: 'G-IH1-V' at 5.50 s starts 16 ms later (16 ms taken from its held vowel, match 0.95)
 ca2:    early entry fixed: 'AY1-M' at 10.50 s starts 184 ms later (184 ms taken from its held vowel, match 0.96)
 ca2:    entries: 3 fixed, 0 not fixable, 0 word starts cut by a rest
-ca2:    early words after held notes: 0 fixed; written /home/claude/song-cover-lab/songs/daisy-bell/vocal/work/ca2.wav
-cb2: 4 phrases moved as a whole (-21, -12, -57, -48 ms); written /home/claude/song-cover-lab/songs/daisy-bell/vocal/work/cb2_ps.wav
+ca2:    early words after held notes: 0 fixed; written /home/claude/song-cover-lab/songs/daisy-bell/variants/v13-crooner/vocal/work/ca2.wav
+cb2: 4 phrases moved as a whole (-21, -12, -57, -48 ms); written /home/claude/song-cover-lab/songs/daisy-bell/variants/v13-crooner/vocal/work/cb2_ps.wav
 cb2:    early entry fixed: 'AA1-N' at 13.42 s starts 170 ms later (170 ms taken from its held vowel, match 0.83)
 cb2:    early entry fixed: 'AH1-V' at 15.50 s starts 38 ms later (38 ms taken from its held vowel, match 0.98)
 cb2:    entries: 2 fixed, 0 not fixable, 0 word starts cut by a rest
-cb2:    early words after held notes: 0 fixed; written /home/claude/song-cover-lab/songs/daisy-bell/vocal/work/cb2.wav
-v3a: 4 phrases moved as a whole (+7, -100, -4, -36 ms); written /home/claude/song-cover-lab/songs/daisy-bell/vocal/work/v3a_ps.wav
+cb2:    early words after held notes: 0 fixed; written /home/claude/song-cover-lab/songs/daisy-bell/variants/v13-crooner/vocal/work/cb2.wav
+v3a: 4 phrases moved as a whole (+7, -100, -4, -36 ms); written /home/claude/song-cover-lab/songs/daisy-bell/variants/v13-crooner/vocal/work/v3a_ps.wav
 v3a:    early entry fixed: 'AY1' at 0.50 s starts 100 ms later (100 ms taken from its held vowel, match 0.97)
 v3a:    early entry fixed: 'D-EY1' at 5.50 s starts 74 ms later (74 ms taken from its held vowel, match 0.96)
 v3a:    entries: 2 fixed, 0 not fixable, 0 word starts cut by a rest
-v3a:    early words after held notes: 0 fixed; written /home/claude/song-cover-lab/songs/daisy-bell/vocal/work/v3a.wav
-v3b: 3 phrases moved as a whole (-3, -14, -20 ms); written /home/claude/song-cover-lab/songs/daisy-bell/vocal/work/v3b_ps.wav
+v3a:    early words after held notes: 0 fixed; written /home/claude/song-cover-lab/songs/daisy-bell/variants/v13-crooner/vocal/work/v3a.wav
+v3b: 3 phrases moved as a whole (-3, -14, -20 ms); written /home/claude/song-cover-lab/songs/daisy-bell/variants/v13-crooner/vocal/work/v3b_ps.wav
 v3b:    early entry fixed: 'AY1' at 10.50 s starts 70 ms later (70 ms taken from its held vowel, match 0.88)
 v3b:    entries: 1 fixed, 0 not fixable, 0 word starts cut by a rest
-v3b:    early words after held notes: 0 fixed; written /home/claude/song-cover-lab/songs/daisy-bell/vocal/work/v3b.wav
-ca3: 4 phrases moved as a whole (-68, -19, -12, -20 ms); written /home/claude/song-cover-lab/songs/daisy-bell/vocal/work/ca3_ps.wav
+v3b:    early words after held notes: 0 fixed; written /home/claude/song-cover-lab/songs/daisy-bell/variants/v13-crooner/vocal/work/v3b.wav
+ca3: 4 phrases moved as a whole (-68, -19, -12, -20 ms); written /home/claude/song-cover-lab/songs/daisy-bell/variants/v13-crooner/vocal/work/ca3_ps.wav
 ca3:    early entry fixed: 'D-EY1' at 0.50 s starts 207 ms later (207 ms taken from its held vowel, match 0.98)
 ca3:    early entry fixed: 'AY1-M' at 10.50 s starts 31 ms later (31 ms taken from its held vowel, match 0.99)
 ca3:    early entry fixed: 'AO1-L' at 15.50 s starts 24 ms later (24 ms taken from its held vowel, match 0.99)
 ca3:    entries: 3 fixed, 0 not fixable, 0 word starts cut by a rest
-ca3:    early words after held notes: 0 fixed; written /home/claude/song-cover-lab/songs/daisy-bell/vocal/work/ca3.wav
-cb3: 4 phrases moved as a whole (-48, -12, -30, -74 ms); written /home/claude/song-cover-lab/songs/daisy-bell/vocal/work/cb3_ps.wav
+ca3:    early words after held notes: 0 fixed; written /home/claude/song-cover-lab/songs/daisy-bell/variants/v13-crooner/vocal/work/ca3.wav
+cb3: 4 phrases moved as a whole (-48, -12, -30, -74 ms); written /home/claude/song-cover-lab/songs/daisy-bell/variants/v13-crooner/vocal/work/cb3_ps.wav
 cb3:    early entry fixed: 'IH1-T' at 0.50 s starts 82 ms later (82 ms taken from its held vowel, match 0.97)
 cb3:    early entry fixed: 'AA1-N' at 13.42 s starts 67 ms later (67 ms taken from its held vowel, match 0.99)
 cb3:    early entry fixed: 'AH1-V' at 15.50 s starts 59 ms later (59 ms taken from its held vowel, match 0.98)
 cb3:    entries: 3 fixed, 0 not fixable, 0 word starts cut by a rest
-cb3:    early words after held notes: 0 fixed; written /home/claude/song-cover-lab/songs/daisy-bell/vocal/work/cb3.wav
+cb3:    early words after held notes: 0 fixed; written /home/claude/song-cover-lab/songs/daisy-bell/variants/v13-crooner/vocal/work/cb3.wav
 == whole track: rests enforced at the seams
   breath before 'It' at 1:09.58 kept out of the lead-in (97 ms)
   breath before 'It' at 2:34.58 kept out of the lead-in (92 ms)
-/home/claude/song-cover-lab/songs/daisy-bell/vocal/vocal_track.wav: 41 rests enforced, 0 word starts cut
+/home/claude/song-cover-lab/songs/daisy-bell/variants/v13-crooner/vocal/vocal_track.wav: 41 rests enforced, 0 word starts cut
 == whole track: pauses
-/home/claude/song-cover-lab/songs/daisy-bell/vocal/vocal_track.wav: 41 rests checked, 0 with the pause missing
+/home/claude/song-cover-lab/songs/daisy-bell/variants/v13-crooner/vocal/vocal_track.wav: 41 rests checked, 0 with the pause missing
 == whole track: hissing consonants audible
-/home/claude/song-cover-lab/songs/daisy-bell/vocal/vocal_track.wav: 89 hissing consonants checked (strong median -9 dB, limit -20 dB, weak median -17 dB, limit -27 dB); 0 missing
+/home/claude/song-cover-lab/songs/daisy-bell/variants/v13-crooner/vocal/vocal_track.wav: 89 hissing consonants checked (strong median -9 dB, limit -20 dB, weak median -17 dB, limit -27 dB); 0 missing
 == whole track: every sound heard (recognizer, with second opinions)
   note 3:26.25 'don't' (N): 'n' weak (0.23)
   note 1:07.50 'you' (Y): 'j' not heard (strongest 0.06) by the model only; the sound itself shows it (F2 peak 2130 Hz, vowel after 1940 Hz)
@@ -76,19 +76,19 @@ cb3:    early words after held notes: 0 fixed; written /home/claude/song-cover-l
   note 1:07.50 'you' (UW1): vowel 'uː' heard as IY (95% vs 1%; same syllable elsewhere 73%) by the model only; its resonances say nothing measurable
   note 3:37.50 'Bell' (EH1): vowel 'ɛ' heard as AH (31% vs 11%; same syllable elsewhere 53%) by the model only; its resonances say nothing measurable
   note 3:45.00 'give' (IH1): vowel 'ɪ' heard as EY (88% vs 2%; same syllable elsewhere 4%) by the model only; its resonances say IH
-/home/claude/song-cover-lab/songs/daisy-bell/vocal/vocal_track.wav: 816 sounds checked, 0 flagged by two measures, 9 notes
+/home/claude/song-cover-lab/songs/daisy-bell/variants/v13-crooner/vocal/vocal_track.wav: 816 sounds checked, 0 flagged by two measures, 9 notes
 == whole track: every word heard as that word (transcriber + recognizer)
-/home/claude/song-cover-lab/songs/daisy-bell/vocal/vocal_track.wav: 263 lyric words checked, 0 failing by two measures, 2 transcriber-only differences
+/home/claude/song-cover-lab/songs/daisy-bell/variants/v13-crooner/vocal/vocal_track.wav: 263 lyric words checked, 0 failing by two measures, 2 transcriber-only differences
 == whole track: held notes held
-/home/claude/song-cover-lab/songs/daisy-bell/vocal/vocal_track.wav: 78 held notes checked (median 95% sung), 0 clipped
+/home/claude/song-cover-lab/songs/daisy-bell/variants/v13-crooner/vocal/vocal_track.wav: 78 held notes checked (median 95% sung), 0 clipped
 == whole track: words after held notes
   EARLY WORD 0:17.50 'sy' -> 'Dai': starts 60 ms before its lead-in (break before it 55 ms)
   EARLY WORD 1:41.25 'Dai' -> 'sy': starts 70 ms before its lead-in (break before it 50 ms)
   EARLY WORD 1:42.50 'sy' -> 'Dai': starts 65 ms before its lead-in (break before it 50 ms)
   EARLY WORD 3:07.50 'sy' -> 'Dai': starts 65 ms before its lead-in (break before it 115 ms)
   EARLY WORD 3:42.50 'sy' -> 'Dai': starts 90 ms before its lead-in (break before it 80 ms)
-/home/claude/song-cover-lab/songs/daisy-bell/vocal/vocal_track.wav: 37 word starts after held notes measured, 5 early by more than 60 ms
+/home/claude/song-cover-lab/songs/daisy-bell/variants/v13-crooner/vocal/vocal_track.wav: 37 word starts after held notes measured, 5 early by more than 60 ms
 == whole track: breaks between words vs the raw takes
-/home/claude/song-cover-lab/songs/daisy-bell/vocal/vocal_track.wav: 157 breaks in the raw take, 0 lost
+/home/claude/song-cover-lab/songs/daisy-bell/variants/v13-crooner/vocal/vocal_track.wav: 157 breaks in the raw take, 0 lost
 == verdict
 PASS: every step and check passed

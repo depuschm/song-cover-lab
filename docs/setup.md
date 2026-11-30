@@ -84,7 +84,8 @@ Also needed: `pdftoppm` (poppler-utils) and `ffmpeg` from the system.
 
 ```bash
 cd /home/claude/song-cover-lab
-pipeline/mix.sh songs/daisy-bell test && rm songs/daisy-bell/mix/daisy_bell_test_*.mp3   # seconds
-pipeline/rebuild_vocal.sh songs/daisy-bell                                               # about 10 minutes
+V=songs/daisy-bell/variants/v13-crooner; export REBUILD_FROZEN=1   # rebuilding the frozen variant must change nothing
+pipeline/mix.sh $V test && rm $V/mix/daisy_bell_test_*.mp3                              # seconds
+pipeline/rebuild_vocal.sh $V; git status --short $V                                     # about 10 minutes; PASS, no change
 ```
 The rebuild must give a `vocal/vocal_track.wav` identical to the committed one (`git status` shows no change).

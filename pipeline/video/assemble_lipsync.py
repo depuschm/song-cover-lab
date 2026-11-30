@@ -1,6 +1,8 @@
 """Put a song's lip-sync clips on the song timeline and lay the mix under them: the video without lyrics.
 
-Usage: python assemble_lipsync.py <song_dir> <video_dir> <mix.mp3> <out.mp4> [--until=<seconds>]
+Usage: python assemble_lipsync.py <variant_dir> <video_dir> <mix.mp3> <out.mp4> [--until=<seconds>]
+  variant_dir  songs/<song>/variants/<name> (its vocal/vocal_track.wav gives the voice starts; the song's
+               build/song.json the length); video_dir is usually <variant_dir>/video/<pipeline>
 Reads  <video_dir>/sources.json: "audio_parts" (where each sung block starts and ends in the song) and
        the downloaded clips <video_dir>/clips/part<N>.mp4 (the lip sync of each block).
 Writes <out.mp4>: 1920x1080, 30 fps, H.264 + AAC; scene files go to <video_dir>/work/.
@@ -32,7 +34,8 @@ from fractions import Fraction
 
 import numpy as np
 
-song_dir, vdir, mix, out = sys.argv[1:5]
+variant, vdir, mix, out = sys.argv[1:5]
+song_dir = os.path.dirname(os.path.dirname(os.path.abspath(variant)))   # songs/<song>
 until = next((float(a.split("=")[1]) for a in sys.argv[5:] if a.startswith("--until=")), None)
 W, H, FPS = 1920, 1080, 30
 ENC = ["-c:v", "libx264", "-crf", "18", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-r", str(FPS)]
@@ -188,7 +191,7 @@ def voice_start(a, b):
     """Song time the voice starts in the block a-b: the first 10 ms over the vocal track's peak - 40 dB."""
     if not _vocal:
         import soundfile as sf
-        y, sr = sf.read(os.path.join(song_dir, "vocal", "vocal_track.wav"), always_2d=True)
+        y, sr = sf.read(os.path.join(variant, "vocal", "vocal_track.wav"), always_2d=True)
         _vocal.extend([y.mean(1), sr])
     y, sr = _vocal
     hop = int(sr * 0.01)

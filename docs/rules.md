@@ -138,6 +138,11 @@ At every spot that was edited, trace the voice level every 10 ms before and afte
 
 ## Machine and reliability rules
 
+- **A delivered variant is frozen; an experiment is a new variant.** Each generation of a song lives in
+  `songs/<song>/variants/<name>/` with a `recipe.json` (each step's model and settings, what it is based on and
+  reuses, credits). The scripts refuse to write into a frozen variant unless `REBUILD_FROZEN=1`, which is only
+  for proving a bit-identical rebuild; a variant that reuses another's folder by a link can't overwrite it by
+  accident. Every experiment gets a line in the song's experiment log, with the user's verdict.
 - **One heavy job at a time.** Every model run and every analysis goes through `heavy.sh`, which takes a lock. The singer needs about 5.7 GB of the 7 GB, so nothing else heavy may run beside it.
 - **A memory kill must never pass unnoticed.** A kill shows as exit code 137. `heavy.sh` re-runs the job up to three times, and every wrapper passes on the real exit code. Check the exit code of every step before using its output.
 - **A distinct seed for every take** (`seeded_soulx.sh`). The same seed gives an identical take.

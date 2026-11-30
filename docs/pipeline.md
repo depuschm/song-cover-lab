@@ -97,7 +97,7 @@ another generated or consented voice is made the same way.
 ## 5. Sing the parts (SoulX-Singer)
 
 ```bash
-pipeline/heavy.sh pipeline/singer/seeded_soulx.sh songs/<song>/build/target_v1a.json songs/<song>/renders/r1_v1a_101 101
+pipeline/heavy.sh pipeline/singer/seeded_soulx.sh songs/<song>/build/target_v1a.json songs/<song>/variants/<name>/renders/r1_v1a_101 101
 ```
 Score mode sings the exact pitches and lengths of the singer part. A render of a 20 s part takes about 6
 minutes and 5.7 GB of memory. The model starts from random noise, so the seed decides the take: the same
@@ -117,7 +117,7 @@ When a take has a fault:
 Judge every new take line by line (each fix tends to break something else), with every check:
 
 ```bash
-pipeline/check_line.sh songs/<song> <take.wav> <singer_part.json> <song_offset_s> <from_s> <to_s> [syllables]
+pipeline/check_line.sh songs/<song>/variants/<name> <take.wav> <singer_part.json> <song_offset_s> <from_s> <to_s> [syllables]
 ```
 It runs the take through the same timing steps as the rebuild and prints only the problems inside the
 line's window, plus what the transcriber hears. The chosen take goes into `takes/<part>.wav`, its singer
@@ -126,7 +126,7 @@ part into `takes/<part>.json`, and its line into `takes/parts.txt`.
 ## 6. Assemble the vocal and check everything (`pipeline/rebuild_vocal.sh`)
 
 ```bash
-pipeline/rebuild_vocal.sh songs/<song>     # about 10 minutes; exit code 0 only on PASS
+pipeline/rebuild_vocal.sh songs/<song>/variants/<name>     # about 10 minutes; exit code 0 only on PASS
 ```
 Never stretch or re-time the inside of a phrase. Move whole phrases, make every rest silent, and never cut
 into a word. Per part:
@@ -179,7 +179,7 @@ again, but not bit for bit (CPU arithmetic: correlation 0.9995), which is why th
 ## 8. Mix (`pipeline/mix.sh`)
 
 ```bash
-pipeline/mix.sh songs/<song> v13
+pipeline/mix.sh songs/<song>/variants/<name> v13
 ```
 `band/mix_song.py` puts the vocal at −17 dB and the band at −22 dB and writes a clean version and a vintage
 one (narrow band like an acoustic gramophone, soft saturation, crackle and hiss); ffmpeg makes the MP3s.
@@ -187,7 +187,7 @@ one (narrow band like an acoustic gramophone, soft saturation, crackle and hiss)
 ## 9. Video (its own pipeline: the lip-synced crooner)
 
 Reads only the song folder's finished files (`vocal/`, `mix/`, `build/song.json`) and writes
-`songs/<song>/video/lipsync-crooner/`; every input, link, task and credit is in its `sources.json`.
+`songs/<song>/variants/<name>/video/lipsync-crooner/`; every input, link, task and credit is in its `sources.json`.
 
 1. **One shot (the way):** the whole dry vocal from song time 0 (`audio/vocal_full.mp3`, committed so it has a
    public link) and the closed-lips singer picture; InfiniteTalk (GlobalGPT, 480p, 100 credits/s, up to 600 s)
@@ -219,6 +219,10 @@ Reads only the song folder's finished files (`vocal/`, `mix/`, `build/song.json`
 | Color match | always on | Generated clips are graded their own way; a per-channel LUT gives them the singing clips' colors |
 
 ## Swapping models and other starting points
+
+Every swap is tried as a new **variant** of the song, `songs/<song>/variants/<name>/`, next to the delivered one: its
+`recipe.json` names the variant it is based on and what it changes, the steps it keeps are linked from that
+variant, and a line in the experiment log on the song's page records the result. A delivered variant is frozen.
 
 Each step hands the next one a plain file, and the checks judge those files, not the models. So a step can
 change its model as long as it delivers the same file, and the swapped model is held to the same gates:
@@ -265,7 +269,7 @@ lip-sync model can be tried on one 20 s verse (about 1,700 credits with P-Video 
    and the band block. Keep the names `VERSES`, `CHORUS_TEXT`, `PRON`, `PRON_OK`, `word_syllables`: the
    lyrics check and the word check read them.
 4. Render the parts into `renders/`, choose takes into `takes/` with `parts.txt`, run
-   `pipeline/rebuild_vocal.sh songs/<new-song>` until the verdict is PASS.
+   `pipeline/rebuild_vocal.sh songs/<new-song>/variants/<name>` until the verdict is PASS.
 5. The band: a `make_band.sh` and `assemble_band.py` for the song's form; then `pipeline/mix.sh`.
 
 ## Background

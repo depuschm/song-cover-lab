@@ -37,7 +37,7 @@ This repository makes song covers that keep the printed melody: score → singer
 
 ## The gate
 
-- **A version is delivered only when `pipeline/rebuild_vocal.sh songs/<song>` ends with `PASS`** (exit code 0;
+- **A version is delivered only when `pipeline/rebuild_vocal.sh songs/<song>/variants/<name>` ends with `PASS`** (exit code 0;
   the verdict is the last section of `vocal/report.txt`). A `FAIL` means a new take or a fixed singer part,
   never a delivery with a note. Read the verdict, not your impression of the report: v11 was delivered with a
   word start cut that was printed in one part's section and missed.
@@ -48,7 +48,13 @@ This repository makes song covers that keep the printed melody: score → singer
 
 ## Working on a song
 
-- New renders go into `songs/<song>/renders/<name>/` (ignored by git), one folder per take, a new seed per take.
+- **Variants:** the notes and words are shared (`songs/<song>/score/`, `build_song.py`, `build/`, lyrics); each
+  generation is a variant, `songs/<song>/variants/<name>/` with `recipe.json` (each step's model and settings,
+  `based_on`, what it reuses, credits). A delivered variant is frozen: never edit it; the scripts refuse to write
+  into it unless `REBUILD_FROZEN=1` (only to prove a bit-identical rebuild). An experiment is a new variant: copy
+  the recipe, name what changes, link the folders it keeps (`ln -s ../v13-crooner/band band`), and add a line to
+  the experiment log on the song's page (date, change, credits, checks, the user's verdict, outcome).
+- New renders go into the variant's `renders/<name>/` (ignored by git), one folder per take, a new seed per take.
 - A take the song uses is copied into `takes/<part>.wav`, the singer part it was sung from into
   `takes/<part>.json`, and listed in `takes/parts.txt`. Record how it was made in the song's README
   ("The takes"). Commit only what the song uses.
@@ -64,7 +70,7 @@ This repository makes song covers that keep the printed melody: score → singer
   or the gate won't see it.
 - After a change, rebuild Daisy Bell: the vocal must stay bit-identical (`git status` shows no change to
   `vocal/vocal_track.wav`) unless the change is meant to alter it; so must the band made from the kept
-  block (`make_band.sh --from-block`) and the mix. A band generated from scratch is the same performance but
+  block (`make_band.sh <variant> --from-block`) and the mix, all with `REBUILD_FROZEN=1` on the frozen variant. A band generated from scratch is the same performance but
   not bit for bit (correlation 0.9995), so never commit a regenerated `band_block.wav` by accident.
 - When a rule changes, update `docs/rules.md` **and** the live rules document it mirrors
   (https://claude.ai/artifact/PXzBpXbcVLhgRArPp6qwL5).

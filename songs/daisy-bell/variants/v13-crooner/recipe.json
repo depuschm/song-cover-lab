@@ -1,0 +1,55 @@
+{
+  "variant": "v13-crooner",
+  "status": "delivered 30 Nov 2026, frozen: never edited again; a new idea gets a new variant folder",
+  "frozen_at": "commit eacd813 (tag daisy-bell-v13 in the workspace; GitHub refused the tag through this connection)",
+  "based_on": null,
+  "changed": "the first variant: everything below",
+  "steps": {
+    "notes": {
+      "from": "the printed score: T. B. Harms & Co., New York, 1893, https://archive.org/details/daisybell00harr, PDF pages 3-5",
+      "reader": "homr 0.7.1",
+      "song_build": "shared at the song level: build_song.py -> build/ (song.json, singer parts, band guide)"
+    },
+    "voice": {
+      "model": "an a cappella generated with ElevenLabs through GlobalGPT",
+      "file": "pipeline/singer/voice/prompt.wav (shared by every variant that does not name its own)"
+    },
+    "singer": {
+      "model": "SoulX-Singer, score mode, commit 81aeb3a",
+      "takes": "takes/parts.txt (which take and singer part each part uses); seeds and fixes in the song README, 'The takes'"
+    },
+    "vocal": {
+      "script": "pipeline/rebuild_vocal.sh",
+      "verdict": "PASS (vocal/report.txt)"
+    },
+    "band": {
+      "model": "ACE-Step 1.5 turbo: cover-nofsq, strength 0.5, seed 7, 144 bpm, D major, 3/4, from build/band_block_guide.wav",
+      "block": "band/band_block.wav (kept: a new generation is the same performance but not bit for bit)",
+      "script": "songs/daisy-bell/make_band.sh <variant_dir> --from-block"
+    },
+    "mix": {
+      "script": "pipeline/mix.sh <variant_dir> v13",
+      "levels": "vocal -17 dB, band -22 dB; clean and vintage",
+      "files": ["mix/daisy_bell_v13_clean.mp3", "mix/daisy_bell_v13_vintage.mp3"]
+    },
+    "video": {
+      "pipeline": "lipsync-crooner",
+      "recipe": "video/lipsync-crooner/sources.json (every link, task and credit)",
+      "lip_sync": "InfiniteTalk 480p, the whole song in one shot (clips/full.mp4), synced to the v12 vocal (v13 differs in two lines)",
+      "picture": "video/lipsync-crooner/singer_closed_lips.png (Nano Banana, an invented person)",
+      "sound": "mix/daisy_bell_v13_clean.mp3",
+      "checks": "PASS (pipeline/video/check_video.py)"
+    },
+    "lyrics": "shared at the song level: lyrics/daisy_bell.srt and .ass (pipeline/lyrics/make_subtitles.py)"
+  },
+  "credits": {
+    "music": "0 (SoulX-Singer and ACE-Step run locally)",
+    "video": "42,400 GlobalGPT credits, including the earlier tries (video/lipsync-crooner/sources.json)"
+  },
+  "rebuild": [
+    "pipeline/rebuild_vocal.sh songs/daisy-bell/variants/v13-crooner",
+    "songs/daisy-bell/make_band.sh songs/daisy-bell/variants/v13-crooner --from-block",
+    "pipeline/mix.sh songs/daisy-bell/variants/v13-crooner v13",
+    ". pipeline/env.sh; $HEAVY $PY pipeline/video/assemble_lipsync.py songs/daisy-bell/variants/v13-crooner songs/daisy-bell/variants/v13-crooner/video/lipsync-crooner songs/daisy-bell/variants/v13-crooner/mix/daisy_bell_v13_clean.mp3 out.mp4"
+  ]
+}
