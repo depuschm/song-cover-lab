@@ -1,0 +1,15 @@
+{
+ "name": "ACE-Step 1.5 (cover of v13, strength 0.9)",
+ "file": "audio/acestep_cover_of_v13_strength09.mp3",
+ "length_s": 82.0,
+ "word_accuracy": 0.824,
+ "sung_span_s": [
+  9.9,
+  78.6
+ ],
+ "heard": "plant it one day by a glancing dart planted by daisy belle whether she loves me or loves me not sometimes it's hard to tell yet i am longing to share the lot of beautiful daisy bells daisy daisy give me your answer too i'm half crazy all for the love of you it won't be a stylish marriage i can't afford a carriage but you look sweet the seat of a bicycle built for two",
+ "melody_within_1st": 0.675,
+ "melody_within_half_st": 0.562,
+ "median_dev_st": 0.4,
+ "reversed_score_floor": 0.697
+}

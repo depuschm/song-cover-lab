@@ -1,0 +1,15 @@
+{
+ "name": "ACE-Step 1.5 (own song)",
+ "file": "audio/acestep_text2music.mp3",
+ "length_s": 82.0,
+ "word_accuracy": 0.718,
+ "sung_span_s": [
+  4.4,
+  74.5
+ ],
+ "heard": "there is a flower within my heart daisy daisy planted one day by a glancing dog planted by daisy bell whether she loves me or loves me not sometimes it's hard to tell yet i am longing to share the lot yet i am longing to share the lot of beautiful daisy belle daisy daisy give me your answer dude i am half crazy all for the love of you it won't be a stylish marriage like you'll look for it but you'll look sweet of a bike google build for two",
+ "melody_within_1st": 0.649,
+ "melody_within_half_st": 0.505,
+ "median_dev_st": 0.5,
+ "reversed_score_floor": 0.612
+}

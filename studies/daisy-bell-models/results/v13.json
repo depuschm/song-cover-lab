@@ -1,0 +1,15 @@
+{
+ "name": "v13 (our pipeline)",
+ "file": "audio/v13_baseline_clean.mp3",
+ "length_s": 82.0,
+ "word_accuracy": 0.976,
+ "sung_span_s": [
+  0.0,
+  79.0
+ ],
+ "heard": "there is a flower within my heart daisy daisy planted one day by a glancing dart planted by daisy bell whether she loves me or loves me not sometimes it's hard to tell yet i am longing to share the lot of beautiful daisy belle daisy daisy give me your answer dude i'm half crazy all for the love of you it won't be a stylish marriage i can't afford a carriage but you'll look sweet on the seat of a bicycle built for two",
+ "melody_within_1st": 0.967,
+ "melody_within_half_st": 0.903,
+ "median_dev_st": 0.1,
+ "reversed_score_floor": 0.69
+}

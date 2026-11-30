@@ -1,0 +1,15 @@
+{
+ "name": "Mureka V9",
+ "file": "audio/mureka_v9.mp3",
+ "length_s": 169.7,
+ "word_accuracy": 0.929,
+ "sung_span_s": [
+  8.4,
+  76.8
+ ],
+ "heard": "there is a flower within my heart daisy daisy planted one day by a glancing dart planted to buy daisy bell whether she loves me or loves me now sometimes it's hard to tell yet i am longing to share the light of beautiful daisy bell daisy daisy give me your answer due i'm half crazy all for the love of you it won't be a stylish marriage i can't afford a carriage but you look sweet on the seat of a bicycle built for two",
+ "melody_within_1st": 0.65,
+ "melody_within_half_st": 0.539,
+ "median_dev_st": 0.4,
+ "reversed_score_floor": 0.696
+}

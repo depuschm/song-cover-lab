@@ -29,7 +29,7 @@ Every step hands the next a plain file, so its model can be swapped; the checks 
 
 **[`docs/pipeline.md`](docs/pipeline.md)** explains every step, which model does what (with versions and
 links) and how to add a song. **[`docs/rules.md`](docs/rules.md)** holds the rules behind each step: limits,
-fixes, and the dead ends not to repeat. **[`docs/setup.md`](docs/setup.md)** covers installing, and where every model downloads from. **[`docs/models.md`](docs/models.md)** ranks the models that could replace each step (research of 30 Nov 2026).
+fixes, and the dead ends not to repeat. **[`docs/setup.md`](docs/setup.md)** covers installing, and where every model downloads from. **[`docs/models.md`](docs/models.md)** ranks the models that could replace each step (research of 30 Nov 2026). **[`studies/daisy-bell-models/`](studies/daisy-bell-models/README.md)** compares full-song models with our pipeline on Daisy Bell: only the score route keeps the printed melody.
 AI agents: start with **[`AGENTS.md`](AGENTS.md)**.
 
 ## Layout

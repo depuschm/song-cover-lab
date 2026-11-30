@@ -1,0 +1,6 @@
+{
+  "piece": "Daisy Bell (Harry Dacre, 1892, public domain): verse 1 and the chorus, the words as in songs/daisy-bell/build_song.py",
+  "style": "1920s vintage crooner, warm male vocal, waltz in 3/4, the traditional 1892 melody of Daisy Bell (A Bicycle Built for Two), ragtime piano, banjo, upright bass, soft brushed drums, clarinet fills, warm small band",
+  "lyrics": "[Verse]\nThere is a flower within my heart, Daisy, Daisy!\nPlanted one day by a glancing dart,\nPlanted by Daisy Bell!\nWhether she loves me or loves me not,\nSometimes it's hard to tell;\nYet I am longing to share the lot\nOf beautiful Daisy Bell!\n\n[Chorus]\nDaisy, Daisy, give me your answer, do!\nI'm half crazy, all for the love of you!\nIt won't be a stylish marriage,\nI can't afford a carriage,\nBut you'll look sweet on the seat\nOf a bicycle built for two!",
+  "baseline": "songs/daisy-bell/variants/v13-crooner/mix/daisy_bell_v13_clean.mp3, 9.0-91.0 s (verse 1 + chorus 1)"
+}

@@ -86,7 +86,7 @@ Also seen, not ranked: [DDSP-SVC](https://github.com/yxlllc/DDSP-SVC) and diff-s
 
 **Plugs in as:** in, the song's tempo and chords (`build/band_block_guide.wav`, a chords-only piano guide, or `build/song.json` for a MIDI band); out, one band recording on that grid, `band/band_room_final.wav`. `check_band_vs_guide.py` judges any of them, so a swapped band is held to the same check.
 
-Only a model that takes the chords (a guide, MIDI or a chord plan) can be checked against the score. Text-to-music models write their own harmony, so they suit new songs better than covers.
+Only a model that takes the chords (a guide, MIDI or a chord plan) can be checked against the score. The Daisy Bell study ([`studies/daisy-bell-models/`](../studies/daisy-bell-models/README.md)) measured this: Mureka V9 and ACE-Step, even ACE-Step's cover of our own recording, all sang their own tune. Text-to-music models write their own harmony, so they suit new songs better than covers.
 
 | Rank | Model | Runs | Follows the chords | Quality signal | Cost, licence | For this pipeline |
 | --- | --- | --- | --- | --- | --- | --- |
