@@ -221,6 +221,8 @@ Reads only the song folder's finished files (`vocal/`, `mix/`, `build/song.json`
 
 ## Swapping models and other starting points
 
+Up to 10 ranked candidates per step, local and cloud, with what each plugs in as: [models.md](models.md) (research of 30 Nov 2026).
+
 Every swap is tried as a new **variant** of the song, `songs/<song>/variants/<name>/`, next to the delivered one: its
 `recipe.json` names the variant it is based on and what it changes, the steps it keeps are linked from that
 variant, and a line in the experiment log on the song's page records the result. A delivered variant is frozen.

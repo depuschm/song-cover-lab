@@ -13,7 +13,7 @@ every note, word and rest is checked automatically before a version is delivered
 
 ![The music and video pipelines, with what can be swapped at each step](docs/pipeline.svg)
 
-Every step hands the next a plain file, so its model can be swapped; the checks judge the files, not the models. Which models fit each step, and starting from MIDI, a recording or only lyrics: [docs/pipeline.md, "Swapping models"](docs/pipeline.md#swapping-models-and-other-starting-points).
+Every step hands the next a plain file, so its model can be swapped; the checks judge the files, not the models. Which models fit each step, and starting from MIDI, a recording or only lyrics: [docs/pipeline.md, "Swapping models"](docs/pipeline.md#swapping-models-and-other-starting-points); up to 10 ranked models per step, local and cloud: [docs/models.md](docs/models.md).
 
 | Step | What happens | Script | Model / tool |
 |---|---|---|---|
@@ -29,7 +29,7 @@ Every step hands the next a plain file, so its model can be swapped; the checks 
 
 **[`docs/pipeline.md`](docs/pipeline.md)** explains every step, which model does what (with versions and
 links) and how to add a song. **[`docs/rules.md`](docs/rules.md)** holds the rules behind each step: limits,
-fixes, and the dead ends not to repeat. **[`docs/setup.md`](docs/setup.md)** covers installing, and where every model downloads from.
+fixes, and the dead ends not to repeat. **[`docs/setup.md`](docs/setup.md)** covers installing, and where every model downloads from. **[`docs/models.md`](docs/models.md)** ranks the models that could replace each step (research of 30 Nov 2026).
 AI agents: start with **[`AGENTS.md`](AGENTS.md)**.
 
 ## Layout
@@ -54,7 +54,7 @@ songs/daisy-bell/         one song: everything that is specific to it
   make_band.sh            this song's band (ACE-Step block → whole song → room), into a variant
   variants/<name>/        one generation of the song: recipe.json (each step's model), takes/, vocal/,
                           band/, mix/, video/; v13-crooner is the delivered one (frozen)
-docs/                     pipeline.md, rules.md, setup.md
+docs/                     pipeline.md, rules.md, setup.md, models.md
 patches/                  two small fixes so ACE-Step and SoulX-Singer run on the CPU
 ```
 
